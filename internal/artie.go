@@ -55,7 +55,7 @@ func (a ArtieClient) doRequest(ctx context.Context, method, path string, body io
 }
 
 func (a ArtieClient) ListDeployments(ctx context.Context) error {
-	out, err := a.doRequest(ctx, http.MethodGet, "/deployments", nil)
+	out, err := a.doRequest(ctx, http.MethodGet, "/pipelines", nil)
 	if err != nil {
 		return err
 	}
@@ -89,7 +89,7 @@ func (a ArtieClient) CancelDeploymentBackfill(ctx context.Context, deploymentUUI
 		return err
 	}
 
-	out, err := a.doRequest(ctx, http.MethodPost, fmt.Sprintf("/deployments/%s/backfill/cancel", deploymentUUID), bytes.NewReader(body))
+	out, err := a.doRequest(ctx, http.MethodPost, fmt.Sprintf("/pipelines/%s/backfill/cancel", deploymentUUID), bytes.NewReader(body))
 	if err != nil {
 		return fmt.Errorf("failed to cancel deployment backfill: %w, response: %q", err, string(out))
 	}
@@ -98,7 +98,7 @@ func (a ArtieClient) CancelDeploymentBackfill(ctx context.Context, deploymentUUI
 }
 
 func (a ArtieClient) DeployDeployment(ctx context.Context, deploymentUUID uuid.UUID) error {
-	_, err := a.doRequest(ctx, http.MethodPost, fmt.Sprintf("/pipeline/%s/start", deploymentUUID), nil)
+	_, err := a.doRequest(ctx, http.MethodPost, fmt.Sprintf("/pipelines/%s/start", deploymentUUID), nil)
 	if err != nil {
 		return fmt.Errorf("failed to deploy deployment: %w", err)
 	}
@@ -114,7 +114,7 @@ func (a ArtieClient) DeploySourceReader(ctx context.Context, sourceReaderUUID uu
 	return nil
 }
 func (a ArtieClient) GetDeploymentByUUID(ctx context.Context, deploymentUUID string) error {
-	out, err := a.doRequest(ctx, http.MethodGet, fmt.Sprintf("/deployments/%s", deploymentUUID), nil)
+	out, err := a.doRequest(ctx, http.MethodGet, fmt.Sprintf("/pipelines/%s", deploymentUUID), nil)
 	if err != nil {
 		return err
 	}
