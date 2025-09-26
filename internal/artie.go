@@ -86,7 +86,7 @@ func (a ArtieClient) CancelDeploymentBackfill(ctx context.Context, deploymentUUI
 
 	body, err := json.Marshal(request)
 	if err != nil {
-		return err
+		return fmt.Errorf("failed to marshal request: %w", err)
 	}
 
 	out, err := a.doRequest(ctx, http.MethodPost, fmt.Sprintf("/pipelines/%s/backfill/cancel", deploymentUUID), bytes.NewReader(body))
@@ -98,16 +98,14 @@ func (a ArtieClient) CancelDeploymentBackfill(ctx context.Context, deploymentUUI
 }
 
 func (a ArtieClient) DeployDeployment(ctx context.Context, deploymentUUID uuid.UUID) error {
-	_, err := a.doRequest(ctx, http.MethodPost, fmt.Sprintf("/pipelines/%s/start", deploymentUUID), nil)
-	if err != nil {
+	if _, err := a.doRequest(ctx, http.MethodPost, fmt.Sprintf("/pipelines/%s/start", deploymentUUID), nil); err != nil {
 		return fmt.Errorf("failed to deploy deployment: %w", err)
 	}
 
 	return nil
 }
 func (a ArtieClient) DeploySourceReader(ctx context.Context, sourceReaderUUID uuid.UUID) error {
-	_, err := a.doRequest(ctx, http.MethodPost, fmt.Sprintf("/source-readers/%s/deploy", sourceReaderUUID), nil)
-	if err != nil {
+	if _, err := a.doRequest(ctx, http.MethodPost, fmt.Sprintf("/source-readers/%s/deploy", sourceReaderUUID), nil); err != nil {
 		return fmt.Errorf("failed to deploy source reader: %w", err)
 	}
 
@@ -116,19 +114,19 @@ func (a ArtieClient) DeploySourceReader(ctx context.Context, sourceReaderUUID uu
 func (a ArtieClient) GetDeploymentByUUID(ctx context.Context, deploymentUUID string) error {
 	out, err := a.doRequest(ctx, http.MethodGet, fmt.Sprintf("/pipelines/%s", deploymentUUID), nil)
 	if err != nil {
-		return err
+		return fmt.Errorf("failed to get deployment by UUID: %w", err)
 	}
 
 	var resp GetDeploymentResponse
 	if err := json.Unmarshal(out, &resp); err != nil {
-		return err
+		return fmt.Errorf("failed to unmarshal deployment: %w", err)
 	}
 
 	fmt.Println("--------------------------------")
 	fmt.Println("Deployment:")
 	out, err = json.Marshal(resp.FullDeployment.Deployment)
 	if err != nil {
-		return err
+		return fmt.Errorf("failed to marshal deployment: %w", err)
 	}
 
 	fmt.Println(string(out))
@@ -136,7 +134,7 @@ func (a ArtieClient) GetDeploymentByUUID(ctx context.Context, deploymentUUID str
 	for _, table := range resp.FullDeployment.Source.Tables {
 		out, err := json.Marshal(table)
 		if err != nil {
-			return err
+			return fmt.Errorf("failed to marshal table: %w", err)
 		}
 		fmt.Println(string(out))
 	}
