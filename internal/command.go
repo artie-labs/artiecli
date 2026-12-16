@@ -161,6 +161,8 @@ func ParseCommand(args []string) (Command, error) {
 
 	var cmd Command
 	switch args[1] {
+	case "export-lineage":
+		cmd = &ExportLineageCommand{}
 	case "list-deployments":
 		cmd = &ListDeploymentsCommand{}
 	case "get-deployment":
