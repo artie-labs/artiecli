@@ -112,7 +112,9 @@ func (command ExportLineageCommand) emit(ctx context.Context, event json.RawMess
 	}
 	if command.account != "" {
 		var body map[string]any
-		if err := json.Unmarshal(event, &body); err != nil {
+		decoder := json.NewDecoder(bytes.NewReader(event))
+		decoder.UseNumber()
+		if err := decoder.Decode(&body); err != nil {
 			return err
 		}
 		outputs, _ := body["outputs"].([]any)
@@ -147,8 +149,11 @@ func (command ExportLineageCommand) emit(ctx context.Context, event json.RawMess
 		return err
 	}
 	defer resp.Body.Close()
+	if command.account != "" && resp.StatusCode == http.StatusForbidden {
+		return fmt.Errorf("Snowflake returned HTTP 403: check INGEST LINEAGE and access to the target objects")
+	}
 	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
-		return fmt.Errorf("lineage endpoint returned HTTP %d", resp.StatusCode)
+		return fmt.Errorf("lineage endpoint returned HTTP %d (%s)", resp.StatusCode, http.StatusText(resp.StatusCode))
 	}
 	_, err = io.Copy(io.Discard, resp.Body)
 	return err
