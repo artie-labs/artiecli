@@ -6,6 +6,7 @@ import (
 	"os"
 	"os/signal"
 	"runtime/debug"
+	"strings"
 
 	"golang.org/x/term"
 
@@ -51,5 +52,5 @@ func buildVersion() string {
 	if version != "dev" || !ok {
 		return version
 	}
-	return cmp.Or(info.Main.Version, version)
+	return cmp.Or(strings.TrimPrefix(info.Main.Version, "v"), version)
 }

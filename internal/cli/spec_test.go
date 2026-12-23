@@ -17,8 +17,9 @@ import (
 func checkAgainstSpec(t *testing.T, r *http.Request, body []byte, response string) {
 	t.Helper()
 	// 1. The method and path belong to an operation.
+	// The tests only send uuids, so a mistyped word in the path doesn't pass as a value.
 	index := slices.IndexFunc(operations.All(), func(operation operations.Operation) bool {
-		pattern := regexp.MustCompile(`\{\w+\}`).ReplaceAllString(operation.Path, `[^/]+`)
+		pattern := regexp.MustCompile(`\{\w+\}`).ReplaceAllString(operation.Path, `[0-9a-f-]{36}`)
 		return operation.Method == r.Method && regexp.MustCompile("^"+pattern+"$").MatchString(r.URL.Path)
 	})
 	if index < 0 {
