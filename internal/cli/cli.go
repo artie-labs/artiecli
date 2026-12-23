@@ -64,7 +64,7 @@ func Run(ctx context.Context, args []string, version string, terminal Terminal) 
 	if err == nil {
 		return exitOK
 	}
-	_, _ = fmt.Fprintf(terminal.Err, "artie: %v\n", err)
+	_, _ = fmt.Fprintf(terminal.Err, "artie: %s\n", printable(err.Error()))
 
 	if !started {
 		return exitUsage
@@ -125,13 +125,16 @@ func (cli app) printJSON(value any) error {
 	return encoder.Encode(value)
 }
 
-// oneLine keeps text from the API on one line and stops it from sending control codes to the terminal.
-func oneLine(text string) string {
-	printable := strings.Map(func(char rune) rune {
-		if unicode.IsControl(char) {
+// printable stops text from the API from sending control codes to the terminal.
+func printable(text string) string {
+	return strings.Map(func(char rune) rune {
+		if unicode.IsControl(char) && char != '\n' {
 			return ' '
 		}
 		return char
 	}, text)
-	return strings.Join(strings.Fields(printable), " ")
+}
+
+func oneLine(text string) string {
+	return strings.Join(strings.Fields(printable(text)), " ")
 }
