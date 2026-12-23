@@ -8,7 +8,10 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"net/url"
 	"os"
+	"strings"
+	"unicode"
 
 	"github.com/spf13/cobra"
 
@@ -95,12 +98,12 @@ func (cli app) clientFor(apiKey string) (client.Client, error) {
 }
 
 // get reads one resource into response, and also returns the API's own JSON for --json.
-func (cli app) get(ctx context.Context, path string, response any) ([]byte, error) {
+func (cli app) get(ctx context.Context, path string, query url.Values, response any) ([]byte, error) {
 	api, err := cli.client()
 	if err != nil {
 		return nil, err
 	}
-	body, err := api.Do(ctx, http.MethodGet, path)
+	body, err := api.Do(ctx, http.MethodGet, path, query)
 	if err != nil {
 		return nil, err
 	}
@@ -114,4 +117,22 @@ func (cli app) get(ctx context.Context, path string, response any) ([]byte, erro
 func (cli app) printBody(body []byte) error {
 	_, err := fmt.Fprintf(cli.Out, "%s\n", body)
 	return err
+}
+
+func (cli app) printJSON(value any) error {
+	encoder := json.NewEncoder(cli.Out)
+	encoder.SetEscapeHTML(false)
+	encoder.SetIndent("", "  ")
+	return encoder.Encode(value)
+}
+
+// oneLine keeps text from the API on one line and stops it from sending control codes to the terminal.
+func oneLine(text string) string {
+	printable := strings.Map(func(char rune) rune {
+		if unicode.IsControl(char) {
+			return ' '
+		}
+		return char
+	}, text)
+	return strings.Join(strings.Fields(printable), " ")
 }

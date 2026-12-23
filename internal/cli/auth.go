@@ -92,7 +92,7 @@ func (cli app) checkAPIKey(ctx context.Context, apiKey string) error {
 	if err != nil {
 		return err
 	}
-	_, err = api.Do(ctx, http.MethodGet, "/pipelines")
+	_, err = api.Do(ctx, http.MethodGet, "/pipelines", nil)
 
 	var httpError client.HTTPError
 	if errors.As(err, &httpError) && httpError.StatusCode == http.StatusForbidden {
