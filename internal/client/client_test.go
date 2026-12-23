@@ -36,7 +36,7 @@ func TestDo_Errors(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		_, err = api.Do(t.Context(), http.MethodPost, "/pipelines", nil)
+		_, err = api.Do(t.Context(), http.MethodPost, "/pipelines", nil, nil)
 		if err == nil {
 			t.Fatalf("HTTP %d %q was treated as a success", status, body)
 		}

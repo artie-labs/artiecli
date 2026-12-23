@@ -1,0 +1,2372 @@
+{
+ "specVersion": "v1.0.302",
+ "operations": [
+  {
+   "id": "analytics_query",
+   "method": "GET",
+   "path": "/analytics",
+   "summary": "Query analytics data",
+   "destructive": false,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "from",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "to",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "datasets",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "pipelineUUID",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "tables",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "backfillOptions",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "transferMode",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "groupBy",
+     "in": "query",
+     "required": false
+    }
+   ]
+  },
+  {
+   "id": "column_hashing_salt_create",
+   "method": "POST",
+   "path": "/column-hashing-salts",
+   "summary": "Create a column hashing salt",
+   "destructive": false,
+   "returnsCredentials": true,
+   "body": {
+    "required": true
+   }
+  },
+  {
+   "id": "column_hashing_salt_delete",
+   "method": "DELETE",
+   "path": "/column-hashing-salts/{uuid}",
+   "summary": "Delete a column hashing salt",
+   "destructive": true,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ]
+  },
+  {
+   "id": "column_hashing_salt_detail",
+   "method": "GET",
+   "path": "/column-hashing-salts/{uuid}",
+   "summary": "Get a column hashing salt",
+   "destructive": false,
+   "returnsCredentials": true,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ]
+  },
+  {
+   "id": "column_hashing_salt_list",
+   "method": "GET",
+   "path": "/column-hashing-salts",
+   "summary": "List column hashing salts",
+   "destructive": false,
+   "returnsCredentials": false
+  },
+  {
+   "id": "column_hashing_salt_preview",
+   "method": "POST",
+   "path": "/column-hashing-salts/{uuid}/preview",
+   "summary": "Preview a column hashing salt",
+   "destructive": false,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ],
+   "body": {
+    "required": true
+   }
+  },
+  {
+   "id": "column_hashing_salt_update",
+   "method": "POST",
+   "path": "/column-hashing-salts/{uuid}",
+   "summary": "Update a column hashing salt",
+   "destructive": false,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ],
+   "body": {
+    "required": true
+   }
+  },
+  {
+   "id": "company_trigger_automatic_schema_changes",
+   "method": "POST",
+   "path": "/company/automatic-schema-changes",
+   "summary": "Trigger automatic schema changes for all pipelines",
+   "destructive": true,
+   "returnsCredentials": false
+  },
+  {
+   "id": "connector_create",
+   "method": "POST",
+   "path": "/connectors",
+   "summary": "Create a connector",
+   "destructive": false,
+   "returnsCredentials": true,
+   "body": {
+    "required": true
+   }
+  },
+  {
+   "id": "connector_delete",
+   "method": "DELETE",
+   "path": "/connectors/{uuid}",
+   "summary": "Delete a connector",
+   "destructive": true,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ]
+  },
+  {
+   "id": "connector_detail",
+   "method": "GET",
+   "path": "/connectors/{uuid}",
+   "summary": "Get a saved connector",
+   "destructive": false,
+   "returnsCredentials": true,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ]
+  },
+  {
+   "id": "connector_drop_postgres_replication_slot",
+   "method": "POST",
+   "path": "/connectors/{uuid}/postgres-drop-replication-slot",
+   "summary": "Drop a PostgreSQL replication slot",
+   "destructive": true,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ],
+   "body": {
+    "required": true
+   }
+  },
+  {
+   "id": "connector_fetch_databases",
+   "method": "GET",
+   "path": "/connectors/{uuid}/databases",
+   "summary": "Fetch databases for a saved connector",
+   "destructive": false,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    },
+    {
+     "name": "databaseName",
+     "in": "query",
+     "required": false
+    }
+   ]
+  },
+  {
+   "id": "connector_fetch_postgres_replication_slots",
+   "method": "GET",
+   "path": "/connectors/{uuid}/postgres-replication-slots",
+   "summary": "List PostgreSQL replication slots",
+   "destructive": false,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    },
+    {
+     "name": "databaseName",
+     "in": "query",
+     "required": false
+    }
+   ]
+  },
+  {
+   "id": "connector_fetch_postgres_settings",
+   "method": "GET",
+   "path": "/connectors/{uuid}/postgres-settings",
+   "summary": "Fetch PostgreSQL settings",
+   "destructive": false,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    },
+    {
+     "name": "databaseName",
+     "in": "query",
+     "required": false
+    }
+   ]
+  },
+  {
+   "id": "connector_fetch_schemas",
+   "method": "GET",
+   "path": "/connectors/{uuid}/schemas",
+   "summary": "Fetch schemas for a saved connector",
+   "destructive": false,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    },
+    {
+     "name": "databaseName",
+     "in": "query",
+     "required": false
+    }
+   ]
+  },
+  {
+   "id": "connector_fetch_table_detail",
+   "method": "GET",
+   "path": "/connectors/{uuid}/detail",
+   "summary": "Fetch table detail for a saved connector",
+   "destructive": false,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    },
+    {
+     "name": "databaseName",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "schemaName",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "tableName",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "isView",
+     "in": "query",
+     "required": false
+    }
+   ]
+  },
+  {
+   "id": "connector_fetch_tables",
+   "method": "GET",
+   "path": "/connectors/{uuid}/tables",
+   "summary": "Fetch tables for a saved connector",
+   "destructive": false,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    },
+    {
+     "name": "databaseName",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "schemaName",
+     "in": "query",
+     "required": false
+    }
+   ]
+  },
+  {
+   "id": "connector_generate_shadow_script",
+   "method": "POST",
+   "path": "/connectors/{uuid}/generate-shadow-script",
+   "summary": "Generate Oracle shadow table script",
+   "destructive": false,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ],
+   "body": {
+    "required": true
+   }
+  },
+  {
+   "id": "connector_list",
+   "method": "GET",
+   "path": "/connectors",
+   "summary": "List connectors",
+   "destructive": false,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "includeSourceConnectors",
+     "in": "query",
+     "required": false
+    }
+   ]
+  },
+  {
+   "id": "connector_start_dynamo_db_export",
+   "method": "POST",
+   "path": "/connectors/{uuid}/start-dynamodb-export",
+   "summary": "Start a DynamoDB export",
+   "destructive": false,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ],
+   "body": {
+    "required": true
+   }
+  },
+  {
+   "id": "connector_update",
+   "method": "POST",
+   "path": "/connectors/{uuid}",
+   "summary": "Update a connector",
+   "destructive": false,
+   "returnsCredentials": true,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ],
+   "body": {
+    "required": true
+   }
+  },
+  {
+   "id": "data_catalog_openlineage",
+   "method": "GET",
+   "path": "/data-catalog/openlineage",
+   "summary": "Export OpenLineage events",
+   "destructive": false,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "destinationUUID",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "offset",
+     "in": "query",
+     "required": false
+    }
+   ]
+  },
+  {
+   "id": "data_catalog_pii_columns",
+   "method": "GET",
+   "path": "/data-catalog/pii-columns",
+   "summary": "List columns that look like personal data",
+   "destructive": false,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "category",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "limit",
+     "in": "query",
+     "required": false
+    }
+   ]
+  },
+  {
+   "id": "data_catalog_table_context",
+   "method": "GET",
+   "path": "/data-catalog/tables/context",
+   "summary": "Get a table's context from the data catalog",
+   "destructive": false,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "connectorUUID",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "database",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "schema",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "table",
+     "in": "query",
+     "required": true
+    }
+   ]
+  },
+  {
+   "id": "data_catalog_table_impact",
+   "method": "GET",
+   "path": "/data-catalog/tables/impact",
+   "summary": "Get what a table change can break",
+   "destructive": false,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "connectorUUID",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "database",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "schema",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "table",
+     "in": "query",
+     "required": true
+    }
+   ]
+  },
+  {
+   "id": "data_catalog_table_schema_history",
+   "method": "GET",
+   "path": "/data-catalog/tables/schema-history",
+   "summary": "Get a table's schema history",
+   "destructive": false,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "connectorUUID",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "database",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "schema",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "table",
+     "in": "query",
+     "required": true
+    }
+   ]
+  },
+  {
+   "id": "data_catalog_table_search",
+   "method": "GET",
+   "path": "/data-catalog/tables",
+   "summary": "Search the data catalog's tables",
+   "destructive": false,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "query",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "limit",
+     "in": "query",
+     "required": false
+    }
+   ]
+  },
+  {
+   "id": "encryption_key_create",
+   "method": "POST",
+   "path": "/encryption-keys",
+   "summary": "Create an encryption key",
+   "destructive": false,
+   "returnsCredentials": true,
+   "body": {
+    "required": true
+   }
+  },
+  {
+   "id": "encryption_key_delete",
+   "method": "DELETE",
+   "path": "/encryption-keys/{uuid}",
+   "summary": "Delete an encryption key",
+   "destructive": true,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ]
+  },
+  {
+   "id": "encryption_key_detail",
+   "method": "GET",
+   "path": "/encryption-keys/{uuid}",
+   "summary": "Get an encryption key",
+   "destructive": false,
+   "returnsCredentials": true,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ]
+  },
+  {
+   "id": "encryption_key_list",
+   "method": "GET",
+   "path": "/encryption-keys",
+   "summary": "List encryption keys",
+   "destructive": false,
+   "returnsCredentials": false
+  },
+  {
+   "id": "encryption_key_update",
+   "method": "POST",
+   "path": "/encryption-keys/{uuid}",
+   "summary": "Update an encryption key",
+   "destructive": false,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ],
+   "body": {
+    "required": true
+   }
+  },
+  {
+   "id": "ingestion_api_key_create",
+   "method": "POST",
+   "path": "/ingestion-api-keys",
+   "summary": "Create an ingestion API key",
+   "destructive": false,
+   "returnsCredentials": true,
+   "body": {
+    "required": true
+   }
+  },
+  {
+   "id": "ingestion_api_key_delete",
+   "method": "DELETE",
+   "path": "/ingestion-api-keys/{uuid}",
+   "summary": "Delete an ingestion API key",
+   "destructive": true,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ]
+  },
+  {
+   "id": "ingestion_api_key_update",
+   "method": "POST",
+   "path": "/ingestion-api-keys/{uuid}",
+   "summary": "Update an ingestion API key",
+   "destructive": false,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ],
+   "body": {
+    "required": true
+   }
+  },
+  {
+   "id": "kafka_admin_user_create",
+   "method": "POST",
+   "path": "/kafka-clusters/{uuid}/admin-users",
+   "summary": "Create an admin Kafka user",
+   "destructive": false,
+   "returnsCredentials": true,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ],
+   "body": {
+    "required": true
+   }
+  },
+  {
+   "id": "kafka_admin_user_credentials",
+   "method": "GET",
+   "path": "/kafka-clusters/{uuid}/admin-users/{userUUID}/credentials",
+   "summary": "Get admin Kafka user credentials",
+   "destructive": false,
+   "returnsCredentials": true,
+   "parameters": [
+    {
+     "name": "userUUID",
+     "in": "path",
+     "required": true
+    },
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ]
+  },
+  {
+   "id": "kafka_admin_user_delete",
+   "method": "DELETE",
+   "path": "/kafka-clusters/{uuid}/admin-users/{userUUID}",
+   "summary": "Delete an admin Kafka user",
+   "destructive": true,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "userUUID",
+     "in": "path",
+     "required": true
+    },
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ]
+  },
+  {
+   "id": "kafka_admin_user_detail",
+   "method": "GET",
+   "path": "/kafka-clusters/{uuid}/admin-users/{userUUID}",
+   "summary": "Get an admin Kafka user",
+   "destructive": false,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "userUUID",
+     "in": "path",
+     "required": true
+    },
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ]
+  },
+  {
+   "id": "kafka_cluster_admin_credentials",
+   "method": "GET",
+   "path": "/kafka-clusters/{uuid}/admin-credentials",
+   "summary": "Get a Managed Kafka cluster's admin credentials",
+   "destructive": false,
+   "returnsCredentials": true,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ]
+  },
+  {
+   "id": "kafka_cluster_admin_password_rotate",
+   "method": "POST",
+   "path": "/kafka-clusters/{uuid}/admin-credentials/rotate",
+   "summary": "Generate a new Managed Kafka admin password",
+   "destructive": false,
+   "returnsCredentials": true,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ]
+  },
+  {
+   "id": "kafka_cluster_allowed_cidrs_update",
+   "method": "PUT",
+   "path": "/kafka-clusters/{uuid}/allowed-cidrs",
+   "summary": "Change a Managed Kafka cluster's allowlist",
+   "destructive": false,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ],
+   "body": {
+    "required": true
+   }
+  },
+  {
+   "id": "kafka_cluster_broker_defaults",
+   "method": "GET",
+   "path": "/kafka-clusters/{uuid}/broker-defaults",
+   "summary": "List the Kafka defaults a Managed Kafka cluster runs with",
+   "destructive": false,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ]
+  },
+  {
+   "id": "kafka_cluster_broker_settings_update",
+   "method": "PUT",
+   "path": "/kafka-clusters/{uuid}/broker-settings",
+   "summary": "Change a Managed Kafka cluster's broker settings",
+   "destructive": false,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ],
+   "body": {
+    "required": true
+   }
+  },
+  {
+   "id": "kafka_cluster_brokers_update",
+   "method": "PUT",
+   "path": "/kafka-clusters/{uuid}/brokers",
+   "summary": "Add brokers to a Managed Kafka cluster",
+   "destructive": false,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ],
+   "body": {
+    "required": true
+   }
+  },
+  {
+   "id": "kafka_cluster_create",
+   "method": "POST",
+   "path": "/kafka-clusters",
+   "summary": "Create a Managed Kafka cluster",
+   "destructive": false,
+   "returnsCredentials": false,
+   "body": {
+    "required": true
+   }
+  },
+  {
+   "id": "kafka_cluster_delete",
+   "method": "DELETE",
+   "path": "/kafka-clusters/{uuid}",
+   "summary": "Delete a Managed Kafka cluster",
+   "destructive": true,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ]
+  },
+  {
+   "id": "kafka_cluster_detail",
+   "method": "GET",
+   "path": "/kafka-clusters/{uuid}",
+   "summary": "Get a Kafka cluster",
+   "destructive": false,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ]
+  },
+  {
+   "id": "kafka_cluster_estimate",
+   "method": "POST",
+   "path": "/kafka-clusters/estimate",
+   "summary": "Estimate a Managed Kafka cluster's monthly cost",
+   "destructive": false,
+   "returnsCredentials": false,
+   "body": {
+    "required": true
+   }
+  },
+  {
+   "id": "kafka_cluster_instance_type_update",
+   "method": "PUT",
+   "path": "/kafka-clusters/{uuid}/instance-type",
+   "summary": "Change a Managed Kafka cluster's instance type",
+   "destructive": false,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ],
+   "body": {
+    "required": true
+   }
+  },
+  {
+   "id": "kafka_cluster_list",
+   "method": "GET",
+   "path": "/kafka-clusters",
+   "summary": "List Kafka clusters",
+   "destructive": false,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "includeDeleted",
+     "in": "query",
+     "required": false
+    }
+   ]
+  },
+  {
+   "id": "kafka_cluster_metrics_graph",
+   "method": "GET",
+   "path": "/kafka-clusters/{uuid}/metrics-graph",
+   "summary": "Get Kafka metrics graphs",
+   "destructive": false,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    },
+    {
+     "name": "from",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "to",
+     "in": "query",
+     "required": true
+    }
+   ]
+  },
+  {
+   "id": "kafka_cluster_permanent_delete",
+   "method": "POST",
+   "path": "/kafka-clusters/{uuid}/permanent-delete",
+   "summary": "Permanently delete a Managed Kafka cluster",
+   "destructive": true,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ]
+  },
+  {
+   "id": "kafka_cluster_rates",
+   "method": "GET",
+   "path": "/kafka-clusters/{uuid}/rates",
+   "summary": "Get Managed Kafka cluster rates",
+   "destructive": false,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    },
+    {
+     "name": "range",
+     "in": "query",
+     "required": false
+    }
+   ]
+  },
+  {
+   "id": "kafka_cluster_rename",
+   "method": "POST",
+   "path": "/kafka-clusters/{uuid}/rename",
+   "summary": "Rename a Kafka cluster",
+   "destructive": false,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ],
+   "body": {
+    "required": true
+   }
+  },
+  {
+   "id": "kafka_cluster_restore",
+   "method": "POST",
+   "path": "/kafka-clusters/{uuid}/restore",
+   "summary": "Restore a deleted Managed Kafka cluster",
+   "destructive": false,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ]
+  },
+  {
+   "id": "kafka_cluster_retry",
+   "method": "POST",
+   "path": "/kafka-clusters/{uuid}/retry",
+   "summary": "Retry deploying a Managed Kafka cluster",
+   "destructive": false,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ]
+  },
+  {
+   "id": "kafka_cluster_settings",
+   "method": "GET",
+   "path": "/kafka-clusters/{uuid}/settings",
+   "summary": "Get a BYOC Kafka cluster's settings",
+   "destructive": false,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    },
+    {
+     "name": "forceRefresh",
+     "in": "query",
+     "required": false
+    }
+   ]
+  },
+  {
+   "id": "kafka_cluster_storage_autoscale_update",
+   "method": "PUT",
+   "path": "/kafka-clusters/{uuid}/storage-autoscale",
+   "summary": "Change a Managed Kafka cluster's storage autoscaling",
+   "destructive": false,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ],
+   "body": {
+    "required": true
+   }
+  },
+  {
+   "id": "kafka_cluster_storage_graph",
+   "method": "GET",
+   "path": "/kafka-clusters/{uuid}/storage-graph",
+   "summary": "Get Kafka storage graph",
+   "destructive": false,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    },
+    {
+     "name": "from",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "to",
+     "in": "query",
+     "required": true
+    }
+   ]
+  },
+  {
+   "id": "kafka_cluster_storage_update",
+   "method": "PUT",
+   "path": "/kafka-clusters/{uuid}/storage",
+   "summary": "Grow a Managed Kafka cluster's broker storage",
+   "destructive": false,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ],
+   "body": {
+    "required": true
+   }
+  },
+  {
+   "id": "kafka_cluster_summary",
+   "method": "GET",
+   "path": "/kafka-clusters/{uuid}/summary",
+   "summary": "Get Kafka cluster summary",
+   "destructive": false,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    },
+    {
+     "name": "forceRefresh",
+     "in": "query",
+     "required": false
+    }
+   ]
+  },
+  {
+   "id": "kafka_cluster_tiered_storage_sync",
+   "method": "POST",
+   "path": "/kafka-clusters/{uuid}/tiered-storage/sync",
+   "summary": "Sync a Managed Kafka cluster's tiered storage now",
+   "destructive": false,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ]
+  },
+  {
+   "id": "kafka_cluster_tiered_storage_update",
+   "method": "POST",
+   "path": "/kafka-clusters/{uuid}/tiered-storage",
+   "summary": "Change a Managed Kafka cluster's tiered storage settings",
+   "destructive": false,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ],
+   "body": {
+    "required": true
+   }
+  },
+  {
+   "id": "kafka_cluster_update",
+   "method": "POST",
+   "path": "/kafka-clusters/{uuid}",
+   "summary": "Update a Managed Kafka cluster",
+   "destructive": false,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ],
+   "body": {
+    "required": true
+   }
+  },
+  {
+   "id": "kafka_consumer_group_detail",
+   "method": "GET",
+   "path": "/kafka-clusters/{uuid}/consumer-groups/{groupID}",
+   "summary": "Get Kafka consumer group detail",
+   "destructive": false,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "groupID",
+     "in": "path",
+     "required": true
+    },
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    },
+    {
+     "name": "forceRefresh",
+     "in": "query",
+     "required": false
+    }
+   ]
+  },
+  {
+   "id": "kafka_consumer_group_details",
+   "method": "GET",
+   "path": "/kafka-clusters/{uuid}/consumer-group-details",
+   "summary": "Get every consumer group's detail",
+   "destructive": false,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    },
+    {
+     "name": "forceRefresh",
+     "in": "query",
+     "required": false
+    }
+   ]
+  },
+  {
+   "id": "kafka_consumer_group_list",
+   "method": "GET",
+   "path": "/kafka-clusters/{uuid}/consumer-groups",
+   "summary": "List consumer groups",
+   "destructive": false,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    },
+    {
+     "name": "forceRefresh",
+     "in": "query",
+     "required": false
+    }
+   ]
+  },
+  {
+   "id": "kafka_managed_user_create",
+   "method": "POST",
+   "path": "/kafka-clusters/{uuid}/managed-users",
+   "summary": "Create a Managed Kafka cluster's user",
+   "destructive": false,
+   "returnsCredentials": true,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ],
+   "body": {
+    "required": true
+   }
+  },
+  {
+   "id": "kafka_managed_user_credentials",
+   "method": "GET",
+   "path": "/kafka-clusters/{uuid}/managed-users/{userUUID}/credentials",
+   "summary": "Get a Managed Kafka cluster's user's password",
+   "destructive": false,
+   "returnsCredentials": true,
+   "parameters": [
+    {
+     "name": "userUUID",
+     "in": "path",
+     "required": true
+    },
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ]
+  },
+  {
+   "id": "kafka_managed_user_delete",
+   "method": "DELETE",
+   "path": "/kafka-clusters/{uuid}/managed-users/{userUUID}",
+   "summary": "Delete a Managed Kafka cluster's user",
+   "destructive": true,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "userUUID",
+     "in": "path",
+     "required": true
+    },
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ]
+  },
+  {
+   "id": "kafka_managed_user_list",
+   "method": "GET",
+   "path": "/kafka-clusters/{uuid}/managed-users",
+   "summary": "List a Managed Kafka cluster's users",
+   "destructive": false,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ]
+  },
+  {
+   "id": "kafka_managed_user_update",
+   "method": "PATCH",
+   "path": "/kafka-clusters/{uuid}/managed-users/{userUUID}",
+   "summary": "Change a Managed Kafka cluster's user's ACLs",
+   "destructive": true,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "userUUID",
+     "in": "path",
+     "required": true
+    },
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ],
+   "body": {
+    "required": true
+   }
+  },
+  {
+   "id": "kafka_topic_create",
+   "method": "POST",
+   "path": "/kafka-clusters/{uuid}/topics",
+   "summary": "Create a Kafka topic",
+   "destructive": false,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ],
+   "body": {
+    "required": true
+   }
+  },
+  {
+   "id": "kafka_topic_delete",
+   "method": "DELETE",
+   "path": "/kafka-clusters/{uuid}/topics/{topic}",
+   "summary": "Delete a Kafka topic",
+   "destructive": true,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "topic",
+     "in": "path",
+     "required": true
+    },
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ]
+  },
+  {
+   "id": "kafka_topic_detail",
+   "method": "GET",
+   "path": "/kafka-clusters/{uuid}/topics/{topic}",
+   "summary": "Get Kafka topic detail",
+   "destructive": false,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "topic",
+     "in": "path",
+     "required": true
+    },
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    },
+    {
+     "name": "forceRefresh",
+     "in": "query",
+     "required": false
+    }
+   ]
+  },
+  {
+   "id": "kafka_topic_latest_message",
+   "method": "GET",
+   "path": "/kafka-clusters/{uuid}/topics/{topic}/latest-message",
+   "summary": "Get latest Kafka topic message",
+   "destructive": false,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "topic",
+     "in": "path",
+     "required": true
+    },
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ]
+  },
+  {
+   "id": "kafka_topic_list",
+   "method": "GET",
+   "path": "/kafka-clusters/{uuid}/topics",
+   "summary": "List Kafka topics",
+   "destructive": false,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    },
+    {
+     "name": "forceRefresh",
+     "in": "query",
+     "required": false
+    }
+   ]
+  },
+  {
+   "id": "kafka_topic_messages",
+   "method": "GET",
+   "path": "/kafka-clusters/{uuid}/topics/{topic}/messages",
+   "summary": "Get newest Kafka topic messages",
+   "destructive": false,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "topic",
+     "in": "path",
+     "required": true
+    },
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    },
+    {
+     "name": "limit",
+     "in": "query",
+     "required": false
+    },
+    {
+     "name": "after",
+     "in": "query",
+     "required": false
+    }
+   ]
+  },
+  {
+   "id": "kafka_topic_partitions_increase",
+   "method": "POST",
+   "path": "/kafka-clusters/{uuid}/topics/{topic}/partitions",
+   "summary": "Increase Kafka topic partitions",
+   "destructive": true,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "topic",
+     "in": "path",
+     "required": true
+    },
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ],
+   "body": {
+    "required": true
+   }
+  },
+  {
+   "id": "kafka_topic_retention_update",
+   "method": "POST",
+   "path": "/kafka-clusters/{uuid}/topics/{topic}/retention",
+   "summary": "Change Kafka topic retention",
+   "destructive": true,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "topic",
+     "in": "path",
+     "required": true
+    },
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ],
+   "body": {
+    "required": true
+   }
+  },
+  {
+   "id": "kafka_topic_settings_update",
+   "method": "POST",
+   "path": "/kafka-clusters/{uuid}/topics/{topic}",
+   "summary": "Change Kafka topic settings",
+   "destructive": true,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "topic",
+     "in": "path",
+     "required": true
+    },
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ],
+   "body": {
+    "required": true
+   }
+  },
+  {
+   "id": "kafka_topic_sizes",
+   "method": "GET",
+   "path": "/kafka-clusters/{uuid}/topic-sizes",
+   "summary": "Get Kafka topic partition sizes",
+   "destructive": false,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    },
+    {
+     "name": "forceRefresh",
+     "in": "query",
+     "required": false
+    }
+   ]
+  },
+  {
+   "id": "kafka_user_create",
+   "method": "POST",
+   "path": "/kafka-clusters/{uuid}/users",
+   "summary": "Create a Kafka user",
+   "destructive": false,
+   "returnsCredentials": true,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ],
+   "body": {
+    "required": true
+   }
+  },
+  {
+   "id": "kafka_user_credentials",
+   "method": "GET",
+   "path": "/kafka-clusters/{uuid}/users/{userUUID}/credentials",
+   "summary": "Get Kafka user credentials",
+   "destructive": false,
+   "returnsCredentials": true,
+   "parameters": [
+    {
+     "name": "userUUID",
+     "in": "path",
+     "required": true
+    },
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ]
+  },
+  {
+   "id": "kafka_user_delete",
+   "method": "DELETE",
+   "path": "/kafka-clusters/{uuid}/users/{userUUID}",
+   "summary": "Delete a Kafka user",
+   "destructive": true,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "userUUID",
+     "in": "path",
+     "required": true
+    },
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ]
+  },
+  {
+   "id": "kafka_user_detail",
+   "method": "GET",
+   "path": "/kafka-clusters/{uuid}/users/{userUUID}",
+   "summary": "Get a Kafka user",
+   "destructive": false,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "userUUID",
+     "in": "path",
+     "required": true
+    },
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ]
+  },
+  {
+   "id": "kafka_user_list",
+   "method": "GET",
+   "path": "/kafka-clusters/{uuid}/users",
+   "summary": "List Kafka users",
+   "destructive": false,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ]
+  },
+  {
+   "id": "pipeline_backfill_tables",
+   "method": "POST",
+   "path": "/pipelines/{uuid}/backfill",
+   "summary": "Backfill pipeline tables",
+   "destructive": true,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ],
+   "body": {
+    "required": true
+   }
+  },
+  {
+   "id": "pipeline_cancel_backfill_tables",
+   "method": "POST",
+   "path": "/pipelines/{uuid}/backfill/cancel",
+   "summary": "Cancel backfill",
+   "destructive": true,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ],
+   "body": {
+    "required": true
+   }
+  },
+  {
+   "id": "pipeline_create",
+   "method": "POST",
+   "path": "/pipelines",
+   "summary": "Create a pipeline on an existing source reader",
+   "destructive": false,
+   "returnsCredentials": false,
+   "body": {
+    "required": true
+   }
+  },
+  {
+   "id": "pipeline_create_from_source",
+   "method": "POST",
+   "path": "/pipelines/create-from-source",
+   "summary": "Create a new pipeline from a source",
+   "destructive": false,
+   "returnsCredentials": false,
+   "body": {
+    "required": true
+   }
+  },
+  {
+   "id": "pipeline_delete",
+   "method": "DELETE",
+   "path": "/pipelines/{uuid}",
+   "summary": "Delete pipeline",
+   "destructive": true,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ]
+  },
+  {
+   "id": "pipeline_detail",
+   "method": "GET",
+   "path": "/pipelines/{uuid}",
+   "summary": "Get pipeline configuration",
+   "destructive": false,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    },
+    {
+     "name": "includeRelatedObjects",
+     "in": "query",
+     "required": false
+    }
+   ]
+  },
+  {
+   "id": "pipeline_detect_schema_changes",
+   "method": "POST",
+   "path": "/pipelines/{uuid}/detect-schema-changes",
+   "summary": "Detect schema changes",
+   "destructive": false,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ]
+  },
+  {
+   "id": "pipeline_error_logs",
+   "method": "GET",
+   "path": "/pipelines/{uuid}/error-logs",
+   "summary": "List pipeline error logs",
+   "destructive": false,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    },
+    {
+     "name": "limit",
+     "in": "query",
+     "required": false
+    }
+   ]
+  },
+  {
+   "id": "pipeline_list",
+   "method": "GET",
+   "path": "/pipelines",
+   "summary": "List pipelines",
+   "destructive": false,
+   "returnsCredentials": false
+  },
+  {
+   "id": "pipeline_start",
+   "method": "POST",
+   "path": "/pipelines/{uuid}/start",
+   "summary": "Start pipeline",
+   "destructive": false,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ],
+   "body": {
+    "required": false
+   }
+  },
+  {
+   "id": "pipeline_trigger_automatic_schema_changes",
+   "method": "POST",
+   "path": "/pipelines/{uuid}/automatic-schema-changes",
+   "summary": "Trigger automatic schema changes for a pipeline",
+   "destructive": true,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    },
+    {
+     "name": "forceRefresh",
+     "in": "query",
+     "required": false
+    }
+   ]
+  },
+  {
+   "id": "pipeline_update",
+   "method": "POST",
+   "path": "/pipelines/{uuid}",
+   "summary": "Update pipeline",
+   "destructive": true,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ],
+   "body": {
+    "required": true
+   }
+  },
+  {
+   "id": "pipeline_update_status",
+   "method": "POST",
+   "path": "/pipelines/{uuid}/status",
+   "summary": "Update pipeline status",
+   "destructive": false,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ],
+   "body": {
+    "required": true
+   }
+  },
+  {
+   "id": "pipeline_update_tables",
+   "method": "PATCH",
+   "path": "/pipelines/{uuid}/tables",
+   "summary": "Add or change pipeline tables",
+   "destructive": false,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ],
+   "body": {
+    "required": true
+   }
+  },
+  {
+   "id": "pipeline_update_with_source_reader",
+   "method": "POST",
+   "path": "/pipelines/{uuid}/update-with-source-reader",
+   "summary": "Update pipeline with source reader",
+   "destructive": false,
+   "returnsCredentials": true,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ],
+   "body": {
+    "required": true
+   }
+  },
+  {
+   "id": "pipeline_usage",
+   "method": "GET",
+   "path": "/pipelines/{uuid}/usage",
+   "summary": "Get pipeline usage",
+   "destructive": false,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    },
+    {
+     "name": "from",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "to",
+     "in": "query",
+     "required": true
+    },
+    {
+     "name": "excludeBackfills",
+     "in": "query",
+     "required": false
+    }
+   ]
+  },
+  {
+   "id": "pipeline_validate_unsaved_destination",
+   "method": "POST",
+   "path": "/pipelines/validate-unsaved-destination",
+   "summary": "Validate unsaved destination",
+   "destructive": false,
+   "returnsCredentials": false,
+   "body": {
+    "required": true
+   }
+  },
+  {
+   "id": "pipeline_validate_unsaved_source",
+   "method": "POST",
+   "path": "/pipelines/validate-unsaved-source",
+   "summary": "Validate unsaved source",
+   "destructive": false,
+   "returnsCredentials": false,
+   "body": {
+    "required": true
+   }
+  },
+  {
+   "id": "private_link_connection_create",
+   "method": "POST",
+   "path": "/privatelink-connections",
+   "summary": "Create a PrivateLink connection",
+   "destructive": false,
+   "returnsCredentials": false,
+   "body": {
+    "required": true
+   }
+  },
+  {
+   "id": "private_link_connection_delete",
+   "method": "DELETE",
+   "path": "/privatelink-connections/{uuid}",
+   "summary": "Delete a PrivateLink connection",
+   "destructive": true,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ]
+  },
+  {
+   "id": "private_link_connection_detail",
+   "method": "GET",
+   "path": "/privatelink-connections/{uuid}",
+   "summary": "Get a PrivateLink connection",
+   "destructive": false,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ]
+  },
+  {
+   "id": "private_link_connection_update",
+   "method": "POST",
+   "path": "/privatelink-connections/{uuid}",
+   "summary": "Update a PrivateLink connection",
+   "destructive": false,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ],
+   "body": {
+    "required": true
+   }
+  },
+  {
+   "id": "snowflake_eco_schedule_create",
+   "method": "POST",
+   "path": "/snowflake-eco-schedules",
+   "summary": "Create a Snowflake eco schedule",
+   "destructive": false,
+   "returnsCredentials": false,
+   "body": {
+    "required": true
+   }
+  },
+  {
+   "id": "snowflake_eco_schedule_delete",
+   "method": "DELETE",
+   "path": "/snowflake-eco-schedules/{uuid}",
+   "summary": "Delete a Snowflake eco schedule",
+   "destructive": true,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ]
+  },
+  {
+   "id": "snowflake_eco_schedule_detail",
+   "method": "GET",
+   "path": "/snowflake-eco-schedules/{uuid}",
+   "summary": "Get a Snowflake eco schedule",
+   "destructive": false,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ]
+  },
+  {
+   "id": "snowflake_eco_schedule_list",
+   "method": "GET",
+   "path": "/snowflake-eco-schedules",
+   "summary": "List Snowflake eco schedules",
+   "destructive": false,
+   "returnsCredentials": false
+  },
+  {
+   "id": "snowflake_eco_schedule_update",
+   "method": "POST",
+   "path": "/snowflake-eco-schedules/{uuid}",
+   "summary": "Update a Snowflake eco schedule",
+   "destructive": true,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ],
+   "body": {
+    "required": true
+   }
+  },
+  {
+   "id": "source_reader_create",
+   "method": "POST",
+   "path": "/source-readers",
+   "summary": "Create a source reader",
+   "destructive": false,
+   "returnsCredentials": true,
+   "body": {
+    "required": true
+   }
+  },
+  {
+   "id": "source_reader_delete",
+   "method": "DELETE",
+   "path": "/source-readers/{uuid}",
+   "summary": "Delete a source reader",
+   "destructive": true,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ]
+  },
+  {
+   "id": "source_reader_deploy",
+   "method": "POST",
+   "path": "/source-readers/{uuid}/deploy",
+   "summary": "Deploy a source reader",
+   "destructive": false,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ]
+  },
+  {
+   "id": "source_reader_detail",
+   "method": "GET",
+   "path": "/source-readers/{uuid}",
+   "summary": "Get a source reader",
+   "destructive": false,
+   "returnsCredentials": true,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ]
+  },
+  {
+   "id": "source_reader_list",
+   "method": "GET",
+   "path": "/source-readers",
+   "summary": "List source readers",
+   "destructive": false,
+   "returnsCredentials": true
+  },
+  {
+   "id": "source_reader_share",
+   "method": "POST",
+   "path": "/source-readers/{uuid}/share",
+   "summary": "Share a source reader",
+   "destructive": false,
+   "returnsCredentials": true,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ]
+  },
+  {
+   "id": "source_reader_update",
+   "method": "POST",
+   "path": "/source-readers/{uuid}",
+   "summary": "Update a source reader",
+   "destructive": true,
+   "returnsCredentials": true,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ],
+   "body": {
+    "required": true
+   }
+  },
+  {
+   "id": "source_reader_update_status",
+   "method": "POST",
+   "path": "/source-readers/{uuid}/status",
+   "summary": "Update source reader status",
+   "destructive": false,
+   "returnsCredentials": true,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ],
+   "body": {
+    "required": true
+   }
+  },
+  {
+   "id": "source_reader_validate_unsaved",
+   "method": "POST",
+   "path": "/source-readers/validate-unsaved",
+   "summary": "Validate an unsaved source reader",
+   "destructive": false,
+   "returnsCredentials": false,
+   "body": {
+    "required": true
+   }
+  },
+  {
+   "id": "ssh_tunnel_create",
+   "method": "POST",
+   "path": "/ssh-tunnels",
+   "summary": "Create an SSH tunnel",
+   "destructive": false,
+   "returnsCredentials": false,
+   "body": {
+    "required": true
+   }
+  },
+  {
+   "id": "ssh_tunnel_delete",
+   "method": "DELETE",
+   "path": "/ssh-tunnels/{uuid}",
+   "summary": "Delete an SSH tunnel",
+   "destructive": true,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ]
+  },
+  {
+   "id": "ssh_tunnel_detail",
+   "method": "GET",
+   "path": "/ssh-tunnels/{uuid}",
+   "summary": "Get an SSH tunnel",
+   "destructive": false,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ]
+  },
+  {
+   "id": "ssh_tunnel_update",
+   "method": "POST",
+   "path": "/ssh-tunnels/{uuid}",
+   "summary": "Update an SSH tunnel",
+   "destructive": false,
+   "returnsCredentials": false,
+   "parameters": [
+    {
+     "name": "uuid",
+     "in": "path",
+     "required": true
+    }
+   ],
+   "body": {
+    "required": true
+   }
+  },
+  {
+   "id": "unsaved_connector_create_database",
+   "method": "POST",
+   "path": "/connectors/new-database",
+   "summary": "Create a database on an unsaved connector",
+   "destructive": false,
+   "returnsCredentials": false,
+   "body": {
+    "required": true
+   }
+  },
+  {
+   "id": "unsaved_connector_create_schema",
+   "method": "POST",
+   "path": "/connectors/new-schema",
+   "summary": "Create a schema on an unsaved connector",
+   "destructive": false,
+   "returnsCredentials": false,
+   "body": {
+    "required": true
+   }
+  },
+  {
+   "id": "unsaved_connector_create_snowflake_warehouse",
+   "method": "POST",
+   "path": "/connectors/new-snowflake-warehouse",
+   "summary": "Create a Snowflake warehouse on an unsaved connector",
+   "destructive": false,
+   "returnsCredentials": false,
+   "body": {
+    "required": true
+   }
+  },
+  {
+   "id": "unsaved_connector_fetch_databases",
+   "method": "POST",
+   "path": "/connectors/databases",
+   "summary": "Fetch databases for an unsaved connector",
+   "destructive": false,
+   "returnsCredentials": false,
+   "body": {
+    "required": true
+   }
+  },
+  {
+   "id": "unsaved_connector_fetch_postgres_publications",
+   "method": "POST",
+   "path": "/connectors/postgres-publications",
+   "summary": "List PostgreSQL publications for an unsaved connector",
+   "destructive": false,
+   "returnsCredentials": false,
+   "body": {
+    "required": true
+   }
+  },
+  {
+   "id": "unsaved_connector_fetch_schemas",
+   "method": "POST",
+   "path": "/connectors/schemas",
+   "summary": "Fetch schemas for an unsaved connector",
+   "destructive": false,
+   "returnsCredentials": false,
+   "body": {
+    "required": true
+   }
+  },
+  {
+   "id": "unsaved_connector_fetch_tables",
+   "method": "POST",
+   "path": "/connectors/tables",
+   "summary": "Fetch tables for an unsaved connector",
+   "destructive": false,
+   "returnsCredentials": false,
+   "body": {
+    "required": true
+   }
+  },
+  {
+   "id": "unsaved_connector_ping",
+   "method": "POST",
+   "path": "/connectors/ping",
+   "summary": "Ping a connector",
+   "destructive": false,
+   "returnsCredentials": false,
+   "body": {
+    "required": true
+   }
+  }
+ ]
+}
