@@ -20,6 +20,33 @@ func TestNew_BaseURL(t *testing.T) {
 	}
 }
 
+func TestDo_LostWrite(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path == "/cut" {
+			w.Header().Set("Content-Length", "100")
+			_ = http.NewResponseController(w).Flush()
+		}
+		panic(http.ErrAbortHandler)
+	}))
+	api, err := New(server.URL, "key", "test")
+	if err != nil {
+		t.Fatal(err)
+	}
+	// The connection drops after the request arrived, before or during the answer.
+	for _, path := range []string{"/drop", "/cut"} {
+		_, err = api.Do(t.Context(), http.MethodPost, path, nil, nil)
+		if err == nil || !strings.Contains(err.Error(), "may have gone through") {
+			t.Errorf("%s: error = %v, want it to say the change may have gone through", path, err)
+		}
+	}
+	// Nothing listens any more, so the request can't have left.
+	server.Close()
+	_, err = api.Do(t.Context(), http.MethodPost, "/drop", nil, nil)
+	if err == nil || strings.Contains(err.Error(), "may have gone through") {
+		t.Errorf("error = %v, want a plain connection error", err)
+	}
+}
+
 func TestDo_Errors(t *testing.T) {
 	assertFails := func(status int, body, want string) {
 		t.Helper()

@@ -108,7 +108,7 @@ func TestPipelinesErrors(t *testing.T) {
 }
 
 func TestPipelinesStatus(t *testing.T) {
-	newFakeAPI(t, readRoutes())
+	fake := newFakeAPI(t, readRoutes())
 	{
 		got := runCLI(t, "pipelines", "status", "orders")
 		assertCode(t, got, 0)
@@ -121,5 +121,12 @@ func TestPipelinesStatus(t *testing.T) {
 		assertEqual(t, summary.RowsProcessed, 1234)
 		assertEqual(t, summary.Tables["streaming"], 2)
 		assertEqual(t, len(summary.Errors), 1)
+	}
+	{
+		// A deploy that is still running replaces the last one's error.
+		fake.routes[orderPath] = strings.Replace(orderDetail, `"lastDeployError"`, `"isDeploying":true,"lastDeployError"`, 1)
+		got := runCLI(t, "pipelines", "status", "orders")
+		assertContains(t, got.stdout, "A deploy is running")
+		assertEqual(t, strings.Contains(got.stdout, "Last deploy failed"), false)
 	}
 }

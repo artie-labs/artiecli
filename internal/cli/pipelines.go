@@ -20,6 +20,7 @@ type pipeline struct {
 	Status          string    `json:"status"`
 	SourceType      string    `json:"sourceType"`
 	CreatedAt       time.Time `json:"createdAt"`
+	IsDeploying     bool      `json:"isDeploying"`
 	LastDeployError string    `json:"lastDeployError"`
 }
 
@@ -37,14 +38,19 @@ type table struct {
 	Schema string `json:"schema"`
 	Name   string `json:"name"`
 	Status string `json:"status"`
+	// DisableReplication is true when only the table's history copy is replicated.
+	DisableReplication bool `json:"disableReplication"`
 }
 
 func (cli app) pipelinesCommand() *cobra.Command {
-	return group("pipelines", "List and inspect pipelines",
+	return group("pipelines", "List, inspect and change pipelines",
 		cli.pipelinesListCommand(),
 		cli.pipelinesGetCommand(),
 		cli.pipelinesStatusCommand(),
 		cli.pipelinesErrorsCommand(),
+		cli.pipelinesPauseCommand(),
+		cli.pipelinesResumeCommand(),
+		cli.pipelinesBackfillCommand(),
 	)
 }
 

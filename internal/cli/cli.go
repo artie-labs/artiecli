@@ -32,6 +32,8 @@ type Terminal struct {
 	In  io.Reader
 	Out io.Writer
 	Err io.Writer
+	// IsInteractive is true when a person can see a prompt and answer it.
+	IsInteractive bool
 	// ReadSecret reads one line from a person without showing it. It is nil when In is not a terminal.
 	ReadSecret func() (string, error)
 }

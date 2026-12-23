@@ -5,8 +5,10 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
+	"net"
 	"net/http"
 	"net/url"
 	"slices"
@@ -88,13 +90,13 @@ func (client Client) Do(ctx context.Context, method, path string, query url.Valu
 
 	resp, err := client.httpClient.Do(req)
 	if err != nil {
-		return nil, fmt.Errorf("could not reach the Artie API: %w", err)
+		return nil, noAnswer(method, err)
 	}
 	defer func() { _ = resp.Body.Close() }()
 
 	out, err := io.ReadAll(resp.Body)
 	if err != nil {
-		return nil, fmt.Errorf("failed to read the API's response: %w", err)
+		return nil, noAnswer(method, err)
 	}
 
 	// 2. Turn anything but a usable success into an error.
@@ -105,6 +107,18 @@ func (client Client) Do(ctx context.Context, method, path string, query url.Valu
 		return nil, fmt.Errorf("the API answered HTTP 200 but the body is not JSON, check ARTIE_API_URL")
 	}
 	return out, nil
+}
+
+func noAnswer(method string, err error) error {
+	var connection *net.OpError
+	switch {
+	case method == http.MethodGet:
+	// The connection never opened, so nothing was sent.
+	case errors.As(err, &connection) && connection.Op == "dial":
+	default:
+		return fmt.Errorf("no answer from the Artie API, the change may have gone through, check before trying again: %w", err)
+	}
+	return fmt.Errorf("no answer from the Artie API: %w", err)
 }
 
 func buildError(statusCode int, body []byte) error {
