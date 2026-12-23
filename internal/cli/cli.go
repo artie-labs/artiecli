@@ -8,7 +8,10 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"net/url"
 	"os"
+	"strings"
+	"unicode"
 
 	"github.com/spf13/cobra"
 
@@ -61,7 +64,7 @@ func Run(ctx context.Context, args []string, version string, terminal Terminal) 
 	if err == nil {
 		return exitOK
 	}
-	_, _ = fmt.Fprintf(terminal.Err, "artie: %v\n", err)
+	_, _ = fmt.Fprintf(terminal.Err, "artie: %s\n", printable(err.Error()))
 
 	if !started {
 		return exitUsage
@@ -94,12 +97,12 @@ func (cli app) clientFor(apiKey string) (client.Client, error) {
 }
 
 // get reads one resource into response, and also returns the API's own JSON for --json.
-func (cli app) get(ctx context.Context, path string, response any) ([]byte, error) {
+func (cli app) get(ctx context.Context, path string, query url.Values, response any) ([]byte, error) {
 	api, err := cli.client()
 	if err != nil {
 		return nil, err
 	}
-	body, err := api.Do(ctx, http.MethodGet, path)
+	body, err := api.Do(ctx, http.MethodGet, path, query)
 	if err != nil {
 		return nil, err
 	}
@@ -113,4 +116,25 @@ func (cli app) get(ctx context.Context, path string, response any) ([]byte, erro
 func (cli app) printBody(body []byte) error {
 	_, err := fmt.Fprintf(cli.Out, "%s\n", body)
 	return err
+}
+
+func (cli app) printJSON(value any) error {
+	encoder := json.NewEncoder(cli.Out)
+	encoder.SetEscapeHTML(false)
+	encoder.SetIndent("", "  ")
+	return encoder.Encode(value)
+}
+
+// printable stops text from the API from sending control codes to the terminal.
+func printable(text string) string {
+	return strings.Map(func(char rune) rune {
+		if unicode.IsControl(char) && char != '\n' {
+			return ' '
+		}
+		return char
+	}, text)
+}
+
+func oneLine(text string) string {
+	return strings.Join(strings.Fields(printable(text)), " ")
 }

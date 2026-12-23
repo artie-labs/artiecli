@@ -70,9 +70,13 @@ func keepsKeyPrivate(target *url.URL) bool {
 }
 
 // Do sends one request and returns the response body. It never retries, because a write might have gone through.
-func (client Client) Do(ctx context.Context, method, path string) ([]byte, error) {
+func (client Client) Do(ctx context.Context, method, path string, query url.Values) ([]byte, error) {
 	// 1. Send the request.
-	req, err := http.NewRequestWithContext(ctx, method, client.baseURL+path, nil)
+	target := client.baseURL + path
+	if len(query) > 0 {
+		target += "?" + query.Encode()
+	}
+	req, err := http.NewRequestWithContext(ctx, method, target, nil)
 	if err != nil {
 		return nil, fmt.Errorf("failed to build the request: %w", err)
 	}

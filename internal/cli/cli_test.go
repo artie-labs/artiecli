@@ -55,6 +55,10 @@ func (f *fakeAPI) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(f.status)
 		return
 	}
+	// The usage window depends on the clock, so its route is matched by path.
+	if strings.HasSuffix(r.URL.Path, "/usage") {
+		request = r.Method + " " + r.URL.Path
+	}
 	response, ok := f.routes[request]
 	if !ok {
 		w.WriteHeader(http.StatusNotFound)
