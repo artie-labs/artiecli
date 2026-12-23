@@ -76,6 +76,10 @@ func (f *fakeAPI) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	_, _ = w.Write([]byte(response))
 }
 
+func (f *fakeAPI) lastRequest() string {
+	return f.requests[len(f.requests)-1] + " " + f.lastBody
+}
+
 type result struct {
 	code           int
 	stdout, stderr string

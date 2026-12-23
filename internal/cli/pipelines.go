@@ -40,11 +40,14 @@ type table struct {
 }
 
 func (cli app) pipelinesCommand() *cobra.Command {
-	return group("pipelines", "List and inspect pipelines",
+	return group("pipelines", "List, inspect and change pipelines",
 		cli.pipelinesListCommand(),
 		cli.pipelinesGetCommand(),
 		cli.pipelinesStatusCommand(),
 		cli.pipelinesErrorsCommand(),
+		cli.pipelinesPauseCommand(),
+		cli.pipelinesResumeCommand(),
+		cli.pipelinesBackfillCommand(),
 	)
 }
 
