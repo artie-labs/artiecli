@@ -181,7 +181,9 @@ func (cli app) summarize(ctx context.Context, uuid string, since time.Time) (pip
 
 func (cli app) printSummary(summary pipelineSummary) error {
 	_, _ = fmt.Fprintf(cli.Out, "%s (%s)\nStatus: %s\n", oneLine(summary.Name), summary.UUID, summary.Status)
-	if summary.LastDeployError != "" {
+	if summary.IsDeploying {
+		_, _ = fmt.Fprintln(cli.Out, "A deploy is running")
+	} else if summary.LastDeployError != "" {
 		_, _ = fmt.Fprintf(cli.Out, "Last deploy failed: %s\n", oneLine(summary.LastDeployError))
 	}
 	for _, status := range slices.Sorted(maps.Keys(summary.Tables)) {
