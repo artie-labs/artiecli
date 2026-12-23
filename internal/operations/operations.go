@@ -21,8 +21,8 @@ type Operation struct {
 	Method  string `json:"method"`
 	Path    string `json:"path"`
 	Summary string `json:"summary"`
-	// Destructive operations can delete or replace something.
-	Destructive bool `json:"destructive"`
+	// NeedsConfirmation is true for operations that are, or might be, destructive.
+	NeedsConfirmation bool `json:"needsConfirmation"`
 	// ReturnsCredentials means the answer can hold passwords or keys.
 	ReturnsCredentials bool        `json:"returnsCredentials"`
 	Parameters         []Parameter `json:"parameters,omitempty"`

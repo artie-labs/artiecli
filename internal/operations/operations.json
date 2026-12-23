@@ -6,7 +6,7 @@
    "method": "GET",
    "path": "/analytics",
    "summary": "Query analytics data",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -56,7 +56,7 @@
    "method": "POST",
    "path": "/column-hashing-salts",
    "summary": "Create a column hashing salt",
-   "destructive": false,
+   "needsConfirmation": true,
    "returnsCredentials": true,
    "body": {
     "required": true
@@ -67,7 +67,7 @@
    "method": "DELETE",
    "path": "/column-hashing-salts/{uuid}",
    "summary": "Delete a column hashing salt",
-   "destructive": true,
+   "needsConfirmation": true,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -82,7 +82,7 @@
    "method": "GET",
    "path": "/column-hashing-salts/{uuid}",
    "summary": "Get a column hashing salt",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": true,
    "parameters": [
     {
@@ -97,7 +97,7 @@
    "method": "GET",
    "path": "/column-hashing-salts",
    "summary": "List column hashing salts",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false
   },
   {
@@ -105,7 +105,7 @@
    "method": "POST",
    "path": "/column-hashing-salts/{uuid}/preview",
    "summary": "Preview a column hashing salt",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -123,7 +123,7 @@
    "method": "POST",
    "path": "/column-hashing-salts/{uuid}",
    "summary": "Update a column hashing salt",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -141,7 +141,7 @@
    "method": "POST",
    "path": "/company/automatic-schema-changes",
    "summary": "Trigger automatic schema changes for all pipelines",
-   "destructive": true,
+   "needsConfirmation": true,
    "returnsCredentials": false
   },
   {
@@ -149,7 +149,7 @@
    "method": "POST",
    "path": "/connectors",
    "summary": "Create a connector",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": true,
    "body": {
     "required": true
@@ -160,7 +160,7 @@
    "method": "DELETE",
    "path": "/connectors/{uuid}",
    "summary": "Delete a connector",
-   "destructive": true,
+   "needsConfirmation": true,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -175,7 +175,7 @@
    "method": "GET",
    "path": "/connectors/{uuid}",
    "summary": "Get a saved connector",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": true,
    "parameters": [
     {
@@ -190,7 +190,7 @@
    "method": "POST",
    "path": "/connectors/{uuid}/postgres-drop-replication-slot",
    "summary": "Drop a PostgreSQL replication slot",
-   "destructive": true,
+   "needsConfirmation": true,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -208,7 +208,7 @@
    "method": "GET",
    "path": "/connectors/{uuid}/databases",
    "summary": "Fetch databases for a saved connector",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -228,7 +228,7 @@
    "method": "GET",
    "path": "/connectors/{uuid}/postgres-replication-slots",
    "summary": "List PostgreSQL replication slots",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -248,7 +248,7 @@
    "method": "GET",
    "path": "/connectors/{uuid}/postgres-settings",
    "summary": "Fetch PostgreSQL settings",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -268,7 +268,7 @@
    "method": "GET",
    "path": "/connectors/{uuid}/schemas",
    "summary": "Fetch schemas for a saved connector",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -288,7 +288,7 @@
    "method": "GET",
    "path": "/connectors/{uuid}/detail",
    "summary": "Fetch table detail for a saved connector",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -323,7 +323,7 @@
    "method": "GET",
    "path": "/connectors/{uuid}/tables",
    "summary": "Fetch tables for a saved connector",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -348,7 +348,7 @@
    "method": "POST",
    "path": "/connectors/{uuid}/generate-shadow-script",
    "summary": "Generate Oracle shadow table script",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -366,7 +366,7 @@
    "method": "GET",
    "path": "/connectors",
    "summary": "List connectors",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -381,7 +381,7 @@
    "method": "POST",
    "path": "/connectors/{uuid}/start-dynamodb-export",
    "summary": "Start a DynamoDB export",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -399,7 +399,7 @@
    "method": "POST",
    "path": "/connectors/{uuid}",
    "summary": "Update a connector",
-   "destructive": false,
+   "needsConfirmation": true,
    "returnsCredentials": true,
    "parameters": [
     {
@@ -417,7 +417,7 @@
    "method": "GET",
    "path": "/data-catalog/openlineage",
    "summary": "Export OpenLineage events",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -437,7 +437,7 @@
    "method": "GET",
    "path": "/data-catalog/pii-columns",
    "summary": "List columns that look like personal data",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -457,7 +457,7 @@
    "method": "GET",
    "path": "/data-catalog/tables/context",
    "summary": "Get a table's context from the data catalog",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -487,7 +487,7 @@
    "method": "GET",
    "path": "/data-catalog/tables/impact",
    "summary": "Get what a table change can break",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -517,7 +517,7 @@
    "method": "GET",
    "path": "/data-catalog/tables/schema-history",
    "summary": "Get a table's schema history",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -547,7 +547,7 @@
    "method": "GET",
    "path": "/data-catalog/tables",
    "summary": "Search the data catalog's tables",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -567,7 +567,7 @@
    "method": "POST",
    "path": "/encryption-keys",
    "summary": "Create an encryption key",
-   "destructive": false,
+   "needsConfirmation": true,
    "returnsCredentials": true,
    "body": {
     "required": true
@@ -578,7 +578,7 @@
    "method": "DELETE",
    "path": "/encryption-keys/{uuid}",
    "summary": "Delete an encryption key",
-   "destructive": true,
+   "needsConfirmation": true,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -593,7 +593,7 @@
    "method": "GET",
    "path": "/encryption-keys/{uuid}",
    "summary": "Get an encryption key",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": true,
    "parameters": [
     {
@@ -608,7 +608,7 @@
    "method": "GET",
    "path": "/encryption-keys",
    "summary": "List encryption keys",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false
   },
   {
@@ -616,7 +616,7 @@
    "method": "POST",
    "path": "/encryption-keys/{uuid}",
    "summary": "Update an encryption key",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -634,7 +634,7 @@
    "method": "POST",
    "path": "/ingestion-api-keys",
    "summary": "Create an ingestion API key",
-   "destructive": false,
+   "needsConfirmation": true,
    "returnsCredentials": true,
    "body": {
     "required": true
@@ -645,7 +645,7 @@
    "method": "DELETE",
    "path": "/ingestion-api-keys/{uuid}",
    "summary": "Delete an ingestion API key",
-   "destructive": true,
+   "needsConfirmation": true,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -660,7 +660,7 @@
    "method": "POST",
    "path": "/ingestion-api-keys/{uuid}",
    "summary": "Update an ingestion API key",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -678,7 +678,7 @@
    "method": "POST",
    "path": "/kafka-clusters/{uuid}/admin-users",
    "summary": "Create an admin Kafka user",
-   "destructive": false,
+   "needsConfirmation": true,
    "returnsCredentials": true,
    "parameters": [
     {
@@ -696,7 +696,7 @@
    "method": "GET",
    "path": "/kafka-clusters/{uuid}/admin-users/{userUUID}/credentials",
    "summary": "Get admin Kafka user credentials",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": true,
    "parameters": [
     {
@@ -716,7 +716,7 @@
    "method": "DELETE",
    "path": "/kafka-clusters/{uuid}/admin-users/{userUUID}",
    "summary": "Delete an admin Kafka user",
-   "destructive": true,
+   "needsConfirmation": true,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -736,7 +736,7 @@
    "method": "GET",
    "path": "/kafka-clusters/{uuid}/admin-users/{userUUID}",
    "summary": "Get an admin Kafka user",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -756,7 +756,7 @@
    "method": "GET",
    "path": "/kafka-clusters/{uuid}/admin-credentials",
    "summary": "Get a Managed Kafka cluster's admin credentials",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": true,
    "parameters": [
     {
@@ -771,7 +771,7 @@
    "method": "POST",
    "path": "/kafka-clusters/{uuid}/admin-credentials/rotate",
    "summary": "Generate a new Managed Kafka admin password",
-   "destructive": false,
+   "needsConfirmation": true,
    "returnsCredentials": true,
    "parameters": [
     {
@@ -786,7 +786,7 @@
    "method": "PUT",
    "path": "/kafka-clusters/{uuid}/allowed-cidrs",
    "summary": "Change a Managed Kafka cluster's allowlist",
-   "destructive": false,
+   "needsConfirmation": true,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -804,7 +804,7 @@
    "method": "GET",
    "path": "/kafka-clusters/{uuid}/broker-defaults",
    "summary": "List the Kafka defaults a Managed Kafka cluster runs with",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -819,7 +819,7 @@
    "method": "PUT",
    "path": "/kafka-clusters/{uuid}/broker-settings",
    "summary": "Change a Managed Kafka cluster's broker settings",
-   "destructive": false,
+   "needsConfirmation": true,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -837,7 +837,7 @@
    "method": "PUT",
    "path": "/kafka-clusters/{uuid}/brokers",
    "summary": "Add brokers to a Managed Kafka cluster",
-   "destructive": false,
+   "needsConfirmation": true,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -855,7 +855,7 @@
    "method": "POST",
    "path": "/kafka-clusters",
    "summary": "Create a Managed Kafka cluster",
-   "destructive": false,
+   "needsConfirmation": true,
    "returnsCredentials": false,
    "body": {
     "required": true
@@ -866,7 +866,7 @@
    "method": "DELETE",
    "path": "/kafka-clusters/{uuid}",
    "summary": "Delete a Managed Kafka cluster",
-   "destructive": true,
+   "needsConfirmation": true,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -881,7 +881,7 @@
    "method": "GET",
    "path": "/kafka-clusters/{uuid}",
    "summary": "Get a Kafka cluster",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -896,7 +896,7 @@
    "method": "POST",
    "path": "/kafka-clusters/estimate",
    "summary": "Estimate a Managed Kafka cluster's monthly cost",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "body": {
     "required": true
@@ -907,7 +907,7 @@
    "method": "PUT",
    "path": "/kafka-clusters/{uuid}/instance-type",
    "summary": "Change a Managed Kafka cluster's instance type",
-   "destructive": false,
+   "needsConfirmation": true,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -925,7 +925,7 @@
    "method": "GET",
    "path": "/kafka-clusters",
    "summary": "List Kafka clusters",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -940,7 +940,7 @@
    "method": "GET",
    "path": "/kafka-clusters/{uuid}/metrics-graph",
    "summary": "Get Kafka metrics graphs",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -965,7 +965,7 @@
    "method": "POST",
    "path": "/kafka-clusters/{uuid}/permanent-delete",
    "summary": "Permanently delete a Managed Kafka cluster",
-   "destructive": true,
+   "needsConfirmation": true,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -980,7 +980,7 @@
    "method": "GET",
    "path": "/kafka-clusters/{uuid}/rates",
    "summary": "Get Managed Kafka cluster rates",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -1000,7 +1000,7 @@
    "method": "POST",
    "path": "/kafka-clusters/{uuid}/rename",
    "summary": "Rename a Kafka cluster",
-   "destructive": false,
+   "needsConfirmation": true,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -1018,7 +1018,7 @@
    "method": "POST",
    "path": "/kafka-clusters/{uuid}/restore",
    "summary": "Restore a deleted Managed Kafka cluster",
-   "destructive": false,
+   "needsConfirmation": true,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -1033,7 +1033,7 @@
    "method": "POST",
    "path": "/kafka-clusters/{uuid}/retry",
    "summary": "Retry deploying a Managed Kafka cluster",
-   "destructive": false,
+   "needsConfirmation": true,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -1048,7 +1048,7 @@
    "method": "GET",
    "path": "/kafka-clusters/{uuid}/settings",
    "summary": "Get a BYOC Kafka cluster's settings",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -1068,7 +1068,7 @@
    "method": "PUT",
    "path": "/kafka-clusters/{uuid}/storage-autoscale",
    "summary": "Change a Managed Kafka cluster's storage autoscaling",
-   "destructive": false,
+   "needsConfirmation": true,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -1086,7 +1086,7 @@
    "method": "GET",
    "path": "/kafka-clusters/{uuid}/storage-graph",
    "summary": "Get Kafka storage graph",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -1111,7 +1111,7 @@
    "method": "PUT",
    "path": "/kafka-clusters/{uuid}/storage",
    "summary": "Grow a Managed Kafka cluster's broker storage",
-   "destructive": false,
+   "needsConfirmation": true,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -1129,7 +1129,7 @@
    "method": "GET",
    "path": "/kafka-clusters/{uuid}/summary",
    "summary": "Get Kafka cluster summary",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -1149,7 +1149,7 @@
    "method": "POST",
    "path": "/kafka-clusters/{uuid}/tiered-storage/sync",
    "summary": "Sync a Managed Kafka cluster's tiered storage now",
-   "destructive": false,
+   "needsConfirmation": true,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -1164,7 +1164,7 @@
    "method": "POST",
    "path": "/kafka-clusters/{uuid}/tiered-storage",
    "summary": "Change a Managed Kafka cluster's tiered storage settings",
-   "destructive": false,
+   "needsConfirmation": true,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -1182,7 +1182,7 @@
    "method": "POST",
    "path": "/kafka-clusters/{uuid}",
    "summary": "Update a Managed Kafka cluster",
-   "destructive": false,
+   "needsConfirmation": true,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -1200,7 +1200,7 @@
    "method": "GET",
    "path": "/kafka-clusters/{uuid}/consumer-groups/{groupID}",
    "summary": "Get Kafka consumer group detail",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -1225,7 +1225,7 @@
    "method": "GET",
    "path": "/kafka-clusters/{uuid}/consumer-group-details",
    "summary": "Get every consumer group's detail",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -1245,7 +1245,7 @@
    "method": "GET",
    "path": "/kafka-clusters/{uuid}/consumer-groups",
    "summary": "List consumer groups",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -1265,7 +1265,7 @@
    "method": "POST",
    "path": "/kafka-clusters/{uuid}/managed-users",
    "summary": "Create a Managed Kafka cluster's user",
-   "destructive": false,
+   "needsConfirmation": true,
    "returnsCredentials": true,
    "parameters": [
     {
@@ -1283,7 +1283,7 @@
    "method": "GET",
    "path": "/kafka-clusters/{uuid}/managed-users/{userUUID}/credentials",
    "summary": "Get a Managed Kafka cluster's user's password",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": true,
    "parameters": [
     {
@@ -1303,7 +1303,7 @@
    "method": "DELETE",
    "path": "/kafka-clusters/{uuid}/managed-users/{userUUID}",
    "summary": "Delete a Managed Kafka cluster's user",
-   "destructive": true,
+   "needsConfirmation": true,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -1323,7 +1323,7 @@
    "method": "GET",
    "path": "/kafka-clusters/{uuid}/managed-users",
    "summary": "List a Managed Kafka cluster's users",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -1338,7 +1338,7 @@
    "method": "PATCH",
    "path": "/kafka-clusters/{uuid}/managed-users/{userUUID}",
    "summary": "Change a Managed Kafka cluster's user's ACLs",
-   "destructive": true,
+   "needsConfirmation": true,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -1361,7 +1361,7 @@
    "method": "POST",
    "path": "/kafka-clusters/{uuid}/topics",
    "summary": "Create a Kafka topic",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -1379,7 +1379,7 @@
    "method": "DELETE",
    "path": "/kafka-clusters/{uuid}/topics/{topic}",
    "summary": "Delete a Kafka topic",
-   "destructive": true,
+   "needsConfirmation": true,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -1399,7 +1399,7 @@
    "method": "GET",
    "path": "/kafka-clusters/{uuid}/topics/{topic}",
    "summary": "Get Kafka topic detail",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -1424,7 +1424,7 @@
    "method": "GET",
    "path": "/kafka-clusters/{uuid}/topics/{topic}/latest-message",
    "summary": "Get latest Kafka topic message",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -1444,7 +1444,7 @@
    "method": "GET",
    "path": "/kafka-clusters/{uuid}/topics",
    "summary": "List Kafka topics",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -1464,7 +1464,7 @@
    "method": "GET",
    "path": "/kafka-clusters/{uuid}/topics/{topic}/messages",
    "summary": "Get newest Kafka topic messages",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -1494,7 +1494,7 @@
    "method": "POST",
    "path": "/kafka-clusters/{uuid}/topics/{topic}/partitions",
    "summary": "Increase Kafka topic partitions",
-   "destructive": true,
+   "needsConfirmation": true,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -1517,7 +1517,7 @@
    "method": "POST",
    "path": "/kafka-clusters/{uuid}/topics/{topic}/retention",
    "summary": "Change Kafka topic retention",
-   "destructive": true,
+   "needsConfirmation": true,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -1540,7 +1540,7 @@
    "method": "POST",
    "path": "/kafka-clusters/{uuid}/topics/{topic}",
    "summary": "Change Kafka topic settings",
-   "destructive": true,
+   "needsConfirmation": true,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -1563,7 +1563,7 @@
    "method": "GET",
    "path": "/kafka-clusters/{uuid}/topic-sizes",
    "summary": "Get Kafka topic partition sizes",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -1583,7 +1583,7 @@
    "method": "POST",
    "path": "/kafka-clusters/{uuid}/users",
    "summary": "Create a Kafka user",
-   "destructive": false,
+   "needsConfirmation": true,
    "returnsCredentials": true,
    "parameters": [
     {
@@ -1601,7 +1601,7 @@
    "method": "GET",
    "path": "/kafka-clusters/{uuid}/users/{userUUID}/credentials",
    "summary": "Get Kafka user credentials",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": true,
    "parameters": [
     {
@@ -1621,7 +1621,7 @@
    "method": "DELETE",
    "path": "/kafka-clusters/{uuid}/users/{userUUID}",
    "summary": "Delete a Kafka user",
-   "destructive": true,
+   "needsConfirmation": true,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -1641,7 +1641,7 @@
    "method": "GET",
    "path": "/kafka-clusters/{uuid}/users/{userUUID}",
    "summary": "Get a Kafka user",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -1661,7 +1661,7 @@
    "method": "GET",
    "path": "/kafka-clusters/{uuid}/users",
    "summary": "List Kafka users",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -1676,7 +1676,7 @@
    "method": "POST",
    "path": "/pipelines/{uuid}/backfill",
    "summary": "Backfill pipeline tables",
-   "destructive": true,
+   "needsConfirmation": true,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -1694,7 +1694,7 @@
    "method": "POST",
    "path": "/pipelines/{uuid}/backfill/cancel",
    "summary": "Cancel backfill",
-   "destructive": true,
+   "needsConfirmation": true,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -1712,7 +1712,7 @@
    "method": "POST",
    "path": "/pipelines",
    "summary": "Create a pipeline on an existing source reader",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "body": {
     "required": true
@@ -1723,7 +1723,7 @@
    "method": "POST",
    "path": "/pipelines/create-from-source",
    "summary": "Create a new pipeline from a source",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "body": {
     "required": true
@@ -1734,7 +1734,7 @@
    "method": "DELETE",
    "path": "/pipelines/{uuid}",
    "summary": "Delete pipeline",
-   "destructive": true,
+   "needsConfirmation": true,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -1749,18 +1749,13 @@
    "method": "GET",
    "path": "/pipelines/{uuid}",
    "summary": "Get pipeline configuration",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "parameters": [
     {
      "name": "uuid",
      "in": "path",
      "required": true
-    },
-    {
-     "name": "includeRelatedObjects",
-     "in": "query",
-     "required": false
     }
    ]
   },
@@ -1769,7 +1764,7 @@
    "method": "POST",
    "path": "/pipelines/{uuid}/detect-schema-changes",
    "summary": "Detect schema changes",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -1784,7 +1779,7 @@
    "method": "GET",
    "path": "/pipelines/{uuid}/error-logs",
    "summary": "List pipeline error logs",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -1804,7 +1799,7 @@
    "method": "GET",
    "path": "/pipelines",
    "summary": "List pipelines",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false
   },
   {
@@ -1812,7 +1807,7 @@
    "method": "POST",
    "path": "/pipelines/{uuid}/start",
    "summary": "Start pipeline",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -1830,7 +1825,7 @@
    "method": "POST",
    "path": "/pipelines/{uuid}/automatic-schema-changes",
    "summary": "Trigger automatic schema changes for a pipeline",
-   "destructive": true,
+   "needsConfirmation": true,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -1850,7 +1845,7 @@
    "method": "POST",
    "path": "/pipelines/{uuid}",
    "summary": "Update pipeline",
-   "destructive": true,
+   "needsConfirmation": true,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -1868,7 +1863,7 @@
    "method": "POST",
    "path": "/pipelines/{uuid}/status",
    "summary": "Update pipeline status",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -1886,7 +1881,7 @@
    "method": "PATCH",
    "path": "/pipelines/{uuid}/tables",
    "summary": "Add or change pipeline tables",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -1904,7 +1899,7 @@
    "method": "POST",
    "path": "/pipelines/{uuid}/update-with-source-reader",
    "summary": "Update pipeline with source reader",
-   "destructive": false,
+   "needsConfirmation": true,
    "returnsCredentials": true,
    "parameters": [
     {
@@ -1922,7 +1917,7 @@
    "method": "GET",
    "path": "/pipelines/{uuid}/usage",
    "summary": "Get pipeline usage",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -1952,7 +1947,7 @@
    "method": "POST",
    "path": "/pipelines/validate-unsaved-destination",
    "summary": "Validate unsaved destination",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "body": {
     "required": true
@@ -1963,7 +1958,7 @@
    "method": "POST",
    "path": "/pipelines/validate-unsaved-source",
    "summary": "Validate unsaved source",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "body": {
     "required": true
@@ -1974,7 +1969,7 @@
    "method": "POST",
    "path": "/privatelink-connections",
    "summary": "Create a PrivateLink connection",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "body": {
     "required": true
@@ -1985,7 +1980,7 @@
    "method": "DELETE",
    "path": "/privatelink-connections/{uuid}",
    "summary": "Delete a PrivateLink connection",
-   "destructive": true,
+   "needsConfirmation": true,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -2000,7 +1995,7 @@
    "method": "GET",
    "path": "/privatelink-connections/{uuid}",
    "summary": "Get a PrivateLink connection",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -2015,7 +2010,7 @@
    "method": "POST",
    "path": "/privatelink-connections/{uuid}",
    "summary": "Update a PrivateLink connection",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -2033,7 +2028,7 @@
    "method": "POST",
    "path": "/snowflake-eco-schedules",
    "summary": "Create a Snowflake eco schedule",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "body": {
     "required": true
@@ -2044,7 +2039,7 @@
    "method": "DELETE",
    "path": "/snowflake-eco-schedules/{uuid}",
    "summary": "Delete a Snowflake eco schedule",
-   "destructive": true,
+   "needsConfirmation": true,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -2059,7 +2054,7 @@
    "method": "GET",
    "path": "/snowflake-eco-schedules/{uuid}",
    "summary": "Get a Snowflake eco schedule",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -2074,7 +2069,7 @@
    "method": "GET",
    "path": "/snowflake-eco-schedules",
    "summary": "List Snowflake eco schedules",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false
   },
   {
@@ -2082,7 +2077,7 @@
    "method": "POST",
    "path": "/snowflake-eco-schedules/{uuid}",
    "summary": "Update a Snowflake eco schedule",
-   "destructive": true,
+   "needsConfirmation": true,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -2100,7 +2095,7 @@
    "method": "POST",
    "path": "/source-readers",
    "summary": "Create a source reader",
-   "destructive": false,
+   "needsConfirmation": true,
    "returnsCredentials": true,
    "body": {
     "required": true
@@ -2111,7 +2106,7 @@
    "method": "DELETE",
    "path": "/source-readers/{uuid}",
    "summary": "Delete a source reader",
-   "destructive": true,
+   "needsConfirmation": true,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -2126,7 +2121,7 @@
    "method": "POST",
    "path": "/source-readers/{uuid}/deploy",
    "summary": "Deploy a source reader",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -2141,7 +2136,7 @@
    "method": "GET",
    "path": "/source-readers/{uuid}",
    "summary": "Get a source reader",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": true,
    "parameters": [
     {
@@ -2156,7 +2151,7 @@
    "method": "GET",
    "path": "/source-readers",
    "summary": "List source readers",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": true
   },
   {
@@ -2164,7 +2159,7 @@
    "method": "POST",
    "path": "/source-readers/{uuid}/share",
    "summary": "Share a source reader",
-   "destructive": false,
+   "needsConfirmation": true,
    "returnsCredentials": true,
    "parameters": [
     {
@@ -2179,7 +2174,7 @@
    "method": "POST",
    "path": "/source-readers/{uuid}",
    "summary": "Update a source reader",
-   "destructive": true,
+   "needsConfirmation": true,
    "returnsCredentials": true,
    "parameters": [
     {
@@ -2197,7 +2192,7 @@
    "method": "POST",
    "path": "/source-readers/{uuid}/status",
    "summary": "Update source reader status",
-   "destructive": false,
+   "needsConfirmation": true,
    "returnsCredentials": true,
    "parameters": [
     {
@@ -2215,7 +2210,7 @@
    "method": "POST",
    "path": "/source-readers/validate-unsaved",
    "summary": "Validate an unsaved source reader",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "body": {
     "required": true
@@ -2226,7 +2221,7 @@
    "method": "POST",
    "path": "/ssh-tunnels",
    "summary": "Create an SSH tunnel",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "body": {
     "required": true
@@ -2237,7 +2232,7 @@
    "method": "DELETE",
    "path": "/ssh-tunnels/{uuid}",
    "summary": "Delete an SSH tunnel",
-   "destructive": true,
+   "needsConfirmation": true,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -2252,7 +2247,7 @@
    "method": "GET",
    "path": "/ssh-tunnels/{uuid}",
    "summary": "Get an SSH tunnel",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -2267,7 +2262,7 @@
    "method": "POST",
    "path": "/ssh-tunnels/{uuid}",
    "summary": "Update an SSH tunnel",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "parameters": [
     {
@@ -2285,7 +2280,7 @@
    "method": "POST",
    "path": "/connectors/new-database",
    "summary": "Create a database on an unsaved connector",
-   "destructive": false,
+   "needsConfirmation": true,
    "returnsCredentials": false,
    "body": {
     "required": true
@@ -2296,7 +2291,7 @@
    "method": "POST",
    "path": "/connectors/new-schema",
    "summary": "Create a schema on an unsaved connector",
-   "destructive": false,
+   "needsConfirmation": true,
    "returnsCredentials": false,
    "body": {
     "required": true
@@ -2307,7 +2302,7 @@
    "method": "POST",
    "path": "/connectors/new-snowflake-warehouse",
    "summary": "Create a Snowflake warehouse on an unsaved connector",
-   "destructive": false,
+   "needsConfirmation": true,
    "returnsCredentials": false,
    "body": {
     "required": true
@@ -2318,7 +2313,7 @@
    "method": "POST",
    "path": "/connectors/databases",
    "summary": "Fetch databases for an unsaved connector",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "body": {
     "required": true
@@ -2329,7 +2324,7 @@
    "method": "POST",
    "path": "/connectors/postgres-publications",
    "summary": "List PostgreSQL publications for an unsaved connector",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "body": {
     "required": true
@@ -2340,7 +2335,7 @@
    "method": "POST",
    "path": "/connectors/schemas",
    "summary": "Fetch schemas for an unsaved connector",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "body": {
     "required": true
@@ -2351,7 +2346,7 @@
    "method": "POST",
    "path": "/connectors/tables",
    "summary": "Fetch tables for an unsaved connector",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "body": {
     "required": true
@@ -2362,7 +2357,7 @@
    "method": "POST",
    "path": "/connectors/ping",
    "summary": "Ping a connector",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "body": {
     "required": true
