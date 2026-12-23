@@ -4,10 +4,8 @@ A command-line interface for interacting with the Artie API.
 
 ## Installation
 
-You can install it via go install or download the binaries under [releases](https://https://github.com/artie-labs/artiecli/releases)
-
 ```bash
-go install github.com/artie-labs/artiecli@latest
+go install github.com/artie-labs/artiecli/cmd/artie@latest
 ```
 
 ## Usage
@@ -21,11 +19,7 @@ export ARTIE_API_KEY=your_api_key
 ### Commands
 
 ```bash
-artiecli list-deployments
-
-artiecli get-deployment --deployment-uuid UUID
-
-artiecli cancel-deployment-backfill --deployment-uuid UUID --table-uuids UUID1,UUID2
+artie pipelines list
 ```
 
 ## Development
@@ -35,7 +29,7 @@ This project is written in Go. To build from source:
 ```bash
 git clone https://github.com/artie-labs/artiecli.git
 cd artiecli
-go build
+go build ./cmd/artie
 ```
 
 ## License

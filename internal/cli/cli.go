@@ -1,0 +1,110 @@
+// Package cli defines the artie command and its subcommands.
+package cli
+
+import (
+	"cmp"
+	"context"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"io"
+	"net/http"
+	"os"
+	"strings"
+
+	"github.com/spf13/cobra"
+
+	"github.com/artie-labs/artiecli/internal/client"
+)
+
+const (
+	exitOK     = 0
+	exitFailed = 1
+	// exitUsage means the command was typed wrong and nothing was sent.
+	exitUsage = 2
+)
+
+// Terminal is where a command reads and writes. Answers go to Out; errors and prompts go to Err, so piping Out into
+// another program never mixes them.
+type Terminal struct {
+	Out io.Writer
+	Err io.Writer
+}
+
+type app struct {
+	Terminal
+	version string
+}
+
+// Run executes one command line and returns the process exit code.
+func Run(ctx context.Context, args []string, version string, terminal Terminal) int {
+	cli := app{Terminal: terminal, version: version}
+
+	// Cobra checks the command name, flags and arguments before this hook, so an error without it is a usage error.
+	started := false
+	root := &cobra.Command{
+		Use:              "artie",
+		Short:            "Work with your Artie pipelines from the terminal (artie.com)",
+		Version:          version,
+		SilenceErrors:    true,
+		SilenceUsage:     true,
+		PersistentPreRun: func(*cobra.Command, []string) { started = true },
+	}
+	root.SetArgs(args)
+	root.SetOut(terminal.Out)
+	root.SetErr(terminal.Err)
+	root.AddCommand(cli.pipelinesCommand())
+
+	err := root.ExecuteContext(ctx)
+	if err == nil {
+		return exitOK
+	}
+	_, _ = fmt.Fprintf(terminal.Err, "artie: %v\n", err)
+
+	if !started {
+		return exitUsage
+	}
+	return exitFailed
+}
+
+// group builds a command that only holds subcommands. Cobra would print help and exit 0 for a mistyped subcommand.
+func group(use, short string, subcommands ...*cobra.Command) *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   use,
+		Short: short,
+		Args:  cobra.NoArgs,
+		RunE:  func(cmd *cobra.Command, _ []string) error { return cmd.Help() },
+	}
+	cmd.AddCommand(subcommands...)
+	return cmd
+}
+
+func (cli app) client() (client.Client, error) {
+	apiKey := strings.TrimSpace(os.Getenv("ARTIE_API_KEY"))
+	if apiKey == "" {
+		return client.Client{}, errors.New("ARTIE_API_KEY is not set, create an API key in the Artie dashboard first")
+	}
+	return client.New(cmp.Or(os.Getenv("ARTIE_API_URL"), "https://api.artie.com"), apiKey, cli.version), nil
+}
+
+// get reads one resource into response, and also returns the API's own JSON for --json.
+func (cli app) get(ctx context.Context, path string, response any) ([]byte, error) {
+	api, err := cli.client()
+	if err != nil {
+		return nil, err
+	}
+	body, err := api.Do(ctx, http.MethodGet, path)
+	if err != nil {
+		return nil, err
+	}
+	if err := json.Unmarshal(body, response); err != nil {
+		return nil, fmt.Errorf("failed to read the API's answer from %s: %w", path, err)
+	}
+	return body, nil
+}
+
+// printBody prints the API's own JSON, untouched.
+func (cli app) printBody(body []byte) error {
+	_, err := fmt.Fprintf(cli.Out, "%s\n", body)
+	return err
+}
