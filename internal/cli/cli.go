@@ -31,9 +31,7 @@ type Terminal struct {
 	In  io.Reader
 	Out io.Writer
 	Err io.Writer
-	// IsInteractive is true when a person can see a prompt and answer it.
-	IsInteractive bool
-	// ReadSecret reads one line from that person without showing it.
+	// ReadSecret reads one line from a person without showing it. It is nil when In is not a terminal.
 	ReadSecret func() (string, error)
 }
 
@@ -47,6 +45,7 @@ func Run(ctx context.Context, args []string, version string, terminal Terminal) 
 	cli := app{Terminal: terminal, version: version}
 
 	// Cobra checks the command name, flags and arguments before this hook, so an error without it is a usage error.
+	// Flags marked as required are checked after it, so check those in Args instead.
 	started := false
 	root := &cobra.Command{
 		Use:              "artie",

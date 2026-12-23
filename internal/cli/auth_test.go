@@ -19,9 +19,8 @@ func savedLogin(t *testing.T) string {
 
 func typeKey(key string) Terminal {
 	return Terminal{
-		In:            strings.NewReader(""),
-		IsInteractive: true,
-		ReadSecret:    func() (string, error) { return key, nil },
+		In:         strings.NewReader(""),
+		ReadSecret: func() (string, error) { return key, nil },
 	}
 }
 
@@ -100,7 +99,7 @@ func TestAuthLogin_LimitedKey(t *testing.T) {
 	fake.status = http.StatusForbidden
 	got := runWithTerminal(t, typeKey(testKey), "auth", "login")
 	assertCode(t, got, 0)
-	assertContains(t, got.stderr, "can't read pipelines", "ARTIE_API_KEY is set")
+	assertContains(t, got.stderr, "refused to list pipelines: the API answered Forbidden", "ARTIE_API_KEY is set")
 }
 
 func assertNoKey(t *testing.T, got result) {
