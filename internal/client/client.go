@@ -88,6 +88,9 @@ func (client Client) Do(ctx context.Context, method, path string, query url.Valu
 
 	resp, err := client.httpClient.Do(req)
 	if err != nil {
+		if method != http.MethodGet {
+			return nil, fmt.Errorf("no answer from the Artie API, the change may have gone through, check before trying again: %w", err)
+		}
 		return nil, fmt.Errorf("could not reach the Artie API: %w", err)
 	}
 	defer func() { _ = resp.Body.Close() }()

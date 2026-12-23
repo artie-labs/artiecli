@@ -16,6 +16,8 @@ var version = "dev"
 func main() {
 	stdin := int(os.Stdin.Fd())
 	terminal := cli.Terminal{In: os.Stdin, Out: os.Stdout, Err: os.Stderr}
+	// Prompts go to stderr, so a person needs both ends.
+	terminal.IsInteractive = term.IsTerminal(stdin) && term.IsTerminal(int(os.Stderr.Fd()))
 	if term.IsTerminal(stdin) {
 		terminal.ReadSecret = func() (string, error) { return readSecret(stdin) }
 	}

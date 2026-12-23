@@ -82,7 +82,7 @@ func (cli app) callOperation(ctx context.Context, id string, values []string, op
 	if operation.ReturnsCredentials && !options.showSecrets {
 		return usageError{fmt.Errorf("the answer to %s can hold passwords or keys, add --show-secrets to print it", id)}
 	}
-	if operation.Destructive {
+	if operation.NeedsConfirmation {
 		if err := cli.confirm(fmt.Sprintf("%s: %s %s?", operation.Summary, operation.Method, path), options.yes); err != nil {
 			return err
 		}

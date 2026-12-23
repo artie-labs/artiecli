@@ -37,6 +37,8 @@ type table struct {
 	Schema string `json:"schema"`
 	Name   string `json:"name"`
 	Status string `json:"status"`
+	// DisableReplication is true when only the table's history copy is replicated.
+	DisableReplication bool `json:"disableReplication"`
 }
 
 func (cli app) pipelinesCommand() *cobra.Command {
