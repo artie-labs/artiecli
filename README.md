@@ -58,13 +58,16 @@ artie api pipeline_update_status uuid=UUID --body '{"status":"paused"}'
 artie api pipeline_update_tables uuid=UUID --body @tables.json
 ```
 
+`pipeline_update_tables` only saves the change, so call `pipeline_start` afterwards to deploy it.
+
 An operation whose answer can hold passwords or keys needs `--show-secrets`.
 
 ## In scripts
 
 - `--json` prints JSON. It is the API's own answer, except for `status` and `errors`, which are summaries.
 - Answers go to stdout and errors to stderr, so `artie pipelines list --json | jq '.items[].name'` never mixes them.
-- Pausing, backfilling and anything that can delete or replace something asks first. A script has to pass `--yes`.
+- `pipelines pause`, `pipelines backfill` and every `artie api` operation marked `needsConfirmation` in `artie api list --json` ask first. A script has to pass `--yes`. Other operations run straight away, including `pipeline_update_status`.
+- An operation with nothing to return leaves stdout empty, even with `--json`. Check the exit code.
 
 | Exit code | Meaning |
 |---|---|

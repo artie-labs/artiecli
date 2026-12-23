@@ -150,15 +150,9 @@ func fillIn(operation operations.Operation, pairs []string) (string, url.Values,
 }
 
 func readBody(operation operations.Operation, body string) ([]byte, error) {
-	if operation.Body == nil && body != "" {
-		return nil, fmt.Errorf("%s takes no --body", operation.ID)
-	}
-	if operation.Body != nil && operation.Body.Required && body == "" {
-		return nil, fmt.Errorf("%s needs --body, `artie api list %s --json` shows its fields", operation.ID, operation.ID)
-	}
 	if body == "" {
 		if operation.Body != nil && operation.Body.Required {
-			return nil, fmt.Errorf("%s needs --body", operation.ID)
+			return nil, fmt.Errorf("%s needs --body, `artie api list %s --json` shows its fields", operation.ID, operation.ID)
 		}
 		return nil, nil
 	}

@@ -96,7 +96,7 @@ func generate(spec io.Reader) (operations.Table, error) {
 
 func (doc document) convert(op operation, method, path string) (operations.Operation, error) {
 	converted := operations.Operation{
-		ID: op.ID, Method: method, Path: path, Summary: op.Summary, Parameters: op.Parameters,
+		ID: op.ID, Method: method, Path: path, Summary: op.Summary,
 	}
 	if op.RequestBody != nil {
 		converted.Body = &operations.Body{Required: op.RequestBody.Required, Fields: doc.fieldsOf(*op.RequestBody)}
@@ -109,6 +109,10 @@ func (doc document) convert(op operation, method, path string) (operations.Opera
 		}
 	}
 
+	// This one adds connector passwords to an answer that is labelled as having none.
+	converted.Parameters = slices.DeleteFunc(op.Parameters, func(parameter operations.Parameter) bool {
+		return parameter.Name == "includeRelatedObjects"
+	})
 	// A missing label would make a dangerous operation look safe, so refuse the spec instead.
 	if op.ID == "" || slices.Contains([]*bool{op.Labels.Destructive, op.Labels.ReadOnly}, nil) {
 		return converted, errors.New("it has no operationId, destructiveHint or readOnlyHint")

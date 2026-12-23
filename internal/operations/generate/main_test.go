@@ -22,10 +22,10 @@ paths:
       responses:
         "200": {content: {application/json: {schema: {properties: {items: {type: array, items: {$ref: '#/components/schemas/Thing'}}}}}}}
         "400": {content: {application/json: {schema: {properties: {error: {type: string}}}}}}
-      x-artie-mcp: {destructiveHint: true, outputSensitivity: restricted-credentials}
+      x-artie-mcp: {destructiveHint: true, readOnlyHint: false, exposure: exposed, outputSensitivity: restricted-credentials}
     get:
       operationId: thing_detail
-      x-artie-mcp: {destructiveHint: false, outputSensitivity: none}
+      x-artie-mcp: {destructiveHint: false, readOnlyHint: true, exposure: excluded, outputSensitivity: none}
 components:
   schemas:
     Thing:
@@ -64,7 +64,7 @@ func TestGenerate(t *testing.T) {
 }
 
 func TestGenerate_Fields(t *testing.T) {
-	table, err := generate([]byte(spec))
+	table, err := generate(strings.NewReader(spec))
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -30,7 +30,8 @@ func checkAgainstSpec(t *testing.T, r *http.Request, body []byte, response strin
 	// 2. Its query has every required parameter and no unknown ones.
 	checkQuery(t, operation, r.URL.Query())
 
-	// 3. Its body has every required field, no unknown ones, and only allowed values.
+	// 3. Its body has every required field, no unknown ones, and only allowed values. Only the top level is checked,
+	// because the CLI builds no nested bodies.
 	if operation.Body != nil {
 		checkBody(t, operation, body)
 	} else if len(body) > 0 {

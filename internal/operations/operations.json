@@ -129,7 +129,7 @@
    "method": "GET",
    "path": "/column-hashing-salts",
    "summary": "List column hashing salts",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "response": [
     "items",
@@ -1053,7 +1053,7 @@
    "method": "GET",
    "path": "/encryption-keys",
    "summary": "List encryption keys",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "response": [
     "items",
@@ -4083,7 +4083,7 @@
    "method": "GET",
    "path": "/pipelines",
    "summary": "List pipelines",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "response": [
     "items",
@@ -5607,7 +5607,7 @@
    "method": "GET",
    "path": "/snowflake-eco-schedules",
    "summary": "List Snowflake eco schedules",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": false,
    "response": [
     "items",
@@ -6041,7 +6041,7 @@
    "method": "GET",
    "path": "/source-readers",
    "summary": "List source readers",
-   "destructive": false,
+   "needsConfirmation": false,
    "returnsCredentials": true,
    "response": [
     "[].apiBaseURL",
