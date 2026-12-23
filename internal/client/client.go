@@ -7,11 +7,23 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"net/url"
+	"slices"
 	"strings"
 	"time"
 )
 
 const requestTimeout = 60 * time.Second
+
+// HTTPError is an answer from the API that is not a success.
+type HTTPError struct {
+	StatusCode int
+	Message    string
+}
+
+func (httpError HTTPError) Error() string {
+	return fmt.Sprintf("%s (HTTP %d)", httpError.Message, httpError.StatusCode)
+}
 
 type Client struct {
 	baseURL    string
@@ -20,7 +32,18 @@ type Client struct {
 	httpClient *http.Client
 }
 
-func New(baseURL, apiKey, version string) Client {
+func New(baseURL, apiKey, version string) (Client, error) {
+	parsed, err := url.Parse(baseURL)
+	if err != nil {
+		return Client{}, fmt.Errorf("invalid API URL: %w", err)
+	}
+	if parsed.Host == "" {
+		return Client{}, fmt.Errorf("invalid API URL %q, it must look like https://api.artie.com", baseURL)
+	}
+	if !keepsKeyPrivate(parsed) {
+		return Client{}, fmt.Errorf("invalid API URL %q, it must use https", baseURL)
+	}
+
 	return Client{
 		baseURL: strings.TrimRight(baseURL, "/"),
 		apiKey:  apiKey,
@@ -31,6 +54,18 @@ func New(baseURL, apiKey, version string) Client {
 			// The API does not redirect. Following one could send the key or repeat a write somewhere else.
 			CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse },
 		},
+	}, nil
+}
+
+// keepsKeyPrivate allows plain http only when the request never leaves this machine.
+func keepsKeyPrivate(target *url.URL) bool {
+	switch target.Scheme {
+	case "https":
+		return true
+	case "http":
+		return slices.Contains([]string{"localhost", "127.0.0.1", "::1"}, target.Hostname())
+	default:
+		return false
 	}
 }
 
@@ -55,9 +90,12 @@ func (client Client) Do(ctx context.Context, method, path string) ([]byte, error
 		return nil, fmt.Errorf("failed to read the API's response: %w", err)
 	}
 
-	// 2. Turn anything but a success into an error.
+	// 2. Turn anything but a usable success into an error.
 	if resp.StatusCode >= http.StatusMultipleChoices {
 		return nil, buildError(resp.StatusCode, out)
+	}
+	if resp.StatusCode == http.StatusOK && !json.Valid(out) {
+		return nil, fmt.Errorf("the API answered HTTP 200 but the body is not JSON, check ARTIE_API_URL")
 	}
 	return out, nil
 }
@@ -68,7 +106,7 @@ func buildError(statusCode int, body []byte) error {
 	}
 	// A gateway in front of the API answers with HTML, so a body that doesn't parse falls back to the status text.
 	if err := json.Unmarshal(body, &response); err != nil || response.Error == "" {
-		return fmt.Errorf("the API answered %s (HTTP %d)", http.StatusText(statusCode), statusCode)
+		return HTTPError{StatusCode: statusCode, Message: "the API answered " + http.StatusText(statusCode)}
 	}
-	return fmt.Errorf("%s (HTTP %d)", response.Error, statusCode)
+	return HTTPError{StatusCode: statusCode, Message: response.Error}
 }
