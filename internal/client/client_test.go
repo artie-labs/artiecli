@@ -20,6 +20,20 @@ func TestNew_BaseURL(t *testing.T) {
 	}
 }
 
+func TestDo_LostWrite(t *testing.T) {
+	// The connection drops after the request arrived, so the change may have been made.
+	server := httptest.NewServer(http.HandlerFunc(func(http.ResponseWriter, *http.Request) { panic(http.ErrAbortHandler) }))
+	defer server.Close()
+	api, err := New(server.URL, "key", "test")
+	if err != nil {
+		t.Fatal(err)
+	}
+	_, err = api.Do(t.Context(), http.MethodPost, "/pipelines", nil, nil)
+	if err == nil || !strings.Contains(err.Error(), "may have gone through") {
+		t.Errorf("error = %v, want it to say the change may have gone through", err)
+	}
+}
+
 func TestDo_Errors(t *testing.T) {
 	assertFails := func(status int, body, want string) {
 		t.Helper()

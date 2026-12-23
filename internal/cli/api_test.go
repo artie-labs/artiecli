@@ -62,22 +62,21 @@ func TestAPICall_RefusedBeforeSending(t *testing.T) {
 		assertEqual(t, got.stdout, "")
 		assertContains(t, got.stderr, want)
 	}
-	assertRefused("requires at least 1 arg")
 	assertRefused("unknown operation", "pipeline_del")
 	assertRefused("needs uuid=<value>", "pipeline_detail")
 	assertRefused("needs from=<value>", "pipeline_usage", "uuid="+ordersUUID)
 	assertRefused("can't be", "pipeline_detail", "uuid=")
 	assertRefused("can't be", "pipeline_detail", "uuid=..")
+	// The API decodes %2F before it picks the operation, so this would be a permanent delete.
+	assertRefused("can't be", "kafka_cluster_update", "uuid="+ordersUUID+"/permanent-delete", "--body", "{}")
+	assertRefused("does not take", "pipeline_detail", "uuid="+ordersUUID, "includeRelatedObjects=true")
+	assertRefused("--yes", "kafka_cluster_admin_password_rotate", "uuid="+ordersUUID, "--show-secrets")
 	assertRefused("more than once", "pipeline_detail", "uuid=a", "uuid=b")
-	assertRefused("name=value", "pipeline_detail", ordersUUID)
-	assertRefused("does not take \"limit\"", "pipeline_detail", "uuid="+ordersUUID, "limit=5")
 	assertRefused("needs --body", "pipeline_update_status", "uuid="+ordersUUID)
 	assertRefused("not valid JSON", "pipeline_update_status", "uuid="+ordersUUID, "--body", "{status}")
 	assertRefused("no such file", "pipeline_update_status", "uuid="+ordersUUID, "--body", "@missing.json")
 	assertRefused("takes no --body", "pipeline_detail", "uuid="+ordersUUID, "--body", "{}")
 	assertRefused("--yes", "pipeline_delete", "uuid="+ordersUUID)
-	// This one is both destructive and returns credentials, so one flag is not enough.
-	assertRefused("--yes", "source_reader_update", "uuid="+ordersUUID, "--body", "{}", "--show-secrets")
 	assertRefused("--show-secrets", "connector_detail", "uuid="+ordersUUID)
 	assertEqual(t, len(fake.requests), 0)
 }

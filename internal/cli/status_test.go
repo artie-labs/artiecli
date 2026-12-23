@@ -25,8 +25,8 @@ func readRoutes() map[string]string {
 		orderPath:            orderDetail,
 		orderPath + "/usage": `{"tableStats":[{"tableName":"customers","count":1200},{"tableName":"items","count":34}]}`,
 		orderPath + "/error-logs?limit=500": `{"items":[
-			{"uuid":"1","service":"reader","table":"items","schema":"public","errorDetail":"broken\npipe","timestamp":"` + at(time.Hour) + `"},
-			{"uuid":"2","service":"reader","table":"items","schema":"public","errorDetail":"broken\npipe","timestamp":"` + at(2*time.Hour) + `"},
+			{"uuid":"1","service":"reader","table":"items","schema":"public","errorDetail":"broken\npipe","timestamp":"` + at(2*time.Hour) + `"},
+			{"uuid":"2","service":"reader","table":"items","schema":"public","errorDetail":"broken\npipe","timestamp":"` + at(time.Hour) + `"},
 			{"uuid":"3","service":"transfer","message":"old news","createdAt":"` + at(48*time.Hour) + `"}
 		]}`,
 	}
@@ -101,7 +101,7 @@ func TestPipelinesErrors(t *testing.T) {
 	}
 	{
 		// A full page means the API may have more.
-		log := `{"uuid":"1","errorDetail":"loop","timestamp":"` + time.Now().Format(time.RFC3339) + `"}`
+		log := `{"uuid":"1","errorDetail":"loop","createdAt":"` + time.Now().Format(time.RFC3339) + `"}`
 		fake.routes[orderPath+"/error-logs?limit=500"] = `{"items":[` + strings.Repeat(log+",", 499) + log + `]}`
 		assertContains(t, runCLI(t, "pipelines", "errors", "orders").stderr, "latest 500 errors")
 	}

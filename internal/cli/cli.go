@@ -34,7 +34,7 @@ type Terminal struct {
 	Err io.Writer
 	// IsInteractive is true when a person can see a prompt and answer it.
 	IsInteractive bool
-	// ReadSecret reads one line from that person without showing it.
+	// ReadSecret reads one line from a person without showing it. It is nil when In is not a terminal.
 	ReadSecret func() (string, error)
 }
 
@@ -48,6 +48,7 @@ func Run(ctx context.Context, args []string, version string, terminal Terminal) 
 	cli := app{Terminal: terminal, version: version}
 
 	// Cobra checks the command name, flags and arguments before this hook, so an error without it is a usage error.
+	// Flags marked as required are checked after it, so check those in Args instead.
 	started := false
 	root := &cobra.Command{
 		Use:              "artie",
@@ -66,7 +67,7 @@ func Run(ctx context.Context, args []string, version string, terminal Terminal) 
 	if err == nil {
 		return exitOK
 	}
-	_, _ = fmt.Fprintf(terminal.Err, "artie: %v\n", err)
+	_, _ = fmt.Fprintf(terminal.Err, "artie: %s\n", printable(err.Error()))
 
 	if !started {
 		return exitUsage
@@ -133,13 +134,16 @@ func (cli app) printJSON(value any) error {
 	return encoder.Encode(value)
 }
 
-// oneLine keeps text from the API on one line and stops it from sending control codes to the terminal.
-func oneLine(text string) string {
-	printable := strings.Map(func(char rune) rune {
-		if unicode.IsControl(char) {
+// printable stops text from the API from sending control codes to the terminal.
+func printable(text string) string {
+	return strings.Map(func(char rune) rune {
+		if unicode.IsControl(char) && char != '\n' {
 			return ' '
 		}
 		return char
 	}, text)
-	return strings.Join(strings.Fields(printable), " ")
+}
+
+func oneLine(text string) string {
+	return strings.Join(strings.Fields(printable(text)), " ")
 }

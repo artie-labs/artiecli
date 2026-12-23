@@ -113,7 +113,7 @@ func findTables(tables []table, wanted []string) (uuids []string, names string, 
 	for _, reference := range wanted {
 		var matches []table
 		for _, item := range tables {
-			if slices.Contains([]string{item.UUID, item.Name, item.Schema + "." + item.Name}, reference) {
+			if strings.EqualFold(item.UUID, reference) || slices.Contains([]string{item.Name, item.Schema + "." + item.Name}, reference) {
 				matches = append(matches, item)
 			}
 		}
@@ -122,9 +122,13 @@ func findTables(tables []table, wanted []string) (uuids []string, names string, 
 		case 0:
 			return nil, "", fmt.Errorf("the pipeline has no table named %q", reference)
 		case 1:
+			label, err := backfillLabel(matches[0])
+			if err != nil {
+				return nil, "", err
+			}
 			if !slices.Contains(uuids, matches[0].UUID) {
 				uuids = append(uuids, matches[0].UUID)
-				found = append(found, tableName(matches[0].Schema, matches[0].Name))
+				found = append(found, label)
 			}
 		default:
 			var options []string
@@ -135,6 +139,22 @@ func findTables(tables []table, wanted []string) (uuids []string, names string, 
 		}
 	}
 	return uuids, strings.Join(found, ", "), nil
+}
+
+// backfillLabel refuses a table the API would skip, because it answers with success as long as one other table starts.
+func backfillLabel(item table) (string, error) {
+	name := tableName(item.Schema, item.Name)
+	switch item.Status {
+	case "ready_to_backfill", "backfilling":
+		return "", fmt.Errorf("%s is already backfilling, nothing was changed", name)
+	case statusPaused:
+		if item.DisableReplication {
+			return "", fmt.Errorf("%s is paused while its history table is not, so it can't be backfilled, nothing was changed", name)
+		}
+		return name + " (paused, this resumes it)", nil
+	default:
+		return name, nil
+	}
 }
 
 func (cli app) post(ctx context.Context, path string, body any) ([]byte, error) {

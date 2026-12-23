@@ -48,7 +48,7 @@ func TestBackfill(t *testing.T) {
 		// Tables are given by name, by schema.name or by uuid, and a repeat is sent once.
 		got := runCLI(t, "pipelines", "backfill", "orders", "--tables", "customers,archive.items,"+customersTable, "--yes")
 		assertCode(t, got, 0)
-		assertContains(t, got.stdout, "public.customers, archive.items")
+		assertContains(t, got.stdout, "public.customers, archive.items (paused, this resumes it)")
 		assertEqual(t, fake.lastRequest(), backfillPath+` {"tableUUIDs":["`+customersTable+`","`+archiveTable+`"],"beforeBackfill":""}`)
 	}
 	{
@@ -62,6 +62,17 @@ func TestBackfill(t *testing.T) {
 		got := runCLI(t, "pipelines", "backfill", "orders", "--tables", "items", "--yes")
 		assertCode(t, got, 1)
 		assertContains(t, got.stderr, "public.items", "archive.items")
+	}
+	for from, reason := range map[string]string{
+		`"status":"backfilling"`:                      "already backfilling",
+		`"status":"ready_to_backfill"`:                "already backfilling",
+		`"status":"paused","disableReplication":true`: "is paused",
+	} {
+		// The API skips these and still answers with success, so one of them stops the whole command.
+		fake.routes[orderPath] = strings.Replace(orderDetail, `"status":"paused"`, from, 1)
+		got := runCLI(t, "pipelines", "backfill", "orders", "--tables", "customers,archive.items", "--yes")
+		assertCode(t, got, 1)
+		assertContains(t, got.stderr, "archive.items", reason)
 	}
 	{
 		got := runCLI(t, "pipelines", "backfill", "orders", "--tables", "customers,nope", "--yes")

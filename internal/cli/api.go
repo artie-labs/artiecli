@@ -38,7 +38,7 @@ func (cli app) apiCommand() *cobra.Command {
 	}
 	cmd.Flags().StringVar(&options.body, "body", "", "request body as JSON, or @file to read it from a file")
 	cmd.Flags().BoolVar(&options.showSecrets, "show-secrets", false, "allow an answer that can hold passwords or keys")
-	cmd.Flags().BoolVar(&options.yes, "yes", false, "go ahead with a call that can delete or replace something")
+	cmd.Flags().BoolVar(&options.yes, "yes", false, "go ahead with an operation that needs confirming")
 	addJSONFlag(cmd, &options.asJSON)
 	cmd.AddCommand(cli.apiListCommand())
 	return cmd
@@ -78,17 +78,14 @@ func (cli app) callOperation(ctx context.Context, id string, values []string, op
 	}
 	operation := operations.All()[index]
 	path, query, err := fillIn(operation, values)
-	if err != nil {
-		return usageError{err}
-	}
-	body, err := readBody(operation, options.body)
-	if err != nil {
+	body, bodyErr := readBody(operation, options.body)
+	if err := errors.Join(err, bodyErr); err != nil {
 		return usageError{err}
 	}
 	if operation.ReturnsCredentials && !options.showSecrets {
 		return usageError{fmt.Errorf("the answer to %s can hold passwords or keys, add --show-secrets to print it", id)}
 	}
-	if operation.Destructive {
+	if operation.NeedsConfirmation {
 		if err := cli.confirm(fmt.Sprintf("%s: %s %s?", operation.Summary, operation.Method, path), options.yes); err != nil {
 			return err
 		}
@@ -129,8 +126,8 @@ func fillIn(operation operations.Operation, pairs []string) (string, url.Values,
 			query.Add(name, value)
 			continue
 		}
-		// These would reach a different path than the one the operation names.
-		if slices.Contains([]string{"", ".", ".."}, value) {
+		// These would reach another operation, past its checks. The API decodes an escaped slash before it routes.
+		if slices.Contains([]string{"", ".", ".."}, value) || strings.Contains(value, "/") {
 			return "", nil, fmt.Errorf("%s can't be %q", name, value)
 		}
 		if !strings.Contains(path, "{"+name+"}") {
@@ -160,7 +157,13 @@ func readBody(operation operations.Operation, body string) ([]byte, error) {
 		return nil, fmt.Errorf("%s needs --body, `artie api list %s --json` shows its fields", operation.ID, operation.ID)
 	}
 	if body == "" {
+		if operation.Body != nil && operation.Body.Required {
+			return nil, fmt.Errorf("%s needs --body", operation.ID)
+		}
 		return nil, nil
+	}
+	if operation.Body == nil {
+		return nil, fmt.Errorf("%s takes no --body", operation.ID)
 	}
 
 	content := []byte(body)
