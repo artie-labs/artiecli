@@ -1,9 +1,12 @@
 package main
 
 import (
+	"cmp"
 	"context"
 	"os"
 	"os/signal"
+	"runtime/debug"
+	"strings"
 
 	"golang.org/x/term"
 
@@ -21,7 +24,7 @@ func main() {
 	if term.IsTerminal(stdin) {
 		terminal.ReadSecret = func() (string, error) { return readSecret(stdin) }
 	}
-	os.Exit(cli.Run(context.Background(), os.Args[1:], version, terminal))
+	os.Exit(cli.Run(context.Background(), os.Args[1:], buildVersion(), terminal))
 }
 
 // readSecret restores the terminal on Ctrl-C, which would otherwise leave it hiding everything typed afterwards.
@@ -41,4 +44,13 @@ func readSecret(stdin int) (string, error) {
 
 	secret, err := term.ReadPassword(stdin)
 	return string(secret), err
+}
+
+// buildVersion covers `go install`, which records the module's version but can't set the variable.
+func buildVersion() string {
+	info, ok := debug.ReadBuildInfo()
+	if version != "dev" || !ok {
+		return version
+	}
+	return cmp.Or(strings.TrimPrefix(info.Main.Version, "v"), version)
 }

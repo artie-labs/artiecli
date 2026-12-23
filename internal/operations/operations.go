@@ -28,6 +28,8 @@ type Operation struct {
 	Parameters         []Parameter `json:"parameters,omitempty"`
 	// Body is nil when the operation takes none.
 	Body *Body `json:"body,omitempty"`
+	// Response names the fields of the answer, like items[].uuid, down to two levels.
+	Response []string `json:"response,omitempty"`
 }
 
 type Parameter struct {
@@ -38,7 +40,14 @@ type Parameter struct {
 }
 
 type Body struct {
-	Required bool `json:"required"`
+	Required bool    `json:"required"`
+	Fields   []Field `json:"fields"`
+}
+
+type Field struct {
+	Name     string   `json:"name"`
+	Required bool     `json:"required,omitempty"`
+	Enum     []string `json:"enum,omitempty"`
 }
 
 var load = sync.OnceValue(func() Table {

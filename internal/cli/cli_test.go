@@ -69,6 +69,7 @@ func (f *fakeAPI) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		_, _ = w.Write([]byte(`{"error":"not found"}`))
 		return
 	}
+	checkAgainstSpec(f.t, r, body, response)
 	if response == "" {
 		w.WriteHeader(http.StatusNoContent)
 		return

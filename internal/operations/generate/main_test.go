@@ -1,6 +1,8 @@
 package main
 
 import (
+	"reflect"
+	"slices"
 	"strings"
 	"testing"
 
@@ -16,11 +18,22 @@ paths:
       summary: Update a thing
       parameters:
         - {name: uuid, in: path, required: true, schema: {type: string}}
-      requestBody: {required: true}
+      requestBody: {required: true, content: {application/json: {schema: {$ref: '#/components/schemas/Thing'}}}}
+      responses:
+        "200": {content: {application/json: {schema: {properties: {items: {type: array, items: {$ref: '#/components/schemas/Thing'}}}}}}}
+        "400": {content: {application/json: {schema: {properties: {error: {type: string}}}}}}
       x-artie-mcp: {destructiveHint: true, readOnlyHint: false, exposure: exposed, outputSensitivity: restricted-credentials}
     get:
       operationId: thing_detail
       x-artie-mcp: {destructiveHint: false, readOnlyHint: true, exposure: excluded, outputSensitivity: none}
+components:
+  schemas:
+    Thing:
+      required: [status]
+      properties:
+        status: {$ref: '#/components/schemas/Status'}
+        parent: {$ref: '#/components/schemas/Thing'}
+    Status: {type: string, enum: [paused, running]}
 `
 
 func TestGenerate(t *testing.T) {
@@ -47,6 +60,26 @@ func TestGenerate(t *testing.T) {
 	table, err = generate(strings.NewReader(strings.Replace(spec, "readOnlyHint: true", "readOnlyHint: false", 1)))
 	if err != nil || !table.Operations[0].NeedsConfirmation {
 		t.Errorf("got %+v, %v, want an unreviewed write to need confirming", table, err)
+	}
+}
+
+func TestGenerate_Fields(t *testing.T) {
+	table, err := generate(strings.NewReader(spec))
+	if err != nil {
+		t.Fatal(err)
+	}
+	update := table.Operations[1]
+
+	// A schema that contains itself stops at the second level.
+	status := operations.Field{Name: "status", Required: true, Enum: []string{"paused", "running"}}
+	parentStatus := status
+	parentStatus.Name = "parent.status"
+	want := []operations.Field{{Name: "parent"}, {Name: "parent.parent"}, parentStatus, status}
+	if !reflect.DeepEqual(update.Body.Fields, want) {
+		t.Errorf("body fields = %+v, want %+v", update.Body.Fields, want)
+	}
+	if !slices.Equal(update.Response, []string{"items", "items[].parent", "items[].status"}) {
+		t.Errorf("response fields = %v, want only those of the 200", update.Response)
 	}
 }
 
