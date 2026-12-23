@@ -66,7 +66,7 @@ func (cli app) login(ctx context.Context) error {
 func (cli app) readAPIKey() (string, error) {
 	var secret string
 	var err error
-	if cli.IsInteractive {
+	if cli.ReadSecret != nil {
 		_, _ = fmt.Fprint(cli.Err, "Artie API key (hidden while you type): ")
 		secret, err = cli.ReadSecret()
 		_, _ = fmt.Fprintln(cli.Err)
@@ -96,7 +96,7 @@ func (cli app) checkAPIKey(ctx context.Context, apiKey string) error {
 
 	var httpError client.HTTPError
 	if errors.As(err, &httpError) && httpError.StatusCode == http.StatusForbidden {
-		cli.note("This key can't read pipelines, so only the commands its scopes allow will work.")
+		cli.note("The API refused to list pipelines: %s. The key may be limited to other commands.", httpError.Message)
 		return nil
 	}
 	return err

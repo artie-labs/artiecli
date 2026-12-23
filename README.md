@@ -13,6 +13,9 @@ go install github.com/artie-labs/artiecli/cmd/artie@latest
 > The Artie CLI requires an API key to authenticate with the Artie API. If you don't have this, you can generate one from our dashboard.
 
 ```bash
+artie auth login
+
+# or, in a script
 export ARTIE_API_KEY=your_api_key
 ```
 
