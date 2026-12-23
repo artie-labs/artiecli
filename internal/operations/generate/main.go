@@ -33,16 +33,14 @@ type operation struct {
 	RequestBody *operations.Body       `yaml:"requestBody"`
 	Labels      struct {
 		Destructive       *bool  `yaml:"destructiveHint"`
+		ReadOnly          *bool  `yaml:"readOnlyHint"`
+		Exposure          string `yaml:"exposure"`
 		OutputSensitivity string `yaml:"outputSensitivity"`
 	} `yaml:"x-artie-mcp"`
 }
 
 func main() {
-	spec, err := io.ReadAll(os.Stdin)
-	if err != nil {
-		log.Fatal(err)
-	}
-	table, err := generate(spec)
+	table, err := generate(os.Stdin)
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -53,9 +51,9 @@ func main() {
 	}
 }
 
-func generate(spec []byte) (operations.Table, error) {
+func generate(spec io.Reader) (operations.Table, error) {
 	var doc document
-	if err := yaml.Unmarshal(spec, &doc); err != nil {
+	if err := yaml.NewDecoder(spec).Decode(&doc); err != nil {
 		return operations.Table{}, fmt.Errorf("failed to parse the spec: %w", err)
 	}
 
@@ -75,16 +73,19 @@ func generate(spec []byte) (operations.Table, error) {
 
 func (op operation) convert(method, path string) (operations.Operation, error) {
 	converted := operations.Operation{
-		ID: op.ID, Method: method, Path: path, Summary: op.Summary, Parameters: op.Parameters, Body: op.RequestBody,
+		ID: op.ID, Method: method, Path: path, Summary: op.Summary, Body: op.RequestBody,
 	}
+	// This one adds connector passwords to an answer that is labelled as having none.
+	converted.Parameters = slices.DeleteFunc(op.Parameters, func(parameter operations.Parameter) bool {
+		return parameter.Name == "includeRelatedObjects"
+	})
 	// A missing label would make a dangerous operation look safe, so refuse the spec instead.
-	if op.ID == "" {
-		return converted, errors.New("it has no operationId")
+	if op.ID == "" || slices.Contains([]*bool{op.Labels.Destructive, op.Labels.ReadOnly}, nil) {
+		return converted, errors.New("it has no operationId, destructiveHint or readOnlyHint")
 	}
-	if op.Labels.Destructive == nil {
-		return converted, errors.New("it has no destructiveHint")
-	}
-	converted.Destructive = *op.Labels.Destructive
+	// Writes that the spec leaves out of MCP were never reviewed for being destructive, so assume they are.
+	unreviewed := op.Labels.Exposure != "exposed" && !*op.Labels.ReadOnly
+	converted.NeedsConfirmation = unreviewed || *op.Labels.Destructive
 
 	switch op.Labels.OutputSensitivity {
 	case "none":

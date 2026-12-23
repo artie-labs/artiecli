@@ -107,10 +107,11 @@ func (cli app) recentErrors(ctx context.Context, uuid string, since time.Time) (
 		return nil, err
 	}
 
-	recent := slices.DeleteFunc(logs.Items, func(log errorLog) bool { return log.at().Before(since) })
-	if len(recent) == maxErrorLogs {
+	// The API sorts by createdAt, so a full page that ends after since may have cut some off.
+	if len(logs.Items) == maxErrorLogs && !logs.Items[maxErrorLogs-1].CreatedAt.Before(since) {
 		cli.note("Only the latest %d errors were read, so older ones may be missing.", maxErrorLogs)
 	}
+	recent := slices.DeleteFunc(logs.Items, func(log errorLog) bool { return log.at().Before(since) })
 	return groupErrors(recent), nil
 }
 
@@ -122,7 +123,7 @@ func (log errorLog) at() time.Time {
 	return log.Timestamp
 }
 
-// groupErrors turns repeats of one error into a single entry. The API returns logs newest first, and so does this.
+// groupErrors turns repeats of one error into a single entry. It keeps the API's order, newest first.
 func groupErrors(logs []errorLog) []errorGroup {
 	// Not nil, so --json prints [] when there are no errors.
 	groups := []errorGroup{}
@@ -133,10 +134,17 @@ func groupErrors(logs []errorLog) []errorGroup {
 		if !seen {
 			position = len(groups)
 			positions[key] = position
-			groups = append(groups, errorGroup{Service: key[0], Table: key[1], Detail: key[2], Last: log.at()})
+			groups = append(groups, errorGroup{Service: key[0], Table: key[1], Detail: key[2], First: log.at(), Last: log.at()})
 		}
-		groups[position].Count++
-		groups[position].First = log.at()
+		group := &groups[position]
+		group.Count++
+		// An error can be reported late, so the order alone does not give the first and last.
+		if log.at().Before(group.First) {
+			group.First = log.at()
+		}
+		if log.at().After(group.Last) {
+			group.Last = log.at()
+		}
 	}
 	return groups
 }
