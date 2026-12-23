@@ -5,12 +5,10 @@ import (
 	"cmp"
 	"context"
 	"encoding/json"
-	"errors"
 	"fmt"
 	"io"
 	"net/http"
 	"os"
-	"strings"
 
 	"github.com/spf13/cobra"
 
@@ -27,8 +25,11 @@ const (
 // Terminal is where a command reads and writes. Answers go to Out; errors and prompts go to Err, so piping Out into
 // another program never mixes them.
 type Terminal struct {
+	In  io.Reader
 	Out io.Writer
 	Err io.Writer
+	// ReadSecret reads one line from a person without showing it. It is nil when In is not a terminal.
+	ReadSecret func() (string, error)
 }
 
 type app struct {
@@ -54,7 +55,7 @@ func Run(ctx context.Context, args []string, version string, terminal Terminal) 
 	root.SetArgs(args)
 	root.SetOut(terminal.Out)
 	root.SetErr(terminal.Err)
-	root.AddCommand(cli.pipelinesCommand())
+	root.AddCommand(cli.authCommand(), cli.pipelinesCommand())
 
 	err := root.ExecuteContext(ctx)
 	if err == nil {
@@ -81,11 +82,15 @@ func group(use, short string, subcommands ...*cobra.Command) *cobra.Command {
 }
 
 func (cli app) client() (client.Client, error) {
-	apiKey := strings.TrimSpace(os.Getenv("ARTIE_API_KEY"))
-	if apiKey == "" {
-		return client.Client{}, errors.New("ARTIE_API_KEY is not set, create an API key in the Artie dashboard first")
+	key, err := findAPIKey()
+	if err != nil {
+		return client.Client{}, err
 	}
-	return client.New(cmp.Or(os.Getenv("ARTIE_API_URL"), "https://api.artie.com"), apiKey, cli.version), nil
+	return cli.clientFor(key.value)
+}
+
+func (cli app) clientFor(apiKey string) (client.Client, error) {
+	return client.New(cmp.Or(os.Getenv("ARTIE_API_URL"), "https://api.artie.com"), apiKey, cli.version)
 }
 
 // get reads one resource into response, and also returns the API's own JSON for --json.

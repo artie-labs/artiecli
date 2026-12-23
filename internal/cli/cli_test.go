@@ -22,6 +22,7 @@ const (
 type fakeAPI struct {
 	t        *testing.T
 	routes   map[string]string
+	status   int // answers every request with this status when set
 	requests []string
 }
 
@@ -32,6 +33,9 @@ func newFakeAPI(t *testing.T, routes map[string]string) *fakeAPI {
 	t.Cleanup(server.Close)
 	t.Setenv("ARTIE_API_URL", server.URL)
 	t.Setenv("ARTIE_API_KEY", testKey)
+	// os.UserConfigDir reads one of these, depending on the system, so a test never touches a real login.
+	t.Setenv("HOME", t.TempDir())
+	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
 	return fake
 }
 
@@ -47,6 +51,10 @@ func (f *fakeAPI) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	if f.status != 0 {
+		w.WriteHeader(f.status)
+		return
+	}
 	response, ok := f.routes[request]
 	if !ok {
 		w.WriteHeader(http.StatusNotFound)
@@ -61,10 +69,17 @@ type result struct {
 	stdout, stderr string
 }
 
+// runCLI runs a command the way a script does, with no person at the terminal and nothing on stdin.
 func runCLI(t *testing.T, args ...string) result {
 	t.Helper()
+	return runWithTerminal(t, Terminal{In: strings.NewReader("")}, args...)
+}
+
+func runWithTerminal(t *testing.T, terminal Terminal, args ...string) result {
+	t.Helper()
 	var stdout, stderr bytes.Buffer
-	code := Run(t.Context(), args, "test", Terminal{Out: &stdout, Err: &stderr})
+	terminal.Out, terminal.Err = &stdout, &stderr
+	code := Run(t.Context(), args, "test", terminal)
 	return result{code, stdout.String(), stderr.String()}
 }
 

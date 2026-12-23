@@ -7,6 +7,19 @@ import (
 	"testing"
 )
 
+func TestNew_BaseURL(t *testing.T) {
+	for _, baseURL := range []string{"https://api.artie.com", "http://localhost:8000", "http://127.0.0.1:8000", "http://[::1]:8000"} {
+		if _, err := New(baseURL, "key", "test"); err != nil {
+			t.Errorf("New(%q) = %v, want no error", baseURL, err)
+		}
+	}
+	for _, baseURL := range []string{"http://api.artie.com", "http://localhost.evil.com", "ftp://localhost", "api.artie.com", "https://", ""} {
+		if _, err := New(baseURL, "key", "test"); err == nil {
+			t.Errorf("New(%q) was accepted, want an error", baseURL)
+		}
+	}
+}
+
 func TestDo_Errors(t *testing.T) {
 	assertFails := func(status int, body, want string) {
 		t.Helper()
@@ -19,7 +32,11 @@ func TestDo_Errors(t *testing.T) {
 		}))
 		defer server.Close()
 
-		_, err := New(server.URL, "key", "test").Do(t.Context(), http.MethodPost, "/pipelines")
+		api, err := New(server.URL, "key", "test")
+		if err != nil {
+			t.Fatal(err)
+		}
+		_, err = api.Do(t.Context(), http.MethodPost, "/pipelines")
 		if err == nil {
 			t.Fatalf("HTTP %d %q was treated as a success", status, body)
 		}
@@ -36,4 +53,5 @@ func TestDo_Errors(t *testing.T) {
 	assertFails(http.StatusBadGateway, "<html>nginx</html>", "the API answered Bad Gateway (HTTP 502)")
 	// A redirect is refused, so the key never follows it.
 	assertFails(http.StatusTemporaryRedirect, "", "HTTP 307")
+	assertFails(http.StatusOK, "<html>sign in</html>", "not JSON")
 }
