@@ -21,16 +21,29 @@ func TestNew_BaseURL(t *testing.T) {
 }
 
 func TestDo_LostWrite(t *testing.T) {
-	// The connection drops after the request arrived, so the change may have been made.
-	server := httptest.NewServer(http.HandlerFunc(func(http.ResponseWriter, *http.Request) { panic(http.ErrAbortHandler) }))
-	defer server.Close()
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path == "/cut" {
+			w.Header().Set("Content-Length", "100")
+			_ = http.NewResponseController(w).Flush()
+		}
+		panic(http.ErrAbortHandler)
+	}))
 	api, err := New(server.URL, "key", "test")
 	if err != nil {
 		t.Fatal(err)
 	}
-	_, err = api.Do(t.Context(), http.MethodPost, "/pipelines", nil, nil)
-	if err == nil || !strings.Contains(err.Error(), "may have gone through") {
-		t.Errorf("error = %v, want it to say the change may have gone through", err)
+	// The connection drops after the request arrived, before or during the answer.
+	for _, path := range []string{"/drop", "/cut"} {
+		_, err = api.Do(t.Context(), http.MethodPost, path, nil, nil)
+		if err == nil || !strings.Contains(err.Error(), "may have gone through") {
+			t.Errorf("%s: error = %v, want it to say the change may have gone through", path, err)
+		}
+	}
+	// Nothing listens any more, so the request can't have left.
+	server.Close()
+	_, err = api.Do(t.Context(), http.MethodPost, "/drop", nil, nil)
+	if err == nil || strings.Contains(err.Error(), "may have gone through") {
+		t.Errorf("error = %v, want a plain connection error", err)
 	}
 }
 

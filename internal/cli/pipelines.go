@@ -20,6 +20,7 @@ type pipeline struct {
 	Status          string    `json:"status"`
 	SourceType      string    `json:"sourceType"`
 	CreatedAt       time.Time `json:"createdAt"`
+	IsDeploying     bool      `json:"isDeploying"`
 	LastDeployError string    `json:"lastDeployError"`
 }
 
