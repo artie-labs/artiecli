@@ -5,6 +5,7 @@ import (
 	"cmp"
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"net/http"
@@ -21,7 +22,7 @@ import (
 const (
 	exitOK     = 0
 	exitFailed = 1
-	// exitUsage means the command was typed wrong and nothing was sent.
+	// exitUsage means the command was typed wrong or not confirmed, and nothing was sent.
 	exitUsage = 2
 )
 
@@ -58,7 +59,7 @@ func Run(ctx context.Context, args []string, version string, terminal Terminal) 
 	root.SetArgs(args)
 	root.SetOut(terminal.Out)
 	root.SetErr(terminal.Err)
-	root.AddCommand(cli.authCommand(), cli.pipelinesCommand())
+	root.AddCommand(cli.apiCommand(), cli.authCommand(), cli.pipelinesCommand())
 
 	err := root.ExecuteContext(ctx)
 	if err == nil {
@@ -69,8 +70,14 @@ func Run(ctx context.Context, args []string, version string, terminal Terminal) 
 	if !started {
 		return exitUsage
 	}
+	if errors.As(err, new(usageError)) {
+		return exitUsage
+	}
 	return exitFailed
 }
+
+// usageError is a mistake or a missing confirmation that only shows once the command runs. Nothing was sent.
+type usageError struct{ error }
 
 // group builds a command that only holds subcommands. Cobra would print help and exit 0 for a mistyped subcommand.
 func group(use, short string, subcommands ...*cobra.Command) *cobra.Command {
@@ -102,7 +109,7 @@ func (cli app) get(ctx context.Context, path string, query url.Values, response 
 	if err != nil {
 		return nil, err
 	}
-	body, err := api.Do(ctx, http.MethodGet, path, query)
+	body, err := api.Do(ctx, http.MethodGet, path, query, nil)
 	if err != nil {
 		return nil, err
 	}

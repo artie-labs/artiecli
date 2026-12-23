@@ -2,6 +2,7 @@
 package client
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"fmt"
@@ -69,19 +70,21 @@ func keepsKeyPrivate(target *url.URL) bool {
 	}
 }
 
-// Do sends one request and returns the response body. It never retries, because a write might have gone through.
-func (client Client) Do(ctx context.Context, method, path string, query url.Values) ([]byte, error) {
+// Do sends one request, with body as its JSON, and returns the response body. It never retries, because a write might
+// have gone through.
+func (client Client) Do(ctx context.Context, method, path string, query url.Values, body []byte) ([]byte, error) {
 	// 1. Send the request.
 	target := client.baseURL + path
 	if len(query) > 0 {
 		target += "?" + query.Encode()
 	}
-	req, err := http.NewRequestWithContext(ctx, method, target, nil)
+	req, err := http.NewRequestWithContext(ctx, method, target, bytes.NewReader(body))
 	if err != nil {
 		return nil, fmt.Errorf("failed to build the request: %w", err)
 	}
 	req.Header.Set("Authorization", "Bearer "+client.apiKey)
 	req.Header.Set("User-Agent", client.userAgent)
+	req.Header.Set("Content-Type", "application/json")
 
 	resp, err := client.httpClient.Do(req)
 	if err != nil {

@@ -2,6 +2,7 @@ package cli
 
 import (
 	"bytes"
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -24,6 +25,7 @@ type fakeAPI struct {
 	routes   map[string]string
 	status   int // answers every request with this status when set
 	requests []string
+	lastBody string
 }
 
 func newFakeAPI(t *testing.T, routes map[string]string) *fakeAPI {
@@ -42,6 +44,8 @@ func newFakeAPI(t *testing.T, routes map[string]string) *fakeAPI {
 func (f *fakeAPI) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	request := r.Method + " " + r.URL.RequestURI()
 	f.requests = append(f.requests, request)
+	body, _ := io.ReadAll(r.Body)
+	f.lastBody = string(body)
 
 	// The API can show secrets to the Terraform provider's User-Agent, so the CLI must send its own.
 	assertEqual(f.t, r.Header.Get("User-Agent"), "artie-cli/test")
@@ -63,6 +67,10 @@ func (f *fakeAPI) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		w.WriteHeader(http.StatusNotFound)
 		_, _ = w.Write([]byte(`{"error":"not found"}`))
+		return
+	}
+	if response == "" {
+		w.WriteHeader(http.StatusNoContent)
 		return
 	}
 	_, _ = w.Write([]byte(response))
