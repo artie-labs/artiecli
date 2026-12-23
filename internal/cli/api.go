@@ -28,7 +28,10 @@ func (cli app) apiCommand() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "api <operation> [name=value ...]",
 		Short: "Call any operation of the Artie API",
-		Args:  cobra.MinimumNArgs(1),
+		Example: "  artie api list backfill\n" +
+			"  artie api pipeline_detail uuid=328eed03-a430-4547-98c8-6918003a88a0\n" +
+			"  artie api pipeline_update_status uuid=328eed03-a430-4547-98c8-6918003a88a0 --body '{\"status\":\"paused\"}'",
+		Args: cobra.MinimumNArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			return cli.callOperation(cmd.Context(), args[0], args[1:], options)
 		},
@@ -154,7 +157,7 @@ func readBody(operation operations.Operation, body string) ([]byte, error) {
 		return nil, fmt.Errorf("%s takes no --body", operation.ID)
 	}
 	if operation.Body != nil && operation.Body.Required && body == "" {
-		return nil, fmt.Errorf("%s needs --body", operation.ID)
+		return nil, fmt.Errorf("%s needs --body, `artie api list %s --json` shows its fields", operation.ID, operation.ID)
 	}
 	if body == "" {
 		return nil, nil

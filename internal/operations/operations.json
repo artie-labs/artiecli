@@ -49,6 +49,9 @@
      "in": "query",
      "required": false
     }
+   ],
+   "response": [
+    "datasets"
    ]
   },
   {
@@ -59,8 +62,29 @@
    "destructive": false,
    "returnsCredentials": true,
    "body": {
-    "required": true
-   }
+    "required": true,
+    "fields": [
+     {
+      "name": "description"
+     },
+     {
+      "name": "name",
+      "required": true
+     },
+     {
+      "name": "salt"
+     }
+    ]
+   },
+   "response": [
+    "columnHashingSalt",
+    "columnHashingSalt.createdAt",
+    "columnHashingSalt.description",
+    "columnHashingSalt.name",
+    "columnHashingSalt.updatedAt",
+    "columnHashingSalt.uuid",
+    "salt"
+   ]
   },
   {
    "id": "column_hashing_salt_delete",
@@ -90,6 +114,14 @@
      "in": "path",
      "required": true
     }
+   ],
+   "response": [
+    "createdAt",
+    "description",
+    "name",
+    "salt",
+    "updatedAt",
+    "uuid"
    ]
   },
   {
@@ -98,7 +130,15 @@
    "path": "/column-hashing-salts",
    "summary": "List column hashing salts",
    "destructive": false,
-   "returnsCredentials": false
+   "returnsCredentials": false,
+   "response": [
+    "items",
+    "items[].createdAt",
+    "items[].description",
+    "items[].name",
+    "items[].updatedAt",
+    "items[].uuid"
+   ]
   },
   {
    "id": "column_hashing_salt_preview",
@@ -115,8 +155,17 @@
     }
    ],
    "body": {
-    "required": true
-   }
+    "required": true,
+    "fields": [
+     {
+      "name": "value",
+      "required": true
+     }
+    ]
+   },
+   "response": [
+    "hash"
+   ]
   },
   {
    "id": "column_hashing_salt_update",
@@ -133,8 +182,24 @@
     }
    ],
    "body": {
-    "required": true
-   }
+    "required": true,
+    "fields": [
+     {
+      "name": "description"
+     },
+     {
+      "name": "name",
+      "required": true
+     }
+    ]
+   },
+   "response": [
+    "createdAt",
+    "description",
+    "name",
+    "updatedAt",
+    "uuid"
+   ]
   },
   {
    "id": "company_trigger_automatic_schema_changes",
@@ -152,8 +217,61 @@
    "destructive": false,
    "returnsCredentials": true,
    "body": {
-    "required": true
-   }
+    "required": true,
+    "fields": [
+     {
+      "name": "dataPlaneName"
+     },
+     {
+      "name": "defaultDatabase"
+     },
+     {
+      "name": "draftPipelineUUID"
+     },
+     {
+      "name": "environmentUUID"
+     },
+     {
+      "name": "label"
+     },
+     {
+      "name": "privateLinkUUID"
+     },
+     {
+      "name": "sharedConfig"
+     },
+     {
+      "name": "snapshotPrivateLinkUUID"
+     },
+     {
+      "name": "sshTunnelUUID"
+     },
+     {
+      "name": "type"
+     },
+     {
+      "name": "uuid"
+     }
+    ]
+   },
+   "response": [
+    "companyUUID",
+    "connectionLabel",
+    "createdAt",
+    "dataPlaneName",
+    "defaultDatabase",
+    "draftPipelineUUID",
+    "environmentUUID",
+    "isValid",
+    "label",
+    "privateLinkUUID",
+    "sharedConfig",
+    "snapshotPrivateLinkUUID",
+    "sshTunnelUUID",
+    "type",
+    "updatedAt",
+    "uuid"
+   ]
   },
   {
    "id": "connector_delete",
@@ -183,6 +301,24 @@
      "in": "path",
      "required": true
     }
+   ],
+   "response": [
+    "companyUUID",
+    "connectionLabel",
+    "createdAt",
+    "dataPlaneName",
+    "defaultDatabase",
+    "draftPipelineUUID",
+    "environmentUUID",
+    "isValid",
+    "label",
+    "privateLinkUUID",
+    "sharedConfig",
+    "snapshotPrivateLinkUUID",
+    "sshTunnelUUID",
+    "type",
+    "updatedAt",
+    "uuid"
    ]
   },
   {
@@ -200,7 +336,13 @@
     }
    ],
    "body": {
-    "required": true
+    "required": true,
+    "fields": [
+     {
+      "name": "slotName",
+      "required": true
+     }
+    ]
    }
   },
   {
@@ -221,6 +363,14 @@
      "in": "query",
      "required": false
     }
+   ],
+   "response": [
+    "items",
+    "items[].name",
+    "metadata",
+    "metadata[].isDate",
+    "metadata[].key",
+    "metadata[].value"
    ]
   },
   {
@@ -241,6 +391,17 @@
      "in": "query",
      "required": false
     }
+   ],
+   "response": [
+    "items",
+    "items[].active",
+    "items[].database",
+    "items[].hotStandbyFeedback",
+    "items[].isReplica",
+    "items[].name",
+    "items[].notFound",
+    "items[].retainedWALBytes",
+    "items[].walStatus"
    ]
   },
   {
@@ -261,6 +422,13 @@
      "in": "query",
      "required": false
     }
+   ],
+   "response": [
+    "[].category",
+    "[].description",
+    "[].name",
+    "[].unit",
+    "[].value"
    ]
   },
   {
@@ -281,6 +449,12 @@
      "in": "query",
      "required": false
     }
+   ],
+   "response": [
+    "items",
+    "items[].name",
+    "items[].unreadable",
+    "items[].unreadableReason"
    ]
   },
   {
@@ -316,6 +490,21 @@
      "in": "query",
      "required": false
     }
+   ],
+   "response": [
+    "columns",
+    "columns[].metadata",
+    "columns[].name",
+    "createdAt",
+    "isView",
+    "metadata",
+    "metadata[].isDate",
+    "metadata[].key",
+    "metadata[].value",
+    "modifiedAt",
+    "name",
+    "schema",
+    "unreadable"
    ]
   },
   {
@@ -341,6 +530,17 @@
      "in": "query",
      "required": false
     }
+   ],
+   "response": [
+    "items",
+    "items[].columns",
+    "items[].createdAt",
+    "items[].isView",
+    "items[].metadata",
+    "items[].modifiedAt",
+    "items[].name",
+    "items[].schema",
+    "items[].unreadable"
    ]
   },
   {
@@ -358,8 +558,33 @@
     }
    ],
    "body": {
-    "required": true
-   }
+    "required": true,
+    "fields": [
+     {
+      "name": "database",
+      "required": true
+     },
+     {
+      "name": "tables",
+      "required": true
+     },
+     {
+      "name": "tables[].columns",
+      "required": true
+     },
+     {
+      "name": "tables[].name",
+      "required": true
+     },
+     {
+      "name": "tables[].schema",
+      "required": true
+     }
+    ]
+   },
+   "response": [
+    "script"
+   ]
   },
   {
    "id": "connector_list",
@@ -374,6 +599,23 @@
      "in": "query",
      "required": false
     }
+   ],
+   "response": [
+    "items",
+    "items[].companyUUID",
+    "items[].connectionLabel",
+    "items[].createdAt",
+    "items[].dataPlaneName",
+    "items[].draftPipelineUUID",
+    "items[].environmentUUID",
+    "items[].isValid",
+    "items[].label",
+    "items[].privateLinkUUID",
+    "items[].snapshotPrivateLinkUUID",
+    "items[].sshTunnelUUID",
+    "items[].type",
+    "items[].updatedAt",
+    "items[].uuid"
    ]
   },
   {
@@ -391,8 +633,23 @@
     }
    ],
    "body": {
-    "required": true
-   }
+    "required": true,
+    "fields": [
+     {
+      "name": "s3Bucket",
+      "required": true
+     },
+     {
+      "name": "s3BucketOwner"
+     },
+     {
+      "name": "s3Prefix"
+     }
+    ]
+   },
+   "response": [
+    "exportARN"
+   ]
   },
   {
    "id": "connector_update",
@@ -409,8 +666,61 @@
     }
    ],
    "body": {
-    "required": true
-   }
+    "required": true,
+    "fields": [
+     {
+      "name": "dataPlaneName"
+     },
+     {
+      "name": "defaultDatabase"
+     },
+     {
+      "name": "draftPipelineUUID"
+     },
+     {
+      "name": "environmentUUID"
+     },
+     {
+      "name": "label"
+     },
+     {
+      "name": "privateLinkUUID"
+     },
+     {
+      "name": "sharedConfig"
+     },
+     {
+      "name": "snapshotPrivateLinkUUID"
+     },
+     {
+      "name": "sshTunnelUUID"
+     },
+     {
+      "name": "type"
+     },
+     {
+      "name": "uuid"
+     }
+    ]
+   },
+   "response": [
+    "companyUUID",
+    "connectionLabel",
+    "createdAt",
+    "dataPlaneName",
+    "defaultDatabase",
+    "draftPipelineUUID",
+    "environmentUUID",
+    "isValid",
+    "label",
+    "privateLinkUUID",
+    "sharedConfig",
+    "snapshotPrivateLinkUUID",
+    "sshTunnelUUID",
+    "type",
+    "updatedAt",
+    "uuid"
+   ]
   },
   {
    "id": "data_catalog_openlineage",
@@ -430,6 +740,21 @@
      "in": "query",
      "required": false
     }
+   ],
+   "response": [
+    "available",
+    "events",
+    "events[].eventTime",
+    "events[].eventType",
+    "events[].inputs",
+    "events[].job",
+    "events[].outputs",
+    "events[].producer",
+    "events[].run",
+    "events[].schemaURL",
+    "message",
+    "syncedAt",
+    "total"
    ]
   },
   {
@@ -450,6 +775,23 @@
      "in": "query",
      "required": false
     }
+   ],
+   "response": [
+    "available",
+    "columns",
+    "columns[].category",
+    "columns[].certification",
+    "columns[].column",
+    "columns[].dataType",
+    "columns[].keptRaw",
+    "columns[].kind",
+    "columns[].protection",
+    "columns[].queries30d",
+    "columns[].rule",
+    "columns[].table",
+    "message",
+    "syncedAt",
+    "total"
    ]
   },
   {
@@ -480,6 +822,35 @@
      "in": "query",
      "required": true
     }
+   ],
+   "response": [
+    "available",
+    "message",
+    "syncedAt",
+    "table",
+    "table.certification",
+    "table.certifiedBy",
+    "table.columnCount",
+    "table.columns",
+    "table.connectorType",
+    "table.connectorUUID",
+    "table.database",
+    "table.dbt",
+    "table.description",
+    "table.kind",
+    "table.missingPermissions",
+    "table.oftenJoinedWith",
+    "table.owner",
+    "table.queries30d",
+    "table.rowCount",
+    "table.schema",
+    "table.schemaWarning",
+    "table.table",
+    "table.terms",
+    "table.topQueries",
+    "table.topUsers",
+    "table.usageCounted",
+    "table.writtenByArtie"
    ]
   },
   {
@@ -510,6 +881,16 @@
      "in": "query",
      "required": true
     }
+   ],
+   "response": [
+    "available",
+    "impact",
+    "impact.downstream",
+    "impact.downstreamCount",
+    "impact.missingPermissions",
+    "impact.owners",
+    "message",
+    "syncedAt"
    ]
   },
   {
@@ -540,6 +921,19 @@
      "in": "query",
      "required": true
     }
+   ],
+   "response": [
+    "available",
+    "changes",
+    "changes[].at",
+    "changes[].column",
+    "changes[].columnCount",
+    "changes[].dataType",
+    "changes[].from",
+    "changes[].kind",
+    "changes[].to",
+    "message",
+    "syncedAt"
    ]
   },
   {
@@ -560,6 +954,24 @@
      "in": "query",
      "required": false
     }
+   ],
+   "response": [
+    "available",
+    "message",
+    "syncedAt",
+    "tables",
+    "tables[].certification",
+    "tables[].certifiedBy",
+    "tables[].connectorType",
+    "tables[].connectorUUID",
+    "tables[].database",
+    "tables[].description",
+    "tables[].kind",
+    "tables[].owner",
+    "tables[].queries30d",
+    "tables[].schema",
+    "tables[].table",
+    "total"
    ]
   },
   {
@@ -570,8 +982,31 @@
    "destructive": false,
    "returnsCredentials": true,
    "body": {
-    "required": true
-   }
+    "required": true,
+    "fields": [
+     {
+      "name": "description"
+     },
+     {
+      "name": "kmsKeyUUID"
+     },
+     {
+      "name": "name",
+      "required": true
+     }
+    ]
+   },
+   "response": [
+    "encryptionKey",
+    "encryptionKey.createdAt",
+    "encryptionKey.description",
+    "encryptionKey.kmsKeyUUID",
+    "encryptionKey.name",
+    "encryptionKey.type",
+    "encryptionKey.updatedAt",
+    "encryptionKey.uuid",
+    "key"
+   ]
   },
   {
    "id": "encryption_key_delete",
@@ -601,6 +1036,16 @@
      "in": "path",
      "required": true
     }
+   ],
+   "response": [
+    "createdAt",
+    "description",
+    "key",
+    "kmsKeyUUID",
+    "name",
+    "type",
+    "updatedAt",
+    "uuid"
    ]
   },
   {
@@ -609,7 +1054,17 @@
    "path": "/encryption-keys",
    "summary": "List encryption keys",
    "destructive": false,
-   "returnsCredentials": false
+   "returnsCredentials": false,
+   "response": [
+    "items",
+    "items[].createdAt",
+    "items[].description",
+    "items[].kmsKeyUUID",
+    "items[].name",
+    "items[].type",
+    "items[].updatedAt",
+    "items[].uuid"
+   ]
   },
   {
    "id": "encryption_key_update",
@@ -626,8 +1081,26 @@
     }
    ],
    "body": {
-    "required": true
-   }
+    "required": true,
+    "fields": [
+     {
+      "name": "description"
+     },
+     {
+      "name": "name",
+      "required": true
+     }
+    ]
+   },
+   "response": [
+    "createdAt",
+    "description",
+    "kmsKeyUUID",
+    "name",
+    "type",
+    "updatedAt",
+    "uuid"
+   ]
   },
   {
    "id": "ingestion_api_key_create",
@@ -637,8 +1110,29 @@
    "destructive": false,
    "returnsCredentials": true,
    "body": {
-    "required": true
-   }
+    "required": true,
+    "fields": [
+     {
+      "name": "name"
+     },
+     {
+      "name": "sourceReaderUUID",
+      "required": true
+     }
+    ]
+   },
+   "response": [
+    "ingestionAPIKey",
+    "ingestionAPIKey.companyUUID",
+    "ingestionAPIKey.createdAt",
+    "ingestionAPIKey.expiresAt",
+    "ingestionAPIKey.last4",
+    "ingestionAPIKey.name",
+    "ingestionAPIKey.sourceReaderUUID",
+    "ingestionAPIKey.updatedAt",
+    "ingestionAPIKey.uuid",
+    "secret"
+   ]
   },
   {
    "id": "ingestion_api_key_delete",
@@ -670,8 +1164,26 @@
     }
    ],
    "body": {
-    "required": true
-   }
+    "required": true,
+    "fields": [
+     {
+      "name": "expiresAt"
+     },
+     {
+      "name": "name"
+     }
+    ]
+   },
+   "response": [
+    "companyUUID",
+    "createdAt",
+    "expiresAt",
+    "last4",
+    "name",
+    "sourceReaderUUID",
+    "updatedAt",
+    "uuid"
+   ]
   },
   {
    "id": "kafka_admin_user_create",
@@ -688,8 +1200,25 @@
     }
    ],
    "body": {
-    "required": true
-   }
+    "required": true,
+    "fields": [
+     {
+      "name": "username",
+      "required": true
+     }
+    ]
+   },
+   "response": [
+    "kafkaUser",
+    "kafkaUser.accessProfile",
+    "kafkaUser.consumerGroupPrefix",
+    "kafkaUser.createdAt",
+    "kafkaUser.status",
+    "kafkaUser.username",
+    "kafkaUser.uuid",
+    "password",
+    "warning"
+   ]
   },
   {
    "id": "kafka_admin_user_credentials",
@@ -709,6 +1238,16 @@
      "in": "path",
      "required": true
     }
+   ],
+   "response": [
+    "kafkaUser",
+    "kafkaUser.accessProfile",
+    "kafkaUser.consumerGroupPrefix",
+    "kafkaUser.createdAt",
+    "kafkaUser.status",
+    "kafkaUser.username",
+    "kafkaUser.uuid",
+    "password"
    ]
   },
   {
@@ -729,6 +1268,16 @@
      "in": "path",
      "required": true
     }
+   ],
+   "response": [
+    "kafkaUser",
+    "kafkaUser.accessProfile",
+    "kafkaUser.consumerGroupPrefix",
+    "kafkaUser.createdAt",
+    "kafkaUser.status",
+    "kafkaUser.username",
+    "kafkaUser.uuid",
+    "warning"
    ]
   },
   {
@@ -749,6 +1298,14 @@
      "in": "path",
      "required": true
     }
+   ],
+   "response": [
+    "accessProfile",
+    "consumerGroupPrefix",
+    "createdAt",
+    "status",
+    "username",
+    "uuid"
    ]
   },
   {
@@ -764,6 +1321,13 @@
      "in": "path",
      "required": true
     }
+   ],
+   "response": [
+    "bootstrapServers",
+    "password",
+    "saslMechanism",
+    "securityProtocol",
+    "username"
    ]
   },
   {
@@ -779,6 +1343,10 @@
      "in": "path",
      "required": true
     }
+   ],
+   "response": [
+    "password",
+    "warning"
    ]
   },
   {
@@ -796,8 +1364,50 @@
     }
    ],
    "body": {
-    "required": true
-   }
+    "required": true,
+    "fields": [
+     {
+      "name": "allowedCIDRs",
+      "required": true
+     }
+    ]
+   },
+   "response": [
+    "cloud",
+    "createdAt",
+    "dataKeptUntil",
+    "deployStage",
+    "disableTLS",
+    "externalBootstrapURL",
+    "isManaged",
+    "localRetentionBytes",
+    "localRetentionMS",
+    "managed",
+    "managed.allowedCIDRs",
+    "managed.brokerConfigs",
+    "managed.brokerSettings",
+    "managed.brokers",
+    "managed.instanceType",
+    "managed.kafkaVersion",
+    "managed.pendingChange",
+    "managed.storageGiB",
+    "name",
+    "region",
+    "shuttingDown",
+    "status",
+    "statusMessage",
+    "storageAutoscale",
+    "storageAutoscale.bumpAtPercent",
+    "storageAutoscale.enabled",
+    "storageAutoscale.maxGiB",
+    "storageAutoscale.targetPercent",
+    "tierAllTopics",
+    "tieredStorageAvailable",
+    "tieredStorageSyncedAt",
+    "updatedAt",
+    "usesScram",
+    "uuid"
+   ]
   },
   {
    "id": "kafka_cluster_broker_defaults",
@@ -812,6 +1422,11 @@
      "in": "path",
      "required": true
     }
+   ],
+   "response": [
+    "configs",
+    "configs[].name",
+    "configs[].value"
    ]
   },
   {
@@ -829,8 +1444,49 @@
     }
    ],
    "body": {
-    "required": true
-   }
+    "required": true,
+    "fields": [
+     {
+      "name": "retentionMS"
+     }
+    ]
+   },
+   "response": [
+    "cloud",
+    "createdAt",
+    "dataKeptUntil",
+    "deployStage",
+    "disableTLS",
+    "externalBootstrapURL",
+    "isManaged",
+    "localRetentionBytes",
+    "localRetentionMS",
+    "managed",
+    "managed.allowedCIDRs",
+    "managed.brokerConfigs",
+    "managed.brokerSettings",
+    "managed.brokers",
+    "managed.instanceType",
+    "managed.kafkaVersion",
+    "managed.pendingChange",
+    "managed.storageGiB",
+    "name",
+    "region",
+    "shuttingDown",
+    "status",
+    "statusMessage",
+    "storageAutoscale",
+    "storageAutoscale.bumpAtPercent",
+    "storageAutoscale.enabled",
+    "storageAutoscale.maxGiB",
+    "storageAutoscale.targetPercent",
+    "tierAllTopics",
+    "tieredStorageAvailable",
+    "tieredStorageSyncedAt",
+    "updatedAt",
+    "usesScram",
+    "uuid"
+   ]
   },
   {
    "id": "kafka_cluster_brokers_update",
@@ -847,8 +1503,50 @@
     }
    ],
    "body": {
-    "required": true
-   }
+    "required": true,
+    "fields": [
+     {
+      "name": "brokers",
+      "required": true
+     }
+    ]
+   },
+   "response": [
+    "cloud",
+    "createdAt",
+    "dataKeptUntil",
+    "deployStage",
+    "disableTLS",
+    "externalBootstrapURL",
+    "isManaged",
+    "localRetentionBytes",
+    "localRetentionMS",
+    "managed",
+    "managed.allowedCIDRs",
+    "managed.brokerConfigs",
+    "managed.brokerSettings",
+    "managed.brokers",
+    "managed.instanceType",
+    "managed.kafkaVersion",
+    "managed.pendingChange",
+    "managed.storageGiB",
+    "name",
+    "region",
+    "shuttingDown",
+    "status",
+    "statusMessage",
+    "storageAutoscale",
+    "storageAutoscale.bumpAtPercent",
+    "storageAutoscale.enabled",
+    "storageAutoscale.maxGiB",
+    "storageAutoscale.targetPercent",
+    "tierAllTopics",
+    "tieredStorageAvailable",
+    "tieredStorageSyncedAt",
+    "updatedAt",
+    "usesScram",
+    "uuid"
+   ]
   },
   {
    "id": "kafka_cluster_create",
@@ -858,8 +1556,115 @@
    "destructive": false,
    "returnsCredentials": false,
    "body": {
-    "required": true
-   }
+    "required": true,
+    "fields": [
+     {
+      "name": "allowedCIDRs",
+      "required": true
+     },
+     {
+      "name": "brokers",
+      "required": true
+     },
+     {
+      "name": "instanceType",
+      "required": true,
+      "enum": [
+       "m8g.2xlarge",
+       "m8g.4xlarge",
+       "m8g.xlarge",
+       "m8i.2xlarge",
+       "m8i.4xlarge",
+       "m8i.xlarge",
+       "r8g.2xlarge",
+       "r8g.large",
+       "r8g.xlarge",
+       "r8i.2xlarge",
+       "r8i.large",
+       "r8i.xlarge"
+      ]
+     },
+     {
+      "name": "localRetentionBytes"
+     },
+     {
+      "name": "localRetentionMS"
+     },
+     {
+      "name": "name",
+      "required": true
+     },
+     {
+      "name": "region",
+      "required": true
+     },
+     {
+      "name": "retentionMS"
+     },
+     {
+      "name": "storageAutoscale"
+     },
+     {
+      "name": "storageAutoscale.bumpAtPercent",
+      "required": true
+     },
+     {
+      "name": "storageAutoscale.enabled",
+      "required": true
+     },
+     {
+      "name": "storageAutoscale.maxGiB"
+     },
+     {
+      "name": "storageAutoscale.targetPercent",
+      "required": true
+     },
+     {
+      "name": "storageGiB",
+      "required": true
+     },
+     {
+      "name": "tieredStorage",
+      "required": true
+     }
+    ]
+   },
+   "response": [
+    "cloud",
+    "createdAt",
+    "dataKeptUntil",
+    "deployStage",
+    "disableTLS",
+    "externalBootstrapURL",
+    "isManaged",
+    "localRetentionBytes",
+    "localRetentionMS",
+    "managed",
+    "managed.allowedCIDRs",
+    "managed.brokerConfigs",
+    "managed.brokerSettings",
+    "managed.brokers",
+    "managed.instanceType",
+    "managed.kafkaVersion",
+    "managed.pendingChange",
+    "managed.storageGiB",
+    "name",
+    "region",
+    "shuttingDown",
+    "status",
+    "statusMessage",
+    "storageAutoscale",
+    "storageAutoscale.bumpAtPercent",
+    "storageAutoscale.enabled",
+    "storageAutoscale.maxGiB",
+    "storageAutoscale.targetPercent",
+    "tierAllTopics",
+    "tieredStorageAvailable",
+    "tieredStorageSyncedAt",
+    "updatedAt",
+    "usesScram",
+    "uuid"
+   ]
   },
   {
    "id": "kafka_cluster_delete",
@@ -889,6 +1694,42 @@
      "in": "path",
      "required": true
     }
+   ],
+   "response": [
+    "cloud",
+    "createdAt",
+    "dataKeptUntil",
+    "deployStage",
+    "disableTLS",
+    "externalBootstrapURL",
+    "isManaged",
+    "localRetentionBytes",
+    "localRetentionMS",
+    "managed",
+    "managed.allowedCIDRs",
+    "managed.brokerConfigs",
+    "managed.brokerSettings",
+    "managed.brokers",
+    "managed.instanceType",
+    "managed.kafkaVersion",
+    "managed.pendingChange",
+    "managed.storageGiB",
+    "name",
+    "region",
+    "shuttingDown",
+    "status",
+    "statusMessage",
+    "storageAutoscale",
+    "storageAutoscale.bumpAtPercent",
+    "storageAutoscale.enabled",
+    "storageAutoscale.maxGiB",
+    "storageAutoscale.targetPercent",
+    "tierAllTopics",
+    "tieredStorageAvailable",
+    "tieredStorageSyncedAt",
+    "updatedAt",
+    "usesScram",
+    "uuid"
    ]
   },
   {
@@ -899,8 +1740,69 @@
    "destructive": false,
    "returnsCredentials": false,
    "body": {
-    "required": true
-   }
+    "required": true,
+    "fields": [
+     {
+      "name": "brokers",
+      "required": true
+     },
+     {
+      "name": "instanceType",
+      "required": true,
+      "enum": [
+       "m8g.2xlarge",
+       "m8g.4xlarge",
+       "m8g.xlarge",
+       "m8i.2xlarge",
+       "m8i.4xlarge",
+       "m8i.xlarge",
+       "r8g.2xlarge",
+       "r8g.large",
+       "r8g.xlarge",
+       "r8i.2xlarge",
+       "r8i.large",
+       "r8i.xlarge"
+      ]
+     },
+     {
+      "name": "region"
+     },
+     {
+      "name": "storageGiBPerBroker",
+      "required": true
+     },
+     {
+      "name": "tieredStorageGiB"
+     },
+     {
+      "name": "traffic"
+     },
+     {
+      "name": "traffic.egressGiBPerMonth"
+     },
+     {
+      "name": "traffic.ingressGiBPerMonth"
+     }
+    ]
+   },
+   "response": [
+    "egressRates",
+    "egressRates[].label",
+    "egressRates[].maxUSDPerGB",
+    "egressRates[].minUSDPerGB",
+    "feeRate",
+    "feeUSD",
+    "lineItems",
+    "lineItems[].category",
+    "lineItems[].label",
+    "lineItems[].quantity",
+    "lineItems[].unit",
+    "lineItems[].unitUSD",
+    "lineItems[].usd",
+    "pricesAsOf",
+    "region",
+    "totalUSD"
+   ]
   },
   {
    "id": "kafka_cluster_instance_type_update",
@@ -917,8 +1819,64 @@
     }
    ],
    "body": {
-    "required": true
-   }
+    "required": true,
+    "fields": [
+     {
+      "name": "instanceType",
+      "required": true,
+      "enum": [
+       "m8g.2xlarge",
+       "m8g.4xlarge",
+       "m8g.xlarge",
+       "m8i.2xlarge",
+       "m8i.4xlarge",
+       "m8i.xlarge",
+       "r8g.2xlarge",
+       "r8g.large",
+       "r8g.xlarge",
+       "r8i.2xlarge",
+       "r8i.large",
+       "r8i.xlarge"
+      ]
+     }
+    ]
+   },
+   "response": [
+    "cloud",
+    "createdAt",
+    "dataKeptUntil",
+    "deployStage",
+    "disableTLS",
+    "externalBootstrapURL",
+    "isManaged",
+    "localRetentionBytes",
+    "localRetentionMS",
+    "managed",
+    "managed.allowedCIDRs",
+    "managed.brokerConfigs",
+    "managed.brokerSettings",
+    "managed.brokers",
+    "managed.instanceType",
+    "managed.kafkaVersion",
+    "managed.pendingChange",
+    "managed.storageGiB",
+    "name",
+    "region",
+    "shuttingDown",
+    "status",
+    "statusMessage",
+    "storageAutoscale",
+    "storageAutoscale.bumpAtPercent",
+    "storageAutoscale.enabled",
+    "storageAutoscale.maxGiB",
+    "storageAutoscale.targetPercent",
+    "tierAllTopics",
+    "tieredStorageAvailable",
+    "tieredStorageSyncedAt",
+    "updatedAt",
+    "usesScram",
+    "uuid"
+   ]
   },
   {
    "id": "kafka_cluster_list",
@@ -933,6 +1891,31 @@
      "in": "query",
      "required": false
     }
+   ],
+   "response": [
+    "items",
+    "items[].cloud",
+    "items[].createdAt",
+    "items[].dataKeptUntil",
+    "items[].deployStage",
+    "items[].disableTLS",
+    "items[].externalBootstrapURL",
+    "items[].isManaged",
+    "items[].localRetentionBytes",
+    "items[].localRetentionMS",
+    "items[].managed",
+    "items[].name",
+    "items[].region",
+    "items[].shuttingDown",
+    "items[].status",
+    "items[].statusMessage",
+    "items[].storageAutoscale",
+    "items[].tierAllTopics",
+    "items[].tieredStorageAvailable",
+    "items[].tieredStorageSyncedAt",
+    "items[].updatedAt",
+    "items[].usesScram",
+    "items[].uuid"
    ]
   },
   {
@@ -958,6 +1941,29 @@
      "in": "query",
      "required": true
     }
+   ],
+   "response": [
+    "brokerCount",
+    "brokerCount[].label",
+    "brokerCount[].points",
+    "cpuSystem",
+    "cpuSystem[].label",
+    "cpuSystem[].points",
+    "cpuUser",
+    "cpuUser[].label",
+    "cpuUser[].points",
+    "memoryUsage",
+    "memoryUsage[].label",
+    "memoryUsage[].points",
+    "partitionCount",
+    "partitionCount[].label",
+    "partitionCount[].points",
+    "reason",
+    "supported",
+    "topicCount",
+    "topicCount[].label",
+    "topicCount[].points",
+    "unit"
    ]
   },
   {
@@ -993,6 +1999,24 @@
      "in": "query",
      "required": false
     }
+   ],
+   "response": [
+    "cluster",
+    "cluster.bytesInPerSecond",
+    "cluster.bytesInSeries",
+    "cluster.bytesOutPerSecond",
+    "cluster.bytesOutSeries",
+    "cluster.messagesInPerSecond",
+    "groups",
+    "groups[].group",
+    "groups[].lag",
+    "groups[].readPerSecond",
+    "groups[].topic",
+    "seriesStepSeconds",
+    "topics",
+    "topics[].messagesInPerSecond",
+    "topics[].messagesInSeries",
+    "topics[].topic"
    ]
   },
   {
@@ -1010,8 +2034,50 @@
     }
    ],
    "body": {
-    "required": true
-   }
+    "required": true,
+    "fields": [
+     {
+      "name": "name",
+      "required": true
+     }
+    ]
+   },
+   "response": [
+    "cloud",
+    "createdAt",
+    "dataKeptUntil",
+    "deployStage",
+    "disableTLS",
+    "externalBootstrapURL",
+    "isManaged",
+    "localRetentionBytes",
+    "localRetentionMS",
+    "managed",
+    "managed.allowedCIDRs",
+    "managed.brokerConfigs",
+    "managed.brokerSettings",
+    "managed.brokers",
+    "managed.instanceType",
+    "managed.kafkaVersion",
+    "managed.pendingChange",
+    "managed.storageGiB",
+    "name",
+    "region",
+    "shuttingDown",
+    "status",
+    "statusMessage",
+    "storageAutoscale",
+    "storageAutoscale.bumpAtPercent",
+    "storageAutoscale.enabled",
+    "storageAutoscale.maxGiB",
+    "storageAutoscale.targetPercent",
+    "tierAllTopics",
+    "tieredStorageAvailable",
+    "tieredStorageSyncedAt",
+    "updatedAt",
+    "usesScram",
+    "uuid"
+   ]
   },
   {
    "id": "kafka_cluster_restore",
@@ -1026,6 +2092,42 @@
      "in": "path",
      "required": true
     }
+   ],
+   "response": [
+    "cloud",
+    "createdAt",
+    "dataKeptUntil",
+    "deployStage",
+    "disableTLS",
+    "externalBootstrapURL",
+    "isManaged",
+    "localRetentionBytes",
+    "localRetentionMS",
+    "managed",
+    "managed.allowedCIDRs",
+    "managed.brokerConfigs",
+    "managed.brokerSettings",
+    "managed.brokers",
+    "managed.instanceType",
+    "managed.kafkaVersion",
+    "managed.pendingChange",
+    "managed.storageGiB",
+    "name",
+    "region",
+    "shuttingDown",
+    "status",
+    "statusMessage",
+    "storageAutoscale",
+    "storageAutoscale.bumpAtPercent",
+    "storageAutoscale.enabled",
+    "storageAutoscale.maxGiB",
+    "storageAutoscale.targetPercent",
+    "tierAllTopics",
+    "tieredStorageAvailable",
+    "tieredStorageSyncedAt",
+    "updatedAt",
+    "usesScram",
+    "uuid"
    ]
   },
   {
@@ -1041,6 +2143,42 @@
      "in": "path",
      "required": true
     }
+   ],
+   "response": [
+    "cloud",
+    "createdAt",
+    "dataKeptUntil",
+    "deployStage",
+    "disableTLS",
+    "externalBootstrapURL",
+    "isManaged",
+    "localRetentionBytes",
+    "localRetentionMS",
+    "managed",
+    "managed.allowedCIDRs",
+    "managed.brokerConfigs",
+    "managed.brokerSettings",
+    "managed.brokers",
+    "managed.instanceType",
+    "managed.kafkaVersion",
+    "managed.pendingChange",
+    "managed.storageGiB",
+    "name",
+    "region",
+    "shuttingDown",
+    "status",
+    "statusMessage",
+    "storageAutoscale",
+    "storageAutoscale.bumpAtPercent",
+    "storageAutoscale.enabled",
+    "storageAutoscale.maxGiB",
+    "storageAutoscale.targetPercent",
+    "tierAllTopics",
+    "tieredStorageAvailable",
+    "tieredStorageSyncedAt",
+    "updatedAt",
+    "usesScram",
+    "uuid"
    ]
   },
   {
@@ -1061,6 +2199,13 @@
      "in": "query",
      "required": false
     }
+   ],
+   "response": [
+    "brokers",
+    "kafkaVersion",
+    "storageClass",
+    "storageGiB",
+    "supported"
    ]
   },
   {
@@ -1078,8 +2223,61 @@
     }
    ],
    "body": {
-    "required": true
-   }
+    "required": true,
+    "fields": [
+     {
+      "name": "bumpAtPercent",
+      "required": true
+     },
+     {
+      "name": "enabled",
+      "required": true
+     },
+     {
+      "name": "maxGiB"
+     },
+     {
+      "name": "targetPercent",
+      "required": true
+     }
+    ]
+   },
+   "response": [
+    "cloud",
+    "createdAt",
+    "dataKeptUntil",
+    "deployStage",
+    "disableTLS",
+    "externalBootstrapURL",
+    "isManaged",
+    "localRetentionBytes",
+    "localRetentionMS",
+    "managed",
+    "managed.allowedCIDRs",
+    "managed.brokerConfigs",
+    "managed.brokerSettings",
+    "managed.brokers",
+    "managed.instanceType",
+    "managed.kafkaVersion",
+    "managed.pendingChange",
+    "managed.storageGiB",
+    "name",
+    "region",
+    "shuttingDown",
+    "status",
+    "statusMessage",
+    "storageAutoscale",
+    "storageAutoscale.bumpAtPercent",
+    "storageAutoscale.enabled",
+    "storageAutoscale.maxGiB",
+    "storageAutoscale.targetPercent",
+    "tierAllTopics",
+    "tieredStorageAvailable",
+    "tieredStorageSyncedAt",
+    "updatedAt",
+    "usesScram",
+    "uuid"
+   ]
   },
   {
    "id": "kafka_cluster_storage_graph",
@@ -1104,6 +2302,15 @@
      "in": "query",
      "required": true
     }
+   ],
+   "response": [
+    "reason",
+    "series",
+    "series[].label",
+    "series[].points",
+    "supported",
+    "threshold",
+    "unit"
    ]
   },
   {
@@ -1121,8 +2328,50 @@
     }
    ],
    "body": {
-    "required": true
-   }
+    "required": true,
+    "fields": [
+     {
+      "name": "storageGiB",
+      "required": true
+     }
+    ]
+   },
+   "response": [
+    "cloud",
+    "createdAt",
+    "dataKeptUntil",
+    "deployStage",
+    "disableTLS",
+    "externalBootstrapURL",
+    "isManaged",
+    "localRetentionBytes",
+    "localRetentionMS",
+    "managed",
+    "managed.allowedCIDRs",
+    "managed.brokerConfigs",
+    "managed.brokerSettings",
+    "managed.brokers",
+    "managed.instanceType",
+    "managed.kafkaVersion",
+    "managed.pendingChange",
+    "managed.storageGiB",
+    "name",
+    "region",
+    "shuttingDown",
+    "status",
+    "statusMessage",
+    "storageAutoscale",
+    "storageAutoscale.bumpAtPercent",
+    "storageAutoscale.enabled",
+    "storageAutoscale.maxGiB",
+    "storageAutoscale.targetPercent",
+    "tierAllTopics",
+    "tieredStorageAvailable",
+    "tieredStorageSyncedAt",
+    "updatedAt",
+    "usesScram",
+    "uuid"
+   ]
   },
   {
    "id": "kafka_cluster_summary",
@@ -1142,6 +2391,10 @@
      "in": "query",
      "required": false
     }
+   ],
+   "response": [
+    "consumerGroupCount",
+    "topicCount"
    ]
   },
   {
@@ -1174,8 +2427,57 @@
     }
    ],
    "body": {
-    "required": true
-   }
+    "required": true,
+    "fields": [
+     {
+      "name": "localRetentionBytes"
+     },
+     {
+      "name": "localRetentionMS",
+      "required": true
+     },
+     {
+      "name": "tierAllTopics",
+      "required": true
+     }
+    ]
+   },
+   "response": [
+    "cloud",
+    "createdAt",
+    "dataKeptUntil",
+    "deployStage",
+    "disableTLS",
+    "externalBootstrapURL",
+    "isManaged",
+    "localRetentionBytes",
+    "localRetentionMS",
+    "managed",
+    "managed.allowedCIDRs",
+    "managed.brokerConfigs",
+    "managed.brokerSettings",
+    "managed.brokers",
+    "managed.instanceType",
+    "managed.kafkaVersion",
+    "managed.pendingChange",
+    "managed.storageGiB",
+    "name",
+    "region",
+    "shuttingDown",
+    "status",
+    "statusMessage",
+    "storageAutoscale",
+    "storageAutoscale.bumpAtPercent",
+    "storageAutoscale.enabled",
+    "storageAutoscale.maxGiB",
+    "storageAutoscale.targetPercent",
+    "tierAllTopics",
+    "tieredStorageAvailable",
+    "tieredStorageSyncedAt",
+    "updatedAt",
+    "usesScram",
+    "uuid"
+   ]
   },
   {
    "id": "kafka_cluster_update",
@@ -1192,8 +2494,107 @@
     }
    ],
    "body": {
-    "required": true
-   }
+    "required": true,
+    "fields": [
+     {
+      "name": "allowedCIDRs"
+     },
+     {
+      "name": "brokers"
+     },
+     {
+      "name": "instanceType",
+      "enum": [
+       "m8g.2xlarge",
+       "m8g.4xlarge",
+       "m8g.xlarge",
+       "m8i.2xlarge",
+       "m8i.4xlarge",
+       "m8i.xlarge",
+       "r8g.2xlarge",
+       "r8g.large",
+       "r8g.xlarge",
+       "r8i.2xlarge",
+       "r8i.large",
+       "r8i.xlarge"
+      ]
+     },
+     {
+      "name": "name"
+     },
+     {
+      "name": "storageAutoscale"
+     },
+     {
+      "name": "storageAutoscale.bumpAtPercent",
+      "required": true
+     },
+     {
+      "name": "storageAutoscale.enabled",
+      "required": true
+     },
+     {
+      "name": "storageAutoscale.maxGiB"
+     },
+     {
+      "name": "storageAutoscale.targetPercent",
+      "required": true
+     },
+     {
+      "name": "storageGiB"
+     },
+     {
+      "name": "tieredStorage"
+     },
+     {
+      "name": "tieredStorage.localRetentionBytes"
+     },
+     {
+      "name": "tieredStorage.localRetentionMS",
+      "required": true
+     },
+     {
+      "name": "tieredStorage.tierAllTopics",
+      "required": true
+     }
+    ]
+   },
+   "response": [
+    "cloud",
+    "createdAt",
+    "dataKeptUntil",
+    "deployStage",
+    "disableTLS",
+    "externalBootstrapURL",
+    "isManaged",
+    "localRetentionBytes",
+    "localRetentionMS",
+    "managed",
+    "managed.allowedCIDRs",
+    "managed.brokerConfigs",
+    "managed.brokerSettings",
+    "managed.brokers",
+    "managed.instanceType",
+    "managed.kafkaVersion",
+    "managed.pendingChange",
+    "managed.storageGiB",
+    "name",
+    "region",
+    "shuttingDown",
+    "status",
+    "statusMessage",
+    "storageAutoscale",
+    "storageAutoscale.bumpAtPercent",
+    "storageAutoscale.enabled",
+    "storageAutoscale.maxGiB",
+    "storageAutoscale.targetPercent",
+    "tierAllTopics",
+    "tieredStorageAvailable",
+    "tieredStorageSyncedAt",
+    "updatedAt",
+    "usesScram",
+    "uuid"
+   ]
   },
   {
    "id": "kafka_consumer_group_detail",
@@ -1218,6 +2619,18 @@
      "in": "query",
      "required": false
     }
+   ],
+   "response": [
+    "consumerCount",
+    "groupID",
+    "members",
+    "members[].clientHost",
+    "members[].clientID",
+    "readAt",
+    "state",
+    "topics",
+    "topics[].partitions",
+    "topics[].topic"
    ]
   },
   {
@@ -1238,6 +2651,15 @@
      "in": "query",
      "required": false
     }
+   ],
+   "response": [
+    "items",
+    "items[].consumerCount",
+    "items[].groupID",
+    "items[].members",
+    "items[].readAt",
+    "items[].state",
+    "items[].topics"
    ]
   },
   {
@@ -1258,6 +2680,10 @@
      "in": "query",
      "required": false
     }
+   ],
+   "response": [
+    "items",
+    "items[].groupID"
    ]
   },
   {
@@ -1275,8 +2701,65 @@
     }
    ],
    "body": {
-    "required": true
-   }
+    "required": true,
+    "fields": [
+     {
+      "name": "acls",
+      "required": true
+     },
+     {
+      "name": "acls[].name",
+      "required": true
+     },
+     {
+      "name": "acls[].operation",
+      "required": true,
+      "enum": [
+       "Read",
+       "Write",
+       "Create",
+       "Delete",
+       "Alter",
+       "Describe",
+       "DescribeConfigs",
+       "AlterConfigs",
+       "IdempotentWrite",
+       "All"
+      ]
+     },
+     {
+      "name": "acls[].patternType",
+      "required": true,
+      "enum": [
+       "literal",
+       "prefix"
+      ]
+     },
+     {
+      "name": "acls[].resourceType",
+      "required": true,
+      "enum": [
+       "topic",
+       "group",
+       "transactionalId",
+       "cluster"
+      ]
+     },
+     {
+      "name": "username",
+      "required": true
+     }
+    ]
+   },
+   "response": [
+    "password",
+    "user",
+    "user.acls",
+    "user.createdAt",
+    "user.username",
+    "user.uuid",
+    "warning"
+   ]
   },
   {
    "id": "kafka_managed_user_credentials",
@@ -1296,6 +2779,15 @@
      "in": "path",
      "required": true
     }
+   ],
+   "response": [
+    "password",
+    "user",
+    "user.acls",
+    "user.createdAt",
+    "user.username",
+    "user.uuid",
+    "warning"
    ]
   },
   {
@@ -1331,6 +2823,13 @@
      "in": "path",
      "required": true
     }
+   ],
+   "response": [
+    "items",
+    "items[].acls",
+    "items[].createdAt",
+    "items[].username",
+    "items[].uuid"
    ]
   },
   {
@@ -1353,8 +2852,62 @@
     }
    ],
    "body": {
-    "required": true
-   }
+    "required": true,
+    "fields": [
+     {
+      "name": "acls",
+      "required": true
+     },
+     {
+      "name": "acls[].name",
+      "required": true
+     },
+     {
+      "name": "acls[].operation",
+      "required": true,
+      "enum": [
+       "Read",
+       "Write",
+       "Create",
+       "Delete",
+       "Alter",
+       "Describe",
+       "DescribeConfigs",
+       "AlterConfigs",
+       "IdempotentWrite",
+       "All"
+      ]
+     },
+     {
+      "name": "acls[].patternType",
+      "required": true,
+      "enum": [
+       "literal",
+       "prefix"
+      ]
+     },
+     {
+      "name": "acls[].resourceType",
+      "required": true,
+      "enum": [
+       "topic",
+       "group",
+       "transactionalId",
+       "cluster"
+      ]
+     }
+    ]
+   },
+   "response": [
+    "acls",
+    "acls[].name",
+    "acls[].operation",
+    "acls[].patternType",
+    "acls[].resourceType",
+    "createdAt",
+    "username",
+    "uuid"
+   ]
   },
   {
    "id": "kafka_topic_create",
@@ -1371,8 +2924,28 @@
     }
    ],
    "body": {
-    "required": true
-   }
+    "required": true,
+    "fields": [
+     {
+      "name": "configEntries"
+     },
+     {
+      "name": "partitionCount",
+      "required": true
+     },
+     {
+      "name": "replicationFactor",
+      "required": true
+     },
+     {
+      "name": "topic",
+      "required": true
+     }
+    ]
+   },
+   "response": [
+    "topic"
+   ]
   },
   {
    "id": "kafka_topic_delete",
@@ -1417,6 +2990,26 @@
      "in": "query",
      "required": false
     }
+   ],
+   "response": [
+    "managed",
+    "managed.partitions",
+    "managed.replicationFactor",
+    "partitionSizes",
+    "partitionSizes[].partition",
+    "partitionSizes[].sizeBytes",
+    "pipelines",
+    "pipelines[].name",
+    "pipelines[].uuid",
+    "topic",
+    "topic.artieManaged",
+    "topic.localRetentionMS",
+    "topic.partitionCount",
+    "topic.retentionMS",
+    "topic.sourceName",
+    "topic.tableName",
+    "topic.tieredStorage",
+    "topic.topic"
    ]
   },
   {
@@ -1437,6 +3030,16 @@
      "in": "path",
      "required": true
     }
+   ],
+   "response": [
+    "headers",
+    "key",
+    "offset",
+    "partition",
+    "timestamp",
+    "topic",
+    "value",
+    "valueDecodeError"
    ]
   },
   {
@@ -1457,6 +3060,17 @@
      "in": "query",
      "required": false
     }
+   ],
+   "response": [
+    "items",
+    "items[].artieManaged",
+    "items[].localRetentionMS",
+    "items[].partitionCount",
+    "items[].retentionMS",
+    "items[].sourceName",
+    "items[].tableName",
+    "items[].tieredStorage",
+    "items[].topic"
    ]
   },
   {
@@ -1487,6 +3101,18 @@
      "in": "query",
      "required": false
     }
+   ],
+   "response": [
+    "latestOffsets",
+    "messages",
+    "messages[].headers",
+    "messages[].key",
+    "messages[].offset",
+    "messages[].partition",
+    "messages[].timestamp",
+    "messages[].topic",
+    "messages[].value",
+    "messages[].valueDecodeError"
    ]
   },
   {
@@ -1509,7 +3135,17 @@
     }
    ],
    "body": {
-    "required": true
+    "required": true,
+    "fields": [
+     {
+      "name": "currentPartitionCount",
+      "required": true
+     },
+     {
+      "name": "newPartitionCount",
+      "required": true
+     }
+    ]
    }
   },
   {
@@ -1532,7 +3168,13 @@
     }
    ],
    "body": {
-    "required": true
+    "required": true,
+    "fields": [
+     {
+      "name": "retentionMS",
+      "required": true
+     }
+    ]
    }
   },
   {
@@ -1555,8 +3197,37 @@
     }
    ],
    "body": {
-    "required": true
-   }
+    "required": true,
+    "fields": [
+     {
+      "name": "localRetentionMS"
+     },
+     {
+      "name": "retentionMS"
+     },
+     {
+      "name": "tieredStorage",
+      "enum": [
+       "off",
+       "on",
+       "paused"
+      ]
+     }
+    ]
+   },
+   "response": [
+    "artieManaged",
+    "localRetentionMS",
+    "partitionCount",
+    "retentionMS",
+    "sourceName",
+    "tableName",
+    "tieredStorage",
+    "tieredStorage.canTier",
+    "tieredStorage.state",
+    "tieredStorage.switchOn",
+    "topic"
+   ]
   },
   {
    "id": "kafka_topic_sizes",
@@ -1576,6 +3247,12 @@
      "in": "query",
      "required": false
     }
+   ],
+   "response": [
+    "items",
+    "items[].partitions",
+    "items[].remoteSizeBytes",
+    "items[].topic"
    ]
   },
   {
@@ -1593,8 +3270,34 @@
     }
    ],
    "body": {
-    "required": true
-   }
+    "required": true,
+    "fields": [
+     {
+      "name": "accessProfile",
+      "required": true,
+      "enum": [
+       "producer_consumer",
+       "admin",
+       "managed"
+      ]
+     },
+     {
+      "name": "username",
+      "required": true
+     }
+    ]
+   },
+   "response": [
+    "kafkaUser",
+    "kafkaUser.accessProfile",
+    "kafkaUser.consumerGroupPrefix",
+    "kafkaUser.createdAt",
+    "kafkaUser.status",
+    "kafkaUser.username",
+    "kafkaUser.uuid",
+    "password",
+    "warning"
+   ]
   },
   {
    "id": "kafka_user_credentials",
@@ -1614,6 +3317,16 @@
      "in": "path",
      "required": true
     }
+   ],
+   "response": [
+    "kafkaUser",
+    "kafkaUser.accessProfile",
+    "kafkaUser.consumerGroupPrefix",
+    "kafkaUser.createdAt",
+    "kafkaUser.status",
+    "kafkaUser.username",
+    "kafkaUser.uuid",
+    "password"
    ]
   },
   {
@@ -1634,6 +3347,16 @@
      "in": "path",
      "required": true
     }
+   ],
+   "response": [
+    "kafkaUser",
+    "kafkaUser.accessProfile",
+    "kafkaUser.consumerGroupPrefix",
+    "kafkaUser.createdAt",
+    "kafkaUser.status",
+    "kafkaUser.username",
+    "kafkaUser.uuid",
+    "warning"
    ]
   },
   {
@@ -1654,6 +3377,14 @@
      "in": "path",
      "required": true
     }
+   ],
+   "response": [
+    "accessProfile",
+    "consumerGroupPrefix",
+    "createdAt",
+    "status",
+    "username",
+    "uuid"
    ]
   },
   {
@@ -1669,6 +3400,15 @@
      "in": "path",
      "required": true
     }
+   ],
+   "response": [
+    "items",
+    "items[].accessProfile",
+    "items[].consumerGroupPrefix",
+    "items[].createdAt",
+    "items[].status",
+    "items[].username",
+    "items[].uuid"
    ]
   },
   {
@@ -1686,7 +3426,70 @@
     }
    ],
    "body": {
-    "required": true
+    "required": true,
+    "fields": [
+     {
+      "name": "backfillBatchSize"
+     },
+     {
+      "name": "backfillDefaults"
+     },
+     {
+      "name": "backfillDefaults.chunkSize"
+     },
+     {
+      "name": "backfillDefaults.pagination",
+      "enum": [
+       "client",
+       "server"
+      ]
+     },
+     {
+      "name": "backfillDefaults.parallelism"
+     },
+     {
+      "name": "backfillDefaults.preset",
+      "enum": [
+       "normal",
+       "performance"
+      ]
+     },
+     {
+      "name": "backfillDefaults.readMode",
+      "enum": [
+       "primaryKey",
+       "range",
+       "ctid",
+       "rowID"
+      ]
+     },
+     {
+      "name": "backfillFromDatabases"
+     },
+     {
+      "name": "backfillFromSchemas"
+     },
+     {
+      "name": "beforeBackfill",
+      "required": true,
+      "enum": [
+       "",
+       "truncate_table",
+       "drop_table",
+       "swap_table"
+      ]
+     },
+     {
+      "name": "historyMode"
+     },
+     {
+      "name": "keepOldTable"
+     },
+     {
+      "name": "tableUUIDs",
+      "required": true
+     }
+    ]
    }
   },
   {
@@ -1704,7 +3507,20 @@
     }
    ],
    "body": {
-    "required": true
+    "required": true,
+    "fields": [
+     {
+      "name": "historyTableUUIDs",
+      "required": true
+     },
+     {
+      "name": "optionalReason"
+     },
+     {
+      "name": "tableUUIDs",
+      "required": true
+     }
+    ]
    }
   },
   {
@@ -1715,8 +3531,173 @@
    "destructive": false,
    "returnsCredentials": false,
    "body": {
-    "required": true
-   }
+    "required": true,
+    "fields": [
+     {
+      "name": "pipeline",
+      "required": true
+     },
+     {
+      "name": "pipeline.advancedSettings"
+     },
+     {
+      "name": "pipeline.columnHashingSaltUUID"
+     },
+     {
+      "name": "pipeline.dataPlaneName"
+     },
+     {
+      "name": "pipeline.destinationUUID"
+     },
+     {
+      "name": "pipeline.encryptionKeyUUID"
+     },
+     {
+      "name": "pipeline.name"
+     },
+     {
+      "name": "pipeline.snowflakeEcoScheduleUUID"
+     },
+     {
+      "name": "pipeline.sourceReaderUUID"
+     },
+     {
+      "name": "pipeline.specificDestCfg"
+     },
+     {
+      "name": "pipeline.tables"
+     }
+    ]
+   },
+   "response": [
+    "advancedSettings",
+    "advancedSettings.appendOnly",
+    "advancedSettings.artieUpdatedAtColumnName",
+    "advancedSettings.autoEnableHistoryForNewTables",
+    "advancedSettings.autoEnableHistoryIgnoreRegex",
+    "advancedSettings.autoEnableHistoryIncludeRegex",
+    "advancedSettings.autoReplicateIgnoreRegex",
+    "advancedSettings.autoReplicateIncludeRegex",
+    "advancedSettings.autoReplicateNewTables",
+    "advancedSettings.autoStopDroppedTables",
+    "advancedSettings.backfillMySQLFloatsAsShortestDecimal",
+    "advancedSettings.bigQueryReservation",
+    "advancedSettings.bufferRows",
+    "advancedSettings.castAllColumnsToString",
+    "advancedSettings.claimCheck",
+    "advancedSettings.databricksAutoLiquidClustering",
+    "advancedSettings.databricksDisableVariantShredding",
+    "advancedSettings.databricksUseZerobus",
+    "advancedSettings.databricksZerobusEndpoint",
+    "advancedSettings.defaultSourceSchema",
+    "advancedSettings.disableAlerts",
+    "advancedSettings.dropDeletedColumns",
+    "advancedSettings.dynamoDBBackfillConfig",
+    "advancedSettings.enableSoftDelete",
+    "advancedSettings.flushIntervalSeconds",
+    "advancedSettings.flushSizeKb",
+    "advancedSettings.forceUTCTimezone",
+    "advancedSettings.includeArtieOperationColumn",
+    "advancedSettings.includeArtieUpdatedAtColumn",
+    "advancedSettings.includeDatabaseUpdatedAtColumn",
+    "advancedSettings.includeFullSourceTableNameColumn",
+    "advancedSettings.includeFullSourceTableNameColumnAsPrimaryKey",
+    "advancedSettings.includeSourceMetadataColumn",
+    "advancedSettings.jsonAsVarchar",
+    "advancedSettings.jsonParseTruncateStrings",
+    "advancedSettings.maxConcurrentSnapshots",
+    "advancedSettings.nullOutInvalidValues",
+    "advancedSettings.postgresPartitionMirroring",
+    "advancedSettings.reuseStagingTable",
+    "advancedSettings.snowpipeStreamingMaxChannels",
+    "advancedSettings.splitEventsByType",
+    "advancedSettings.stagingSchema",
+    "advancedSettings.staticColumns",
+    "advancedSettings.structAsVariant",
+    "advancedSettings.truncateExceededValues",
+    "advancedSettings.turboLatencyThresholdMinutes",
+    "advancedSettings.turboRowThreshold",
+    "advancedSettings.turboWarehouse",
+    "advancedSettings.useBQBatchPriority",
+    "advancedSettings.useBigNumericForVariableNumeric",
+    "advancedSettings.useDoubleForVariableNumeric",
+    "advancedSettings.useNewStringMethod",
+    "advancedSettings.useSnowpipeStreaming",
+    "advancedSettings.writeRawBinaryValues",
+    "backfillStages",
+    "backfillStages[].error",
+    "backfillStages[].resumedRows",
+    "backfillStages[].rowsWritten",
+    "backfillStages[].stage",
+    "backfillStages[].timestamp",
+    "columnHashingSaltUUID",
+    "companyUUID",
+    "createdAt",
+    "dataPlaneName",
+    "destinationUUID",
+    "encryptionKeyUUID",
+    "environmentUUID",
+    "forceFlushUntil",
+    "hasBackfillingTables",
+    "hasUndeployedChanges",
+    "historyBackfillStages",
+    "historyBackfillStages[].error",
+    "historyBackfillStages[].resumedRows",
+    "historyBackfillStages[].rowsWritten",
+    "historyBackfillStages[].stage",
+    "historyBackfillStages[].timestamp",
+    "isDeploying",
+    "lastDeployError",
+    "lastDeployFailedAt",
+    "lastDeployedAt",
+    "lastUpdatedAt",
+    "name",
+    "snowflakeEcoScheduleUUID",
+    "sourceReaderUUID",
+    "sourceType",
+    "specificDestCfg",
+    "specificDestCfg.bucketName",
+    "specificDestCfg.checkpointInterval",
+    "specificDestCfg.compaction",
+    "specificDestCfg.containerName",
+    "specificDestCfg.database",
+    "specificDestCfg.dynamicallyCreateNamespaces",
+    "specificDestCfg.externalStageName",
+    "specificDestCfg.externalStageS3Bucket",
+    "specificDestCfg.externalStageS3Prefix",
+    "specificDestCfg.folderName",
+    "specificDestCfg.icebergFormatVersion",
+    "specificDestCfg.icebergJSONAsVariant",
+    "specificDestCfg.icebergMetadataCompression",
+    "specificDestCfg.icebergParquetCompression",
+    "specificDestCfg.icebergParquetCompressionLevel",
+    "specificDestCfg.icebergTableProperties",
+    "specificDestCfg.icebergTargetFileSizeMB",
+    "specificDestCfg.omitSchemaPrefix",
+    "specificDestCfg.schema",
+    "specificDestCfg.schemaNamePrefix",
+    "specificDestCfg.tableNameSeparator",
+    "specificDestCfg.uppercaseTableNames",
+    "specificDestCfg.useSameSchemaAsSource",
+    "status",
+    "tables",
+    "tables[].advancedSettings",
+    "tables[].backfillStages",
+    "tables[].createdAt",
+    "tables[].destinationTableName",
+    "tables[].disableReplication",
+    "tables[].enableHistoryMode",
+    "tables[].historyBackfillStages",
+    "tables[].historyTableStatus",
+    "tables[].individualDeployment",
+    "tables[].name",
+    "tables[].schema",
+    "tables[].status",
+    "tables[].updatedAt",
+    "tables[].uuid",
+    "transferWorkers",
+    "uuid"
+   ]
   },
   {
    "id": "pipeline_create_from_source",
@@ -1726,8 +3707,163 @@
    "destructive": false,
    "returnsCredentials": false,
    "body": {
-    "required": true
-   }
+    "required": true,
+    "fields": [
+     {
+      "name": "dataPlaneName"
+     },
+     {
+      "name": "database"
+     },
+     {
+      "name": "destinationType"
+     },
+     {
+      "name": "environmentUUID"
+     },
+     {
+      "name": "shareSourceReader"
+     },
+     {
+      "name": "sourceConnectorUUID"
+     },
+     {
+      "name": "sourceReaderUUID"
+     },
+     {
+      "name": "sourceType"
+     }
+    ]
+   },
+   "response": [
+    "advancedSettings",
+    "advancedSettings.appendOnly",
+    "advancedSettings.artieUpdatedAtColumnName",
+    "advancedSettings.autoEnableHistoryForNewTables",
+    "advancedSettings.autoEnableHistoryIgnoreRegex",
+    "advancedSettings.autoEnableHistoryIncludeRegex",
+    "advancedSettings.autoReplicateIgnoreRegex",
+    "advancedSettings.autoReplicateIncludeRegex",
+    "advancedSettings.autoReplicateNewTables",
+    "advancedSettings.autoStopDroppedTables",
+    "advancedSettings.backfillMySQLFloatsAsShortestDecimal",
+    "advancedSettings.bigQueryReservation",
+    "advancedSettings.bufferRows",
+    "advancedSettings.castAllColumnsToString",
+    "advancedSettings.claimCheck",
+    "advancedSettings.databricksAutoLiquidClustering",
+    "advancedSettings.databricksDisableVariantShredding",
+    "advancedSettings.databricksUseZerobus",
+    "advancedSettings.databricksZerobusEndpoint",
+    "advancedSettings.defaultSourceSchema",
+    "advancedSettings.disableAlerts",
+    "advancedSettings.dropDeletedColumns",
+    "advancedSettings.dynamoDBBackfillConfig",
+    "advancedSettings.enableSoftDelete",
+    "advancedSettings.flushIntervalSeconds",
+    "advancedSettings.flushSizeKb",
+    "advancedSettings.forceUTCTimezone",
+    "advancedSettings.includeArtieOperationColumn",
+    "advancedSettings.includeArtieUpdatedAtColumn",
+    "advancedSettings.includeDatabaseUpdatedAtColumn",
+    "advancedSettings.includeFullSourceTableNameColumn",
+    "advancedSettings.includeFullSourceTableNameColumnAsPrimaryKey",
+    "advancedSettings.includeSourceMetadataColumn",
+    "advancedSettings.jsonAsVarchar",
+    "advancedSettings.jsonParseTruncateStrings",
+    "advancedSettings.maxConcurrentSnapshots",
+    "advancedSettings.nullOutInvalidValues",
+    "advancedSettings.postgresPartitionMirroring",
+    "advancedSettings.reuseStagingTable",
+    "advancedSettings.snowpipeStreamingMaxChannels",
+    "advancedSettings.splitEventsByType",
+    "advancedSettings.stagingSchema",
+    "advancedSettings.staticColumns",
+    "advancedSettings.structAsVariant",
+    "advancedSettings.truncateExceededValues",
+    "advancedSettings.turboLatencyThresholdMinutes",
+    "advancedSettings.turboRowThreshold",
+    "advancedSettings.turboWarehouse",
+    "advancedSettings.useBQBatchPriority",
+    "advancedSettings.useBigNumericForVariableNumeric",
+    "advancedSettings.useDoubleForVariableNumeric",
+    "advancedSettings.useNewStringMethod",
+    "advancedSettings.useSnowpipeStreaming",
+    "advancedSettings.writeRawBinaryValues",
+    "backfillStages",
+    "backfillStages[].error",
+    "backfillStages[].resumedRows",
+    "backfillStages[].rowsWritten",
+    "backfillStages[].stage",
+    "backfillStages[].timestamp",
+    "columnHashingSaltUUID",
+    "companyUUID",
+    "createdAt",
+    "dataPlaneName",
+    "destinationUUID",
+    "encryptionKeyUUID",
+    "environmentUUID",
+    "forceFlushUntil",
+    "hasBackfillingTables",
+    "hasUndeployedChanges",
+    "historyBackfillStages",
+    "historyBackfillStages[].error",
+    "historyBackfillStages[].resumedRows",
+    "historyBackfillStages[].rowsWritten",
+    "historyBackfillStages[].stage",
+    "historyBackfillStages[].timestamp",
+    "isDeploying",
+    "lastDeployError",
+    "lastDeployFailedAt",
+    "lastDeployedAt",
+    "lastUpdatedAt",
+    "name",
+    "snowflakeEcoScheduleUUID",
+    "sourceReaderUUID",
+    "sourceType",
+    "specificDestCfg",
+    "specificDestCfg.bucketName",
+    "specificDestCfg.checkpointInterval",
+    "specificDestCfg.compaction",
+    "specificDestCfg.containerName",
+    "specificDestCfg.database",
+    "specificDestCfg.dynamicallyCreateNamespaces",
+    "specificDestCfg.externalStageName",
+    "specificDestCfg.externalStageS3Bucket",
+    "specificDestCfg.externalStageS3Prefix",
+    "specificDestCfg.folderName",
+    "specificDestCfg.icebergFormatVersion",
+    "specificDestCfg.icebergJSONAsVariant",
+    "specificDestCfg.icebergMetadataCompression",
+    "specificDestCfg.icebergParquetCompression",
+    "specificDestCfg.icebergParquetCompressionLevel",
+    "specificDestCfg.icebergTableProperties",
+    "specificDestCfg.icebergTargetFileSizeMB",
+    "specificDestCfg.omitSchemaPrefix",
+    "specificDestCfg.schema",
+    "specificDestCfg.schemaNamePrefix",
+    "specificDestCfg.tableNameSeparator",
+    "specificDestCfg.uppercaseTableNames",
+    "specificDestCfg.useSameSchemaAsSource",
+    "status",
+    "tables",
+    "tables[].advancedSettings",
+    "tables[].backfillStages",
+    "tables[].createdAt",
+    "tables[].destinationTableName",
+    "tables[].disableReplication",
+    "tables[].enableHistoryMode",
+    "tables[].historyBackfillStages",
+    "tables[].historyTableStatus",
+    "tables[].individualDeployment",
+    "tables[].name",
+    "tables[].schema",
+    "tables[].status",
+    "tables[].updatedAt",
+    "tables[].uuid",
+    "transferWorkers",
+    "uuid"
+   ]
   },
   {
    "id": "pipeline_delete",
@@ -1762,6 +3898,135 @@
      "in": "query",
      "required": false
     }
+   ],
+   "response": [
+    "advancedSettings",
+    "advancedSettings.appendOnly",
+    "advancedSettings.artieUpdatedAtColumnName",
+    "advancedSettings.autoEnableHistoryForNewTables",
+    "advancedSettings.autoEnableHistoryIgnoreRegex",
+    "advancedSettings.autoEnableHistoryIncludeRegex",
+    "advancedSettings.autoReplicateIgnoreRegex",
+    "advancedSettings.autoReplicateIncludeRegex",
+    "advancedSettings.autoReplicateNewTables",
+    "advancedSettings.autoStopDroppedTables",
+    "advancedSettings.backfillMySQLFloatsAsShortestDecimal",
+    "advancedSettings.bigQueryReservation",
+    "advancedSettings.bufferRows",
+    "advancedSettings.castAllColumnsToString",
+    "advancedSettings.claimCheck",
+    "advancedSettings.databricksAutoLiquidClustering",
+    "advancedSettings.databricksDisableVariantShredding",
+    "advancedSettings.databricksUseZerobus",
+    "advancedSettings.databricksZerobusEndpoint",
+    "advancedSettings.defaultSourceSchema",
+    "advancedSettings.disableAlerts",
+    "advancedSettings.dropDeletedColumns",
+    "advancedSettings.dynamoDBBackfillConfig",
+    "advancedSettings.enableSoftDelete",
+    "advancedSettings.flushIntervalSeconds",
+    "advancedSettings.flushSizeKb",
+    "advancedSettings.forceUTCTimezone",
+    "advancedSettings.includeArtieOperationColumn",
+    "advancedSettings.includeArtieUpdatedAtColumn",
+    "advancedSettings.includeDatabaseUpdatedAtColumn",
+    "advancedSettings.includeFullSourceTableNameColumn",
+    "advancedSettings.includeFullSourceTableNameColumnAsPrimaryKey",
+    "advancedSettings.includeSourceMetadataColumn",
+    "advancedSettings.jsonAsVarchar",
+    "advancedSettings.jsonParseTruncateStrings",
+    "advancedSettings.maxConcurrentSnapshots",
+    "advancedSettings.nullOutInvalidValues",
+    "advancedSettings.postgresPartitionMirroring",
+    "advancedSettings.reuseStagingTable",
+    "advancedSettings.snowpipeStreamingMaxChannels",
+    "advancedSettings.splitEventsByType",
+    "advancedSettings.stagingSchema",
+    "advancedSettings.staticColumns",
+    "advancedSettings.structAsVariant",
+    "advancedSettings.truncateExceededValues",
+    "advancedSettings.turboLatencyThresholdMinutes",
+    "advancedSettings.turboRowThreshold",
+    "advancedSettings.turboWarehouse",
+    "advancedSettings.useBQBatchPriority",
+    "advancedSettings.useBigNumericForVariableNumeric",
+    "advancedSettings.useDoubleForVariableNumeric",
+    "advancedSettings.useNewStringMethod",
+    "advancedSettings.useSnowpipeStreaming",
+    "advancedSettings.writeRawBinaryValues",
+    "backfillStages",
+    "backfillStages[].error",
+    "backfillStages[].resumedRows",
+    "backfillStages[].rowsWritten",
+    "backfillStages[].stage",
+    "backfillStages[].timestamp",
+    "columnHashingSaltUUID",
+    "companyUUID",
+    "createdAt",
+    "dataPlaneName",
+    "destinationUUID",
+    "encryptionKeyUUID",
+    "environmentUUID",
+    "forceFlushUntil",
+    "hasBackfillingTables",
+    "hasUndeployedChanges",
+    "historyBackfillStages",
+    "historyBackfillStages[].error",
+    "historyBackfillStages[].resumedRows",
+    "historyBackfillStages[].rowsWritten",
+    "historyBackfillStages[].stage",
+    "historyBackfillStages[].timestamp",
+    "isDeploying",
+    "lastDeployError",
+    "lastDeployFailedAt",
+    "lastDeployedAt",
+    "lastUpdatedAt",
+    "name",
+    "snowflakeEcoScheduleUUID",
+    "sourceReaderUUID",
+    "sourceType",
+    "specificDestCfg",
+    "specificDestCfg.bucketName",
+    "specificDestCfg.checkpointInterval",
+    "specificDestCfg.compaction",
+    "specificDestCfg.containerName",
+    "specificDestCfg.database",
+    "specificDestCfg.dynamicallyCreateNamespaces",
+    "specificDestCfg.externalStageName",
+    "specificDestCfg.externalStageS3Bucket",
+    "specificDestCfg.externalStageS3Prefix",
+    "specificDestCfg.folderName",
+    "specificDestCfg.icebergFormatVersion",
+    "specificDestCfg.icebergJSONAsVariant",
+    "specificDestCfg.icebergMetadataCompression",
+    "specificDestCfg.icebergParquetCompression",
+    "specificDestCfg.icebergParquetCompressionLevel",
+    "specificDestCfg.icebergTableProperties",
+    "specificDestCfg.icebergTargetFileSizeMB",
+    "specificDestCfg.omitSchemaPrefix",
+    "specificDestCfg.schema",
+    "specificDestCfg.schemaNamePrefix",
+    "specificDestCfg.tableNameSeparator",
+    "specificDestCfg.uppercaseTableNames",
+    "specificDestCfg.useSameSchemaAsSource",
+    "status",
+    "tables",
+    "tables[].advancedSettings",
+    "tables[].backfillStages",
+    "tables[].createdAt",
+    "tables[].destinationTableName",
+    "tables[].disableReplication",
+    "tables[].enableHistoryMode",
+    "tables[].historyBackfillStages",
+    "tables[].historyTableStatus",
+    "tables[].individualDeployment",
+    "tables[].name",
+    "tables[].schema",
+    "tables[].status",
+    "tables[].updatedAt",
+    "tables[].uuid",
+    "transferWorkers",
+    "uuid"
    ]
   },
   {
@@ -1797,6 +4062,25 @@
      "in": "query",
      "required": false
     }
+   ],
+   "response": [
+    "items",
+    "items[].createdAt",
+    "items[].database",
+    "items[].destination",
+    "items[].errorDetail",
+    "items[].eventType",
+    "items[].message",
+    "items[].mode",
+    "items[].pipelineUUID",
+    "items[].schema",
+    "items[].service",
+    "items[].source",
+    "items[].sourceReaderUUID",
+    "items[].table",
+    "items[].timestamp",
+    "items[].uuid",
+    "items[].version"
    ]
   },
   {
@@ -1805,7 +4089,32 @@
    "path": "/pipelines",
    "summary": "List pipelines",
    "destructive": false,
-   "returnsCredentials": false
+   "returnsCredentials": false,
+   "response": [
+    "items",
+    "items[].backfillStages",
+    "items[].columnHashingSaltUUID",
+    "items[].companyUUID",
+    "items[].createdAt",
+    "items[].dataPlaneName",
+    "items[].destinationUUID",
+    "items[].encryptionKeyUUID",
+    "items[].environmentUUID",
+    "items[].hasBackfillingTables",
+    "items[].hasUndeployedChanges",
+    "items[].historyBackfillStages",
+    "items[].isDeploying",
+    "items[].lastDeployError",
+    "items[].lastDeployFailedAt",
+    "items[].lastDeployedAt",
+    "items[].lastUpdatedAt",
+    "items[].name",
+    "items[].snowflakeEcoScheduleUUID",
+    "items[].sourceReaderUUID",
+    "items[].sourceType",
+    "items[].status",
+    "items[].uuid"
+   ]
   },
   {
    "id": "pipeline_start",
@@ -1822,7 +4131,15 @@
     }
    ],
    "body": {
-    "required": false
+    "required": false,
+    "fields": [
+     {
+      "name": "disableBackFill"
+     },
+     {
+      "name": "keepPaused"
+     }
+    ]
    }
   },
   {
@@ -1860,8 +4177,173 @@
     }
    ],
    "body": {
-    "required": true
-   }
+    "required": true,
+    "fields": [
+     {
+      "name": "pipeline",
+      "required": true
+     },
+     {
+      "name": "pipeline.advancedSettings"
+     },
+     {
+      "name": "pipeline.columnHashingSaltUUID"
+     },
+     {
+      "name": "pipeline.dataPlaneName"
+     },
+     {
+      "name": "pipeline.destinationUUID"
+     },
+     {
+      "name": "pipeline.encryptionKeyUUID"
+     },
+     {
+      "name": "pipeline.name"
+     },
+     {
+      "name": "pipeline.snowflakeEcoScheduleUUID"
+     },
+     {
+      "name": "pipeline.sourceReaderUUID"
+     },
+     {
+      "name": "pipeline.specificDestCfg"
+     },
+     {
+      "name": "pipeline.tables"
+     }
+    ]
+   },
+   "response": [
+    "advancedSettings",
+    "advancedSettings.appendOnly",
+    "advancedSettings.artieUpdatedAtColumnName",
+    "advancedSettings.autoEnableHistoryForNewTables",
+    "advancedSettings.autoEnableHistoryIgnoreRegex",
+    "advancedSettings.autoEnableHistoryIncludeRegex",
+    "advancedSettings.autoReplicateIgnoreRegex",
+    "advancedSettings.autoReplicateIncludeRegex",
+    "advancedSettings.autoReplicateNewTables",
+    "advancedSettings.autoStopDroppedTables",
+    "advancedSettings.backfillMySQLFloatsAsShortestDecimal",
+    "advancedSettings.bigQueryReservation",
+    "advancedSettings.bufferRows",
+    "advancedSettings.castAllColumnsToString",
+    "advancedSettings.claimCheck",
+    "advancedSettings.databricksAutoLiquidClustering",
+    "advancedSettings.databricksDisableVariantShredding",
+    "advancedSettings.databricksUseZerobus",
+    "advancedSettings.databricksZerobusEndpoint",
+    "advancedSettings.defaultSourceSchema",
+    "advancedSettings.disableAlerts",
+    "advancedSettings.dropDeletedColumns",
+    "advancedSettings.dynamoDBBackfillConfig",
+    "advancedSettings.enableSoftDelete",
+    "advancedSettings.flushIntervalSeconds",
+    "advancedSettings.flushSizeKb",
+    "advancedSettings.forceUTCTimezone",
+    "advancedSettings.includeArtieOperationColumn",
+    "advancedSettings.includeArtieUpdatedAtColumn",
+    "advancedSettings.includeDatabaseUpdatedAtColumn",
+    "advancedSettings.includeFullSourceTableNameColumn",
+    "advancedSettings.includeFullSourceTableNameColumnAsPrimaryKey",
+    "advancedSettings.includeSourceMetadataColumn",
+    "advancedSettings.jsonAsVarchar",
+    "advancedSettings.jsonParseTruncateStrings",
+    "advancedSettings.maxConcurrentSnapshots",
+    "advancedSettings.nullOutInvalidValues",
+    "advancedSettings.postgresPartitionMirroring",
+    "advancedSettings.reuseStagingTable",
+    "advancedSettings.snowpipeStreamingMaxChannels",
+    "advancedSettings.splitEventsByType",
+    "advancedSettings.stagingSchema",
+    "advancedSettings.staticColumns",
+    "advancedSettings.structAsVariant",
+    "advancedSettings.truncateExceededValues",
+    "advancedSettings.turboLatencyThresholdMinutes",
+    "advancedSettings.turboRowThreshold",
+    "advancedSettings.turboWarehouse",
+    "advancedSettings.useBQBatchPriority",
+    "advancedSettings.useBigNumericForVariableNumeric",
+    "advancedSettings.useDoubleForVariableNumeric",
+    "advancedSettings.useNewStringMethod",
+    "advancedSettings.useSnowpipeStreaming",
+    "advancedSettings.writeRawBinaryValues",
+    "backfillStages",
+    "backfillStages[].error",
+    "backfillStages[].resumedRows",
+    "backfillStages[].rowsWritten",
+    "backfillStages[].stage",
+    "backfillStages[].timestamp",
+    "columnHashingSaltUUID",
+    "companyUUID",
+    "createdAt",
+    "dataPlaneName",
+    "destinationUUID",
+    "encryptionKeyUUID",
+    "environmentUUID",
+    "forceFlushUntil",
+    "hasBackfillingTables",
+    "hasUndeployedChanges",
+    "historyBackfillStages",
+    "historyBackfillStages[].error",
+    "historyBackfillStages[].resumedRows",
+    "historyBackfillStages[].rowsWritten",
+    "historyBackfillStages[].stage",
+    "historyBackfillStages[].timestamp",
+    "isDeploying",
+    "lastDeployError",
+    "lastDeployFailedAt",
+    "lastDeployedAt",
+    "lastUpdatedAt",
+    "name",
+    "snowflakeEcoScheduleUUID",
+    "sourceReaderUUID",
+    "sourceType",
+    "specificDestCfg",
+    "specificDestCfg.bucketName",
+    "specificDestCfg.checkpointInterval",
+    "specificDestCfg.compaction",
+    "specificDestCfg.containerName",
+    "specificDestCfg.database",
+    "specificDestCfg.dynamicallyCreateNamespaces",
+    "specificDestCfg.externalStageName",
+    "specificDestCfg.externalStageS3Bucket",
+    "specificDestCfg.externalStageS3Prefix",
+    "specificDestCfg.folderName",
+    "specificDestCfg.icebergFormatVersion",
+    "specificDestCfg.icebergJSONAsVariant",
+    "specificDestCfg.icebergMetadataCompression",
+    "specificDestCfg.icebergParquetCompression",
+    "specificDestCfg.icebergParquetCompressionLevel",
+    "specificDestCfg.icebergTableProperties",
+    "specificDestCfg.icebergTargetFileSizeMB",
+    "specificDestCfg.omitSchemaPrefix",
+    "specificDestCfg.schema",
+    "specificDestCfg.schemaNamePrefix",
+    "specificDestCfg.tableNameSeparator",
+    "specificDestCfg.uppercaseTableNames",
+    "specificDestCfg.useSameSchemaAsSource",
+    "status",
+    "tables",
+    "tables[].advancedSettings",
+    "tables[].backfillStages",
+    "tables[].createdAt",
+    "tables[].destinationTableName",
+    "tables[].disableReplication",
+    "tables[].enableHistoryMode",
+    "tables[].historyBackfillStages",
+    "tables[].historyTableStatus",
+    "tables[].individualDeployment",
+    "tables[].name",
+    "tables[].schema",
+    "tables[].status",
+    "tables[].updatedAt",
+    "tables[].uuid",
+    "transferWorkers",
+    "uuid"
+   ]
   },
   {
    "id": "pipeline_update_status",
@@ -1878,8 +4360,50 @@
     }
    ],
    "body": {
-    "required": true
-   }
+    "required": true,
+    "fields": [
+     {
+      "name": "status",
+      "required": true,
+      "enum": [
+       "draft",
+       "paused",
+       "transfer paused",
+       "running"
+      ]
+     }
+    ]
+   },
+   "response": [
+    "pipeline",
+    "pipeline.advancedSettings",
+    "pipeline.backfillStages",
+    "pipeline.columnHashingSaltUUID",
+    "pipeline.companyUUID",
+    "pipeline.createdAt",
+    "pipeline.dataPlaneName",
+    "pipeline.destinationUUID",
+    "pipeline.encryptionKeyUUID",
+    "pipeline.environmentUUID",
+    "pipeline.forceFlushUntil",
+    "pipeline.hasBackfillingTables",
+    "pipeline.hasUndeployedChanges",
+    "pipeline.historyBackfillStages",
+    "pipeline.isDeploying",
+    "pipeline.lastDeployError",
+    "pipeline.lastDeployFailedAt",
+    "pipeline.lastDeployedAt",
+    "pipeline.lastUpdatedAt",
+    "pipeline.name",
+    "pipeline.snowflakeEcoScheduleUUID",
+    "pipeline.sourceReaderUUID",
+    "pipeline.sourceType",
+    "pipeline.specificDestCfg",
+    "pipeline.status",
+    "pipeline.tables",
+    "pipeline.transferWorkers",
+    "pipeline.uuid"
+   ]
   },
   {
    "id": "pipeline_update_tables",
@@ -1896,8 +4420,164 @@
     }
    ],
    "body": {
-    "required": true
-   }
+    "required": true,
+    "fields": [
+     {
+      "name": "tables",
+      "required": true
+     },
+     {
+      "name": "tables[].advancedSettings"
+     },
+     {
+      "name": "tables[].enableHistoryMode"
+     },
+     {
+      "name": "tables[].individualDeployment"
+     },
+     {
+      "name": "tables[].name"
+     },
+     {
+      "name": "tables[].schema"
+     },
+     {
+      "name": "tables[].status"
+     },
+     {
+      "name": "tables[].uuid"
+     }
+    ]
+   },
+   "response": [
+    "advancedSettings",
+    "advancedSettings.appendOnly",
+    "advancedSettings.artieUpdatedAtColumnName",
+    "advancedSettings.autoEnableHistoryForNewTables",
+    "advancedSettings.autoEnableHistoryIgnoreRegex",
+    "advancedSettings.autoEnableHistoryIncludeRegex",
+    "advancedSettings.autoReplicateIgnoreRegex",
+    "advancedSettings.autoReplicateIncludeRegex",
+    "advancedSettings.autoReplicateNewTables",
+    "advancedSettings.autoStopDroppedTables",
+    "advancedSettings.backfillMySQLFloatsAsShortestDecimal",
+    "advancedSettings.bigQueryReservation",
+    "advancedSettings.bufferRows",
+    "advancedSettings.castAllColumnsToString",
+    "advancedSettings.claimCheck",
+    "advancedSettings.databricksAutoLiquidClustering",
+    "advancedSettings.databricksDisableVariantShredding",
+    "advancedSettings.databricksUseZerobus",
+    "advancedSettings.databricksZerobusEndpoint",
+    "advancedSettings.defaultSourceSchema",
+    "advancedSettings.disableAlerts",
+    "advancedSettings.dropDeletedColumns",
+    "advancedSettings.dynamoDBBackfillConfig",
+    "advancedSettings.enableSoftDelete",
+    "advancedSettings.flushIntervalSeconds",
+    "advancedSettings.flushSizeKb",
+    "advancedSettings.forceUTCTimezone",
+    "advancedSettings.includeArtieOperationColumn",
+    "advancedSettings.includeArtieUpdatedAtColumn",
+    "advancedSettings.includeDatabaseUpdatedAtColumn",
+    "advancedSettings.includeFullSourceTableNameColumn",
+    "advancedSettings.includeFullSourceTableNameColumnAsPrimaryKey",
+    "advancedSettings.includeSourceMetadataColumn",
+    "advancedSettings.jsonAsVarchar",
+    "advancedSettings.jsonParseTruncateStrings",
+    "advancedSettings.maxConcurrentSnapshots",
+    "advancedSettings.nullOutInvalidValues",
+    "advancedSettings.postgresPartitionMirroring",
+    "advancedSettings.reuseStagingTable",
+    "advancedSettings.snowpipeStreamingMaxChannels",
+    "advancedSettings.splitEventsByType",
+    "advancedSettings.stagingSchema",
+    "advancedSettings.staticColumns",
+    "advancedSettings.structAsVariant",
+    "advancedSettings.truncateExceededValues",
+    "advancedSettings.turboLatencyThresholdMinutes",
+    "advancedSettings.turboRowThreshold",
+    "advancedSettings.turboWarehouse",
+    "advancedSettings.useBQBatchPriority",
+    "advancedSettings.useBigNumericForVariableNumeric",
+    "advancedSettings.useDoubleForVariableNumeric",
+    "advancedSettings.useNewStringMethod",
+    "advancedSettings.useSnowpipeStreaming",
+    "advancedSettings.writeRawBinaryValues",
+    "backfillStages",
+    "backfillStages[].error",
+    "backfillStages[].resumedRows",
+    "backfillStages[].rowsWritten",
+    "backfillStages[].stage",
+    "backfillStages[].timestamp",
+    "columnHashingSaltUUID",
+    "companyUUID",
+    "createdAt",
+    "dataPlaneName",
+    "destinationUUID",
+    "encryptionKeyUUID",
+    "environmentUUID",
+    "forceFlushUntil",
+    "hasBackfillingTables",
+    "hasUndeployedChanges",
+    "historyBackfillStages",
+    "historyBackfillStages[].error",
+    "historyBackfillStages[].resumedRows",
+    "historyBackfillStages[].rowsWritten",
+    "historyBackfillStages[].stage",
+    "historyBackfillStages[].timestamp",
+    "isDeploying",
+    "lastDeployError",
+    "lastDeployFailedAt",
+    "lastDeployedAt",
+    "lastUpdatedAt",
+    "name",
+    "snowflakeEcoScheduleUUID",
+    "sourceReaderUUID",
+    "sourceType",
+    "specificDestCfg",
+    "specificDestCfg.bucketName",
+    "specificDestCfg.checkpointInterval",
+    "specificDestCfg.compaction",
+    "specificDestCfg.containerName",
+    "specificDestCfg.database",
+    "specificDestCfg.dynamicallyCreateNamespaces",
+    "specificDestCfg.externalStageName",
+    "specificDestCfg.externalStageS3Bucket",
+    "specificDestCfg.externalStageS3Prefix",
+    "specificDestCfg.folderName",
+    "specificDestCfg.icebergFormatVersion",
+    "specificDestCfg.icebergJSONAsVariant",
+    "specificDestCfg.icebergMetadataCompression",
+    "specificDestCfg.icebergParquetCompression",
+    "specificDestCfg.icebergParquetCompressionLevel",
+    "specificDestCfg.icebergTableProperties",
+    "specificDestCfg.icebergTargetFileSizeMB",
+    "specificDestCfg.omitSchemaPrefix",
+    "specificDestCfg.schema",
+    "specificDestCfg.schemaNamePrefix",
+    "specificDestCfg.tableNameSeparator",
+    "specificDestCfg.uppercaseTableNames",
+    "specificDestCfg.useSameSchemaAsSource",
+    "status",
+    "tables",
+    "tables[].advancedSettings",
+    "tables[].backfillStages",
+    "tables[].createdAt",
+    "tables[].destinationTableName",
+    "tables[].disableReplication",
+    "tables[].enableHistoryMode",
+    "tables[].historyBackfillStages",
+    "tables[].historyTableStatus",
+    "tables[].individualDeployment",
+    "tables[].name",
+    "tables[].schema",
+    "tables[].status",
+    "tables[].updatedAt",
+    "tables[].uuid",
+    "transferWorkers",
+    "uuid"
+   ]
   },
   {
    "id": "pipeline_update_with_source_reader",
@@ -1914,8 +4594,167 @@
     }
    ],
    "body": {
-    "required": true
-   }
+    "required": true,
+    "fields": [
+     {
+      "name": "pipeline",
+      "required": true
+     },
+     {
+      "name": "pipeline.advancedSettings"
+     },
+     {
+      "name": "pipeline.columnHashingSaltUUID"
+     },
+     {
+      "name": "pipeline.dataPlaneName"
+     },
+     {
+      "name": "pipeline.destinationUUID"
+     },
+     {
+      "name": "pipeline.encryptionKeyUUID"
+     },
+     {
+      "name": "pipeline.name"
+     },
+     {
+      "name": "pipeline.snowflakeEcoScheduleUUID"
+     },
+     {
+      "name": "pipeline.sourceReaderUUID"
+     },
+     {
+      "name": "pipeline.specificDestCfg"
+     },
+     {
+      "name": "pipeline.tables"
+     },
+     {
+      "name": "sourceReader",
+      "required": true
+     },
+     {
+      "name": "sourceReader.apiBaseURL"
+     },
+     {
+      "name": "sourceReader.archiveConnectorUUID"
+     },
+     {
+      "name": "sourceReader.companyUUID",
+      "required": true
+     },
+     {
+      "name": "sourceReader.connectorUUID",
+      "required": true
+     },
+     {
+      "name": "sourceReader.containerName",
+      "required": true
+     },
+     {
+      "name": "sourceReader.createdAt"
+     },
+     {
+      "name": "sourceReader.dataPlaneName",
+      "required": true
+     },
+     {
+      "name": "sourceReader.database",
+      "required": true
+     },
+     {
+      "name": "sourceReader.environmentUUID",
+      "required": true
+     },
+     {
+      "name": "sourceReader.isShared"
+     },
+     {
+      "name": "sourceReader.isValid",
+      "required": true
+     },
+     {
+      "name": "sourceReader.lastLogBackupPickedUpAt"
+     },
+     {
+      "name": "sourceReader.name",
+      "required": true
+     },
+     {
+      "name": "sourceReader.settings",
+      "required": true
+     },
+     {
+      "name": "sourceReader.status",
+      "required": true,
+      "enum": [
+       "draft",
+       "paused",
+       "running"
+      ]
+     },
+     {
+      "name": "sourceReader.tablesConfig"
+     },
+     {
+      "name": "sourceReader.updatedAt"
+     },
+     {
+      "name": "sourceReader.uuid",
+      "required": true
+     }
+    ]
+   },
+   "response": [
+    "pipeline",
+    "pipeline.advancedSettings",
+    "pipeline.backfillStages",
+    "pipeline.columnHashingSaltUUID",
+    "pipeline.companyUUID",
+    "pipeline.createdAt",
+    "pipeline.dataPlaneName",
+    "pipeline.destinationUUID",
+    "pipeline.encryptionKeyUUID",
+    "pipeline.environmentUUID",
+    "pipeline.forceFlushUntil",
+    "pipeline.hasBackfillingTables",
+    "pipeline.hasUndeployedChanges",
+    "pipeline.historyBackfillStages",
+    "pipeline.isDeploying",
+    "pipeline.lastDeployError",
+    "pipeline.lastDeployFailedAt",
+    "pipeline.lastDeployedAt",
+    "pipeline.lastUpdatedAt",
+    "pipeline.name",
+    "pipeline.snowflakeEcoScheduleUUID",
+    "pipeline.sourceReaderUUID",
+    "pipeline.sourceType",
+    "pipeline.specificDestCfg",
+    "pipeline.status",
+    "pipeline.tables",
+    "pipeline.transferWorkers",
+    "pipeline.uuid",
+    "sourceReader",
+    "sourceReader.apiBaseURL",
+    "sourceReader.archiveConnectorUUID",
+    "sourceReader.companyUUID",
+    "sourceReader.connectorUUID",
+    "sourceReader.containerName",
+    "sourceReader.createdAt",
+    "sourceReader.dataPlaneName",
+    "sourceReader.database",
+    "sourceReader.environmentUUID",
+    "sourceReader.isShared",
+    "sourceReader.isValid",
+    "sourceReader.lastLogBackupPickedUpAt",
+    "sourceReader.name",
+    "sourceReader.settings",
+    "sourceReader.status",
+    "sourceReader.tablesConfig",
+    "sourceReader.updatedAt",
+    "sourceReader.uuid"
+   ]
   },
   {
    "id": "pipeline_usage",
@@ -1945,6 +4784,12 @@
      "in": "query",
      "required": false
     }
+   ],
+   "response": [
+    "tableStats",
+    "tableStats[].count",
+    "tableStats[].latency",
+    "tableStats[].tableName"
    ]
   },
   {
@@ -1955,8 +4800,339 @@
    "destructive": false,
    "returnsCredentials": false,
    "body": {
-    "required": true
-   }
+    "required": true,
+    "fields": [
+     {
+      "name": "advancedSettings"
+     },
+     {
+      "name": "advancedSettings.appendOnly"
+     },
+     {
+      "name": "advancedSettings.artieUpdatedAtColumnName"
+     },
+     {
+      "name": "advancedSettings.autoEnableHistoryForNewTables"
+     },
+     {
+      "name": "advancedSettings.autoEnableHistoryIgnoreRegex"
+     },
+     {
+      "name": "advancedSettings.autoEnableHistoryIncludeRegex"
+     },
+     {
+      "name": "advancedSettings.autoReplicateIgnoreRegex"
+     },
+     {
+      "name": "advancedSettings.autoReplicateIncludeRegex"
+     },
+     {
+      "name": "advancedSettings.autoReplicateNewTables"
+     },
+     {
+      "name": "advancedSettings.autoStopDroppedTables"
+     },
+     {
+      "name": "advancedSettings.backfillMySQLFloatsAsShortestDecimal"
+     },
+     {
+      "name": "advancedSettings.bigQueryReservation"
+     },
+     {
+      "name": "advancedSettings.bufferRows"
+     },
+     {
+      "name": "advancedSettings.castAllColumnsToString"
+     },
+     {
+      "name": "advancedSettings.claimCheck"
+     },
+     {
+      "name": "advancedSettings.databricksAutoLiquidClustering"
+     },
+     {
+      "name": "advancedSettings.databricksDisableVariantShredding"
+     },
+     {
+      "name": "advancedSettings.databricksUseZerobus"
+     },
+     {
+      "name": "advancedSettings.databricksZerobusEndpoint"
+     },
+     {
+      "name": "advancedSettings.defaultSourceSchema"
+     },
+     {
+      "name": "advancedSettings.disableAlerts"
+     },
+     {
+      "name": "advancedSettings.dropDeletedColumns"
+     },
+     {
+      "name": "advancedSettings.dynamoDBBackfillConfig"
+     },
+     {
+      "name": "advancedSettings.enableSoftDelete"
+     },
+     {
+      "name": "advancedSettings.flushIntervalSeconds"
+     },
+     {
+      "name": "advancedSettings.flushSizeKb"
+     },
+     {
+      "name": "advancedSettings.forceUTCTimezone"
+     },
+     {
+      "name": "advancedSettings.includeArtieOperationColumn"
+     },
+     {
+      "name": "advancedSettings.includeArtieUpdatedAtColumn"
+     },
+     {
+      "name": "advancedSettings.includeDatabaseUpdatedAtColumn"
+     },
+     {
+      "name": "advancedSettings.includeFullSourceTableNameColumn"
+     },
+     {
+      "name": "advancedSettings.includeFullSourceTableNameColumnAsPrimaryKey"
+     },
+     {
+      "name": "advancedSettings.includeSourceMetadataColumn"
+     },
+     {
+      "name": "advancedSettings.jsonAsVarchar"
+     },
+     {
+      "name": "advancedSettings.jsonParseTruncateStrings"
+     },
+     {
+      "name": "advancedSettings.maxConcurrentSnapshots"
+     },
+     {
+      "name": "advancedSettings.postgresPartitionMirroring"
+     },
+     {
+      "name": "advancedSettings.snowpipeStreamingMaxChannels"
+     },
+     {
+      "name": "advancedSettings.splitEventsByType"
+     },
+     {
+      "name": "advancedSettings.stagingSchema"
+     },
+     {
+      "name": "advancedSettings.staticColumns"
+     },
+     {
+      "name": "advancedSettings.structAsVariant"
+     },
+     {
+      "name": "advancedSettings.truncateExceededValues"
+     },
+     {
+      "name": "advancedSettings.turboLatencyThresholdMinutes"
+     },
+     {
+      "name": "advancedSettings.turboRowThreshold"
+     },
+     {
+      "name": "advancedSettings.turboWarehouse"
+     },
+     {
+      "name": "advancedSettings.useBQBatchPriority"
+     },
+     {
+      "name": "advancedSettings.useBigNumericForVariableNumeric"
+     },
+     {
+      "name": "advancedSettings.useDoubleForVariableNumeric"
+     },
+     {
+      "name": "advancedSettings.useNewStringMethod"
+     },
+     {
+      "name": "advancedSettings.useSnowpipeStreaming"
+     },
+     {
+      "name": "advancedSettings.writeRawBinaryValues"
+     },
+     {
+      "name": "destination"
+     },
+     {
+      "name": "destination.dataPlaneName"
+     },
+     {
+      "name": "destination.defaultDatabase"
+     },
+     {
+      "name": "destination.draftPipelineUUID"
+     },
+     {
+      "name": "destination.environmentUUID"
+     },
+     {
+      "name": "destination.label"
+     },
+     {
+      "name": "destination.privateLinkUUID"
+     },
+     {
+      "name": "destination.sharedConfig"
+     },
+     {
+      "name": "destination.snapshotPrivateLinkUUID"
+     },
+     {
+      "name": "destination.sshTunnelUUID"
+     },
+     {
+      "name": "destination.type"
+     },
+     {
+      "name": "destination.uuid"
+     },
+     {
+      "name": "destinationUUID"
+     },
+     {
+      "name": "pipelineUUID"
+     },
+     {
+      "name": "sourceReaderUUID"
+     },
+     {
+      "name": "sourceType"
+     },
+     {
+      "name": "specificCfg",
+      "required": true
+     },
+     {
+      "name": "specificCfg.bucketName"
+     },
+     {
+      "name": "specificCfg.checkpointInterval"
+     },
+     {
+      "name": "specificCfg.compaction"
+     },
+     {
+      "name": "specificCfg.containerName"
+     },
+     {
+      "name": "specificCfg.database"
+     },
+     {
+      "name": "specificCfg.dynamicallyCreateNamespaces"
+     },
+     {
+      "name": "specificCfg.externalStageName"
+     },
+     {
+      "name": "specificCfg.externalStageS3Bucket"
+     },
+     {
+      "name": "specificCfg.externalStageS3Prefix"
+     },
+     {
+      "name": "specificCfg.folderName"
+     },
+     {
+      "name": "specificCfg.icebergFormatVersion",
+      "enum": [
+       "v2",
+       "v3"
+      ]
+     },
+     {
+      "name": "specificCfg.icebergJSONAsVariant"
+     },
+     {
+      "name": "specificCfg.icebergMetadataCompression"
+     },
+     {
+      "name": "specificCfg.icebergParquetCompression"
+     },
+     {
+      "name": "specificCfg.icebergParquetCompressionLevel"
+     },
+     {
+      "name": "specificCfg.icebergTableProperties"
+     },
+     {
+      "name": "specificCfg.icebergTargetFileSizeMB"
+     },
+     {
+      "name": "specificCfg.omitSchemaPrefix"
+     },
+     {
+      "name": "specificCfg.schema"
+     },
+     {
+      "name": "specificCfg.schemaNamePrefix"
+     },
+     {
+      "name": "specificCfg.tableNameSeparator"
+     },
+     {
+      "name": "specificCfg.uppercaseTableNames"
+     },
+     {
+      "name": "specificCfg.useSameSchemaAsSource"
+     },
+     {
+      "name": "tables"
+     },
+     {
+      "name": "tables[].advancedSettings"
+     },
+     {
+      "name": "tables[].backfillStages"
+     },
+     {
+      "name": "tables[].createdAt"
+     },
+     {
+      "name": "tables[].destinationTableName"
+     },
+     {
+      "name": "tables[].disableReplication"
+     },
+     {
+      "name": "tables[].enableHistoryMode"
+     },
+     {
+      "name": "tables[].historyBackfillStages"
+     },
+     {
+      "name": "tables[].historyTableStatus"
+     },
+     {
+      "name": "tables[].individualDeployment"
+     },
+     {
+      "name": "tables[].name"
+     },
+     {
+      "name": "tables[].schema"
+     },
+     {
+      "name": "tables[].status"
+     },
+     {
+      "name": "tables[].updatedAt"
+     },
+     {
+      "name": "tables[].uuid"
+     }
+    ]
+   },
+   "response": [
+    "error"
+   ]
   },
   {
    "id": "pipeline_validate_unsaved_source",
@@ -1966,8 +5142,199 @@
    "destructive": false,
    "returnsCredentials": false,
    "body": {
-    "required": true
-   }
+    "required": true,
+    "fields": [
+     {
+      "name": "allowDroppedTablesPipelineUUID"
+     },
+     {
+      "name": "dataPlaneName"
+     },
+     {
+      "name": "dynamoDBBackfillConfig"
+     },
+     {
+      "name": "dynamoDBBackfillConfig.bucket"
+     },
+     {
+      "name": "dynamoDBBackfillConfig.enabled"
+     },
+     {
+      "name": "dynamoDBBackfillConfig.exportArn"
+     },
+     {
+      "name": "dynamoDBBackfillConfig.maxParallelism"
+     },
+     {
+      "name": "dynamoDBBackfillConfig.optionalFolder"
+     },
+     {
+      "name": "sourceConnector"
+     },
+     {
+      "name": "sourceConnector.dataPlaneName"
+     },
+     {
+      "name": "sourceConnector.defaultDatabase"
+     },
+     {
+      "name": "sourceConnector.draftPipelineUUID"
+     },
+     {
+      "name": "sourceConnector.environmentUUID"
+     },
+     {
+      "name": "sourceConnector.label"
+     },
+     {
+      "name": "sourceConnector.privateLinkUUID"
+     },
+     {
+      "name": "sourceConnector.sharedConfig"
+     },
+     {
+      "name": "sourceConnector.snapshotPrivateLinkUUID"
+     },
+     {
+      "name": "sourceConnector.sshTunnelUUID"
+     },
+     {
+      "name": "sourceConnector.type"
+     },
+     {
+      "name": "sourceConnector.uuid"
+     },
+     {
+      "name": "sourceReader"
+     },
+     {
+      "name": "sourceReader.apiBaseURL"
+     },
+     {
+      "name": "sourceReader.archiveConnectorUUID"
+     },
+     {
+      "name": "sourceReader.companyUUID",
+      "required": true
+     },
+     {
+      "name": "sourceReader.connectorUUID",
+      "required": true
+     },
+     {
+      "name": "sourceReader.containerName",
+      "required": true
+     },
+     {
+      "name": "sourceReader.createdAt"
+     },
+     {
+      "name": "sourceReader.dataPlaneName",
+      "required": true
+     },
+     {
+      "name": "sourceReader.database",
+      "required": true
+     },
+     {
+      "name": "sourceReader.environmentUUID",
+      "required": true
+     },
+     {
+      "name": "sourceReader.isShared"
+     },
+     {
+      "name": "sourceReader.isValid",
+      "required": true
+     },
+     {
+      "name": "sourceReader.lastLogBackupPickedUpAt"
+     },
+     {
+      "name": "sourceReader.name",
+      "required": true
+     },
+     {
+      "name": "sourceReader.settings",
+      "required": true
+     },
+     {
+      "name": "sourceReader.status",
+      "required": true,
+      "enum": [
+       "draft",
+       "paused",
+       "running"
+      ]
+     },
+     {
+      "name": "sourceReader.tablesConfig"
+     },
+     {
+      "name": "sourceReader.updatedAt"
+     },
+     {
+      "name": "sourceReader.uuid",
+      "required": true
+     },
+     {
+      "name": "sourceReaderUUID"
+     },
+     {
+      "name": "tables",
+      "required": true
+     },
+     {
+      "name": "tables[].advancedSettings"
+     },
+     {
+      "name": "tables[].backfillStages"
+     },
+     {
+      "name": "tables[].createdAt"
+     },
+     {
+      "name": "tables[].destinationTableName"
+     },
+     {
+      "name": "tables[].disableReplication"
+     },
+     {
+      "name": "tables[].enableHistoryMode"
+     },
+     {
+      "name": "tables[].historyBackfillStages"
+     },
+     {
+      "name": "tables[].historyTableStatus"
+     },
+     {
+      "name": "tables[].individualDeployment"
+     },
+     {
+      "name": "tables[].name"
+     },
+     {
+      "name": "tables[].schema"
+     },
+     {
+      "name": "tables[].status"
+     },
+     {
+      "name": "tables[].updatedAt"
+     },
+     {
+      "name": "tables[].uuid"
+     },
+     {
+      "name": "validateTables",
+      "required": true
+     }
+    ]
+   },
+   "response": [
+    "error"
+   ]
   },
   {
    "id": "private_link_connection_create",
@@ -1977,8 +5344,48 @@
    "destructive": false,
    "returnsCredentials": false,
    "body": {
-    "required": true
-   }
+    "required": true,
+    "fields": [
+     {
+      "name": "availabilityZoneIds"
+     },
+     {
+      "name": "dataPlaneName"
+     },
+     {
+      "name": "environmentUUID"
+     },
+     {
+      "name": "name"
+     },
+     {
+      "name": "privateLinkServiceAlias"
+     },
+     {
+      "name": "vpcServiceName"
+     }
+    ]
+   },
+   "response": [
+    "approvedAt",
+    "availabilityZoneIds",
+    "companyUUID",
+    "createdAt",
+    "createdBy",
+    "dataPlaneName",
+    "dnsEntry",
+    "environmentUUID",
+    "name",
+    "privateLinkServiceAlias",
+    "provider",
+    "provisioningError",
+    "region",
+    "status",
+    "updatedAt",
+    "uuid",
+    "vpcEndpointId",
+    "vpcServiceName"
+   ]
   },
   {
    "id": "private_link_connection_delete",
@@ -2008,6 +5415,26 @@
      "in": "path",
      "required": true
     }
+   ],
+   "response": [
+    "approvedAt",
+    "availabilityZoneIds",
+    "companyUUID",
+    "createdAt",
+    "createdBy",
+    "dataPlaneName",
+    "dnsEntry",
+    "environmentUUID",
+    "name",
+    "privateLinkServiceAlias",
+    "provider",
+    "provisioningError",
+    "region",
+    "status",
+    "updatedAt",
+    "uuid",
+    "vpcEndpointId",
+    "vpcServiceName"
    ]
   },
   {
@@ -2025,8 +5452,46 @@
     }
    ],
    "body": {
-    "required": true
-   }
+    "required": true,
+    "fields": [
+     {
+      "name": "availabilityZoneIds"
+     },
+     {
+      "name": "dataPlaneName"
+     },
+     {
+      "name": "name",
+      "required": true
+     },
+     {
+      "name": "privateLinkServiceAlias"
+     },
+     {
+      "name": "vpcServiceName"
+     }
+    ]
+   },
+   "response": [
+    "approvedAt",
+    "availabilityZoneIds",
+    "companyUUID",
+    "createdAt",
+    "createdBy",
+    "dataPlaneName",
+    "dnsEntry",
+    "environmentUUID",
+    "name",
+    "privateLinkServiceAlias",
+    "provider",
+    "provisioningError",
+    "region",
+    "status",
+    "updatedAt",
+    "uuid",
+    "vpcEndpointId",
+    "vpcServiceName"
+   ]
   },
   {
    "id": "snowflake_eco_schedule_create",
@@ -2036,8 +5501,65 @@
    "destructive": false,
    "returnsCredentials": false,
    "body": {
-    "required": true
-   }
+    "required": true,
+    "fields": [
+     {
+      "name": "environmentUUID"
+     },
+     {
+      "name": "name",
+      "required": true
+     },
+     {
+      "name": "settings",
+      "required": true
+     },
+     {
+      "name": "settings.days",
+      "required": true
+     },
+     {
+      "name": "settings.endTimeOfDay",
+      "required": true
+     },
+     {
+      "name": "settings.offPeakBufferRows",
+      "required": true
+     },
+     {
+      "name": "settings.offPeakFlushIntervalSeconds",
+      "required": true
+     },
+     {
+      "name": "settings.offPeakFlushSizeKb",
+      "required": true
+     },
+     {
+      "name": "settings.startTimeOfDay",
+      "required": true
+     },
+     {
+      "name": "settings.timezone",
+      "required": true
+     }
+    ]
+   },
+   "response": [
+    "company",
+    "createdAt",
+    "environmentUUID",
+    "name",
+    "settings",
+    "settings.days",
+    "settings.endTimeOfDay",
+    "settings.offPeakBufferRows",
+    "settings.offPeakFlushIntervalSeconds",
+    "settings.offPeakFlushSizeKb",
+    "settings.startTimeOfDay",
+    "settings.timezone",
+    "updatedAt",
+    "uuid"
+   ]
   },
   {
    "id": "snowflake_eco_schedule_delete",
@@ -2067,6 +5589,22 @@
      "in": "path",
      "required": true
     }
+   ],
+   "response": [
+    "company",
+    "createdAt",
+    "environmentUUID",
+    "name",
+    "settings",
+    "settings.days",
+    "settings.endTimeOfDay",
+    "settings.offPeakBufferRows",
+    "settings.offPeakFlushIntervalSeconds",
+    "settings.offPeakFlushSizeKb",
+    "settings.startTimeOfDay",
+    "settings.timezone",
+    "updatedAt",
+    "uuid"
    ]
   },
   {
@@ -2075,7 +5613,17 @@
    "path": "/snowflake-eco-schedules",
    "summary": "List Snowflake eco schedules",
    "destructive": false,
-   "returnsCredentials": false
+   "returnsCredentials": false,
+   "response": [
+    "items",
+    "items[].company",
+    "items[].createdAt",
+    "items[].environmentUUID",
+    "items[].name",
+    "items[].settings",
+    "items[].updatedAt",
+    "items[].uuid"
+   ]
   },
   {
    "id": "snowflake_eco_schedule_update",
@@ -2092,8 +5640,62 @@
     }
    ],
    "body": {
-    "required": true
-   }
+    "required": true,
+    "fields": [
+     {
+      "name": "name",
+      "required": true
+     },
+     {
+      "name": "settings",
+      "required": true
+     },
+     {
+      "name": "settings.days",
+      "required": true
+     },
+     {
+      "name": "settings.endTimeOfDay",
+      "required": true
+     },
+     {
+      "name": "settings.offPeakBufferRows",
+      "required": true
+     },
+     {
+      "name": "settings.offPeakFlushIntervalSeconds",
+      "required": true
+     },
+     {
+      "name": "settings.offPeakFlushSizeKb",
+      "required": true
+     },
+     {
+      "name": "settings.startTimeOfDay",
+      "required": true
+     },
+     {
+      "name": "settings.timezone",
+      "required": true
+     }
+    ]
+   },
+   "response": [
+    "company",
+    "createdAt",
+    "environmentUUID",
+    "name",
+    "settings",
+    "settings.days",
+    "settings.endTimeOfDay",
+    "settings.offPeakBufferRows",
+    "settings.offPeakFlushIntervalSeconds",
+    "settings.offPeakFlushSizeKb",
+    "settings.startTimeOfDay",
+    "settings.timezone",
+    "updatedAt",
+    "uuid"
+   ]
   },
   {
    "id": "source_reader_create",
@@ -2103,8 +5705,234 @@
    "destructive": false,
    "returnsCredentials": true,
    "body": {
-    "required": true
-   }
+    "required": true,
+    "fields": [
+     {
+      "name": "archiveConnectorUUID"
+     },
+     {
+      "name": "connectorUUID",
+      "required": true
+     },
+     {
+      "name": "containerName"
+     },
+     {
+      "name": "dataPlaneName"
+     },
+     {
+      "name": "database"
+     },
+     {
+      "name": "isShared"
+     },
+     {
+      "name": "name"
+     },
+     {
+      "name": "settings"
+     },
+     {
+      "name": "settings.archiveLocationType",
+      "enum": [
+       "azure_blob",
+       "smb_share"
+      ]
+     },
+     {
+      "name": "settings.archiveLogPassword"
+     },
+     {
+      "name": "settings.archiveLogPath"
+     },
+     {
+      "name": "settings.archiveLogPrivateLinkUUID"
+     },
+     {
+      "name": "settings.archiveLogUsername"
+     },
+     {
+      "name": "settings.backfillBatchSize"
+     },
+     {
+      "name": "settings.backfillDefaults"
+     },
+     {
+      "name": "settings.claimCheck"
+     },
+     {
+      "name": "settings.claimCheckApplied"
+     },
+     {
+      "name": "settings.collectionScopedMode"
+     },
+     {
+      "name": "settings.compositeTypesAsText"
+     },
+     {
+      "name": "settings.databasesToSync"
+     },
+     {
+      "name": "settings.deploymentScopedMode"
+     },
+     {
+      "name": "settings.disableAutoFetchTables"
+     },
+     {
+      "name": "settings.disableFullDocumentBeforeChange"
+     },
+     {
+      "name": "settings.disableNoCursorTimeout"
+     },
+     {
+      "name": "settings.enableClientSideFullDocumentLookup"
+     },
+     {
+      "name": "settings.enableHeartbeats"
+     },
+     {
+      "name": "settings.enableRelationMessageCaching"
+     },
+     {
+      "name": "settings.enableTableMapCheck"
+     },
+     {
+      "name": "settings.maxConnIdleTimeSeconds"
+     },
+     {
+      "name": "settings.messageCompression",
+      "enum": [
+       "gzip",
+       ""
+      ]
+     },
+     {
+      "name": "settings.mssqlChangeTrackingConcurrency"
+     },
+     {
+      "name": "settings.mssqlChangeTrackingMaxIdleConns"
+     },
+     {
+      "name": "settings.mssqlChangeTrackingPollIntervalMs"
+     },
+     {
+      "name": "settings.mssqlReplicationMethod"
+     },
+     {
+      "name": "settings.publicationAutoCreateMode"
+     },
+     {
+      "name": "settings.publicationNameOverride"
+     },
+     {
+      "name": "settings.publishViaPartitionRoot"
+     },
+     {
+      "name": "settings.replicateTruncates"
+     },
+     {
+      "name": "settings.replicationSlotOverride"
+     },
+     {
+      "name": "settings.rescaleTimestampsPastYear9999"
+     },
+     {
+      "name": "settings.s3PathMappings"
+     },
+     {
+      "name": "settings.snapshotServiceName"
+     },
+     {
+      "name": "settings.unifyAcrossDatabases"
+     },
+     {
+      "name": "settings.unifyAcrossDatabasesRegex"
+     },
+     {
+      "name": "settings.unifyAcrossSchemas"
+     },
+     {
+      "name": "settings.unifyAcrossSchemasMaxParallelism"
+     },
+     {
+      "name": "settings.unifyAcrossSchemasRegex"
+     },
+     {
+      "name": "settings.useAdvanceOnPrimaryKeepAlive"
+     },
+     {
+      "name": "settings.useFailoverReplicationSlot"
+     },
+     {
+      "name": "settings.useNumericTypesForMoney"
+     },
+     {
+      "name": "tablesConfig"
+     }
+    ]
+   },
+   "response": [
+    "apiBaseURL",
+    "archiveConnectorUUID",
+    "companyUUID",
+    "connectorUUID",
+    "containerName",
+    "createdAt",
+    "dataPlaneName",
+    "database",
+    "environmentUUID",
+    "isShared",
+    "isValid",
+    "lastLogBackupPickedUpAt",
+    "name",
+    "settings",
+    "settings.archiveLocationType",
+    "settings.archiveLogPassword",
+    "settings.archiveLogPath",
+    "settings.archiveLogPrivateLinkUUID",
+    "settings.archiveLogUsername",
+    "settings.backfillBatchSize",
+    "settings.backfillDefaults",
+    "settings.claimCheck",
+    "settings.claimCheckApplied",
+    "settings.collectionScopedMode",
+    "settings.compositeTypesAsText",
+    "settings.databasesToSync",
+    "settings.deploymentScopedMode",
+    "settings.disableAutoFetchTables",
+    "settings.disableFullDocumentBeforeChange",
+    "settings.disableNoCursorTimeout",
+    "settings.enableClientSideFullDocumentLookup",
+    "settings.enableHeartbeats",
+    "settings.enableRelationMessageCaching",
+    "settings.enableTableMapCheck",
+    "settings.maxConnIdleTimeSeconds",
+    "settings.messageCompression",
+    "settings.mssqlChangeTrackingConcurrency",
+    "settings.mssqlChangeTrackingMaxIdleConns",
+    "settings.mssqlChangeTrackingPollIntervalMs",
+    "settings.mssqlReplicationMethod",
+    "settings.publicationAutoCreateMode",
+    "settings.publicationNameOverride",
+    "settings.publishViaPartitionRoot",
+    "settings.replicateTruncates",
+    "settings.replicationSlotOverride",
+    "settings.rescaleTimestampsPastYear9999",
+    "settings.s3PathMappings",
+    "settings.snapshotServiceName",
+    "settings.unifyAcrossDatabases",
+    "settings.unifyAcrossDatabasesRegex",
+    "settings.unifyAcrossSchemas",
+    "settings.unifyAcrossSchemasMaxParallelism",
+    "settings.unifyAcrossSchemasRegex",
+    "settings.useAdvanceOnPrimaryKeepAlive",
+    "settings.useFailoverReplicationSlot",
+    "settings.useNumericTypesForMoney",
+    "status",
+    "tablesConfig",
+    "updatedAt",
+    "uuid"
+   ]
   },
   {
    "id": "source_reader_delete",
@@ -2149,6 +5977,68 @@
      "in": "path",
      "required": true
     }
+   ],
+   "response": [
+    "apiBaseURL",
+    "archiveConnectorUUID",
+    "companyUUID",
+    "connectorUUID",
+    "containerName",
+    "createdAt",
+    "dataPlaneName",
+    "database",
+    "environmentUUID",
+    "isShared",
+    "isValid",
+    "lastLogBackupPickedUpAt",
+    "name",
+    "settings",
+    "settings.archiveLocationType",
+    "settings.archiveLogPassword",
+    "settings.archiveLogPath",
+    "settings.archiveLogPrivateLinkUUID",
+    "settings.archiveLogUsername",
+    "settings.backfillBatchSize",
+    "settings.backfillDefaults",
+    "settings.claimCheck",
+    "settings.claimCheckApplied",
+    "settings.collectionScopedMode",
+    "settings.compositeTypesAsText",
+    "settings.databasesToSync",
+    "settings.deploymentScopedMode",
+    "settings.disableAutoFetchTables",
+    "settings.disableFullDocumentBeforeChange",
+    "settings.disableNoCursorTimeout",
+    "settings.enableClientSideFullDocumentLookup",
+    "settings.enableHeartbeats",
+    "settings.enableRelationMessageCaching",
+    "settings.enableTableMapCheck",
+    "settings.maxConnIdleTimeSeconds",
+    "settings.messageCompression",
+    "settings.mssqlChangeTrackingConcurrency",
+    "settings.mssqlChangeTrackingMaxIdleConns",
+    "settings.mssqlChangeTrackingPollIntervalMs",
+    "settings.mssqlReplicationMethod",
+    "settings.publicationAutoCreateMode",
+    "settings.publicationNameOverride",
+    "settings.publishViaPartitionRoot",
+    "settings.replicateTruncates",
+    "settings.replicationSlotOverride",
+    "settings.rescaleTimestampsPastYear9999",
+    "settings.s3PathMappings",
+    "settings.snapshotServiceName",
+    "settings.unifyAcrossDatabases",
+    "settings.unifyAcrossDatabasesRegex",
+    "settings.unifyAcrossSchemas",
+    "settings.unifyAcrossSchemasMaxParallelism",
+    "settings.unifyAcrossSchemasRegex",
+    "settings.useAdvanceOnPrimaryKeepAlive",
+    "settings.useFailoverReplicationSlot",
+    "settings.useNumericTypesForMoney",
+    "status",
+    "tablesConfig",
+    "updatedAt",
+    "uuid"
    ]
   },
   {
@@ -2157,7 +6047,69 @@
    "path": "/source-readers",
    "summary": "List source readers",
    "destructive": false,
-   "returnsCredentials": true
+   "returnsCredentials": true,
+   "response": [
+    "[].apiBaseURL",
+    "[].archiveConnectorUUID",
+    "[].companyUUID",
+    "[].connectorUUID",
+    "[].containerName",
+    "[].createdAt",
+    "[].dataPlaneName",
+    "[].database",
+    "[].environmentUUID",
+    "[].isShared",
+    "[].isValid",
+    "[].lastLogBackupPickedUpAt",
+    "[].name",
+    "[].settings",
+    "[].settings.archiveLocationType",
+    "[].settings.archiveLogPassword",
+    "[].settings.archiveLogPath",
+    "[].settings.archiveLogPrivateLinkUUID",
+    "[].settings.archiveLogUsername",
+    "[].settings.backfillBatchSize",
+    "[].settings.backfillDefaults",
+    "[].settings.claimCheck",
+    "[].settings.claimCheckApplied",
+    "[].settings.collectionScopedMode",
+    "[].settings.compositeTypesAsText",
+    "[].settings.databasesToSync",
+    "[].settings.deploymentScopedMode",
+    "[].settings.disableAutoFetchTables",
+    "[].settings.disableFullDocumentBeforeChange",
+    "[].settings.disableNoCursorTimeout",
+    "[].settings.enableClientSideFullDocumentLookup",
+    "[].settings.enableHeartbeats",
+    "[].settings.enableRelationMessageCaching",
+    "[].settings.enableTableMapCheck",
+    "[].settings.maxConnIdleTimeSeconds",
+    "[].settings.messageCompression",
+    "[].settings.mssqlChangeTrackingConcurrency",
+    "[].settings.mssqlChangeTrackingMaxIdleConns",
+    "[].settings.mssqlChangeTrackingPollIntervalMs",
+    "[].settings.mssqlReplicationMethod",
+    "[].settings.publicationAutoCreateMode",
+    "[].settings.publicationNameOverride",
+    "[].settings.publishViaPartitionRoot",
+    "[].settings.replicateTruncates",
+    "[].settings.replicationSlotOverride",
+    "[].settings.rescaleTimestampsPastYear9999",
+    "[].settings.s3PathMappings",
+    "[].settings.snapshotServiceName",
+    "[].settings.unifyAcrossDatabases",
+    "[].settings.unifyAcrossDatabasesRegex",
+    "[].settings.unifyAcrossSchemas",
+    "[].settings.unifyAcrossSchemasMaxParallelism",
+    "[].settings.unifyAcrossSchemasRegex",
+    "[].settings.useAdvanceOnPrimaryKeepAlive",
+    "[].settings.useFailoverReplicationSlot",
+    "[].settings.useNumericTypesForMoney",
+    "[].status",
+    "[].tablesConfig",
+    "[].updatedAt",
+    "[].uuid"
+   ]
   },
   {
    "id": "source_reader_share",
@@ -2172,6 +6124,68 @@
      "in": "path",
      "required": true
     }
+   ],
+   "response": [
+    "apiBaseURL",
+    "archiveConnectorUUID",
+    "companyUUID",
+    "connectorUUID",
+    "containerName",
+    "createdAt",
+    "dataPlaneName",
+    "database",
+    "environmentUUID",
+    "isShared",
+    "isValid",
+    "lastLogBackupPickedUpAt",
+    "name",
+    "settings",
+    "settings.archiveLocationType",
+    "settings.archiveLogPassword",
+    "settings.archiveLogPath",
+    "settings.archiveLogPrivateLinkUUID",
+    "settings.archiveLogUsername",
+    "settings.backfillBatchSize",
+    "settings.backfillDefaults",
+    "settings.claimCheck",
+    "settings.claimCheckApplied",
+    "settings.collectionScopedMode",
+    "settings.compositeTypesAsText",
+    "settings.databasesToSync",
+    "settings.deploymentScopedMode",
+    "settings.disableAutoFetchTables",
+    "settings.disableFullDocumentBeforeChange",
+    "settings.disableNoCursorTimeout",
+    "settings.enableClientSideFullDocumentLookup",
+    "settings.enableHeartbeats",
+    "settings.enableRelationMessageCaching",
+    "settings.enableTableMapCheck",
+    "settings.maxConnIdleTimeSeconds",
+    "settings.messageCompression",
+    "settings.mssqlChangeTrackingConcurrency",
+    "settings.mssqlChangeTrackingMaxIdleConns",
+    "settings.mssqlChangeTrackingPollIntervalMs",
+    "settings.mssqlReplicationMethod",
+    "settings.publicationAutoCreateMode",
+    "settings.publicationNameOverride",
+    "settings.publishViaPartitionRoot",
+    "settings.replicateTruncates",
+    "settings.replicationSlotOverride",
+    "settings.rescaleTimestampsPastYear9999",
+    "settings.s3PathMappings",
+    "settings.snapshotServiceName",
+    "settings.unifyAcrossDatabases",
+    "settings.unifyAcrossDatabasesRegex",
+    "settings.unifyAcrossSchemas",
+    "settings.unifyAcrossSchemasMaxParallelism",
+    "settings.unifyAcrossSchemasRegex",
+    "settings.useAdvanceOnPrimaryKeepAlive",
+    "settings.useFailoverReplicationSlot",
+    "settings.useNumericTypesForMoney",
+    "status",
+    "tablesConfig",
+    "updatedAt",
+    "uuid"
    ]
   },
   {
@@ -2189,8 +6203,276 @@
     }
    ],
    "body": {
-    "required": true
-   }
+    "required": true,
+    "fields": [
+     {
+      "name": "apiBaseURL"
+     },
+     {
+      "name": "archiveConnectorUUID"
+     },
+     {
+      "name": "companyUUID",
+      "required": true
+     },
+     {
+      "name": "connectorUUID",
+      "required": true
+     },
+     {
+      "name": "containerName",
+      "required": true
+     },
+     {
+      "name": "createdAt"
+     },
+     {
+      "name": "dataPlaneName",
+      "required": true
+     },
+     {
+      "name": "database",
+      "required": true
+     },
+     {
+      "name": "environmentUUID",
+      "required": true
+     },
+     {
+      "name": "isShared"
+     },
+     {
+      "name": "isValid",
+      "required": true
+     },
+     {
+      "name": "lastLogBackupPickedUpAt"
+     },
+     {
+      "name": "name",
+      "required": true
+     },
+     {
+      "name": "settings",
+      "required": true
+     },
+     {
+      "name": "settings.archiveLocationType",
+      "enum": [
+       "azure_blob",
+       "smb_share"
+      ]
+     },
+     {
+      "name": "settings.archiveLogPassword"
+     },
+     {
+      "name": "settings.archiveLogPath"
+     },
+     {
+      "name": "settings.archiveLogPrivateLinkUUID"
+     },
+     {
+      "name": "settings.archiveLogUsername"
+     },
+     {
+      "name": "settings.backfillBatchSize"
+     },
+     {
+      "name": "settings.backfillDefaults"
+     },
+     {
+      "name": "settings.claimCheck"
+     },
+     {
+      "name": "settings.claimCheckApplied"
+     },
+     {
+      "name": "settings.collectionScopedMode"
+     },
+     {
+      "name": "settings.compositeTypesAsText"
+     },
+     {
+      "name": "settings.databasesToSync"
+     },
+     {
+      "name": "settings.deploymentScopedMode"
+     },
+     {
+      "name": "settings.disableAutoFetchTables"
+     },
+     {
+      "name": "settings.disableFullDocumentBeforeChange"
+     },
+     {
+      "name": "settings.disableNoCursorTimeout"
+     },
+     {
+      "name": "settings.enableClientSideFullDocumentLookup"
+     },
+     {
+      "name": "settings.enableHeartbeats"
+     },
+     {
+      "name": "settings.enableRelationMessageCaching"
+     },
+     {
+      "name": "settings.enableTableMapCheck"
+     },
+     {
+      "name": "settings.maxConnIdleTimeSeconds"
+     },
+     {
+      "name": "settings.messageCompression",
+      "enum": [
+       "gzip",
+       ""
+      ]
+     },
+     {
+      "name": "settings.mssqlChangeTrackingConcurrency"
+     },
+     {
+      "name": "settings.mssqlChangeTrackingMaxIdleConns"
+     },
+     {
+      "name": "settings.mssqlChangeTrackingPollIntervalMs"
+     },
+     {
+      "name": "settings.mssqlReplicationMethod"
+     },
+     {
+      "name": "settings.publicationAutoCreateMode"
+     },
+     {
+      "name": "settings.publicationNameOverride"
+     },
+     {
+      "name": "settings.publishViaPartitionRoot"
+     },
+     {
+      "name": "settings.replicateTruncates"
+     },
+     {
+      "name": "settings.replicationSlotOverride"
+     },
+     {
+      "name": "settings.rescaleTimestampsPastYear9999"
+     },
+     {
+      "name": "settings.s3PathMappings"
+     },
+     {
+      "name": "settings.snapshotServiceName"
+     },
+     {
+      "name": "settings.unifyAcrossDatabases"
+     },
+     {
+      "name": "settings.unifyAcrossDatabasesRegex"
+     },
+     {
+      "name": "settings.unifyAcrossSchemas"
+     },
+     {
+      "name": "settings.unifyAcrossSchemasMaxParallelism"
+     },
+     {
+      "name": "settings.unifyAcrossSchemasRegex"
+     },
+     {
+      "name": "settings.useAdvanceOnPrimaryKeepAlive"
+     },
+     {
+      "name": "settings.useFailoverReplicationSlot"
+     },
+     {
+      "name": "settings.useNumericTypesForMoney"
+     },
+     {
+      "name": "status",
+      "required": true,
+      "enum": [
+       "draft",
+       "paused",
+       "running"
+      ]
+     },
+     {
+      "name": "tablesConfig"
+     },
+     {
+      "name": "updatedAt"
+     },
+     {
+      "name": "uuid",
+      "required": true
+     }
+    ]
+   },
+   "response": [
+    "apiBaseURL",
+    "archiveConnectorUUID",
+    "companyUUID",
+    "connectorUUID",
+    "containerName",
+    "createdAt",
+    "dataPlaneName",
+    "database",
+    "environmentUUID",
+    "isShared",
+    "isValid",
+    "lastLogBackupPickedUpAt",
+    "name",
+    "settings",
+    "settings.archiveLocationType",
+    "settings.archiveLogPassword",
+    "settings.archiveLogPath",
+    "settings.archiveLogPrivateLinkUUID",
+    "settings.archiveLogUsername",
+    "settings.backfillBatchSize",
+    "settings.backfillDefaults",
+    "settings.claimCheck",
+    "settings.claimCheckApplied",
+    "settings.collectionScopedMode",
+    "settings.compositeTypesAsText",
+    "settings.databasesToSync",
+    "settings.deploymentScopedMode",
+    "settings.disableAutoFetchTables",
+    "settings.disableFullDocumentBeforeChange",
+    "settings.disableNoCursorTimeout",
+    "settings.enableClientSideFullDocumentLookup",
+    "settings.enableHeartbeats",
+    "settings.enableRelationMessageCaching",
+    "settings.enableTableMapCheck",
+    "settings.maxConnIdleTimeSeconds",
+    "settings.messageCompression",
+    "settings.mssqlChangeTrackingConcurrency",
+    "settings.mssqlChangeTrackingMaxIdleConns",
+    "settings.mssqlChangeTrackingPollIntervalMs",
+    "settings.mssqlReplicationMethod",
+    "settings.publicationAutoCreateMode",
+    "settings.publicationNameOverride",
+    "settings.publishViaPartitionRoot",
+    "settings.replicateTruncates",
+    "settings.replicationSlotOverride",
+    "settings.rescaleTimestampsPastYear9999",
+    "settings.s3PathMappings",
+    "settings.snapshotServiceName",
+    "settings.unifyAcrossDatabases",
+    "settings.unifyAcrossDatabasesRegex",
+    "settings.unifyAcrossSchemas",
+    "settings.unifyAcrossSchemasMaxParallelism",
+    "settings.unifyAcrossSchemasRegex",
+    "settings.useAdvanceOnPrimaryKeepAlive",
+    "settings.useFailoverReplicationSlot",
+    "settings.useNumericTypesForMoney",
+    "status",
+    "tablesConfig",
+    "updatedAt",
+    "uuid"
+   ]
   },
   {
    "id": "source_reader_update_status",
@@ -2207,8 +6489,81 @@
     }
    ],
    "body": {
-    "required": true
-   }
+    "required": true,
+    "fields": [
+     {
+      "name": "status",
+      "required": true,
+      "enum": [
+       "draft",
+       "paused",
+       "running"
+      ]
+     }
+    ]
+   },
+   "response": [
+    "apiBaseURL",
+    "archiveConnectorUUID",
+    "companyUUID",
+    "connectorUUID",
+    "containerName",
+    "createdAt",
+    "dataPlaneName",
+    "database",
+    "environmentUUID",
+    "isShared",
+    "isValid",
+    "lastLogBackupPickedUpAt",
+    "name",
+    "settings",
+    "settings.archiveLocationType",
+    "settings.archiveLogPassword",
+    "settings.archiveLogPath",
+    "settings.archiveLogPrivateLinkUUID",
+    "settings.archiveLogUsername",
+    "settings.backfillBatchSize",
+    "settings.backfillDefaults",
+    "settings.claimCheck",
+    "settings.claimCheckApplied",
+    "settings.collectionScopedMode",
+    "settings.compositeTypesAsText",
+    "settings.databasesToSync",
+    "settings.deploymentScopedMode",
+    "settings.disableAutoFetchTables",
+    "settings.disableFullDocumentBeforeChange",
+    "settings.disableNoCursorTimeout",
+    "settings.enableClientSideFullDocumentLookup",
+    "settings.enableHeartbeats",
+    "settings.enableRelationMessageCaching",
+    "settings.enableTableMapCheck",
+    "settings.maxConnIdleTimeSeconds",
+    "settings.messageCompression",
+    "settings.mssqlChangeTrackingConcurrency",
+    "settings.mssqlChangeTrackingMaxIdleConns",
+    "settings.mssqlChangeTrackingPollIntervalMs",
+    "settings.mssqlReplicationMethod",
+    "settings.publicationAutoCreateMode",
+    "settings.publicationNameOverride",
+    "settings.publishViaPartitionRoot",
+    "settings.replicateTruncates",
+    "settings.replicationSlotOverride",
+    "settings.rescaleTimestampsPastYear9999",
+    "settings.s3PathMappings",
+    "settings.snapshotServiceName",
+    "settings.unifyAcrossDatabases",
+    "settings.unifyAcrossDatabasesRegex",
+    "settings.unifyAcrossSchemas",
+    "settings.unifyAcrossSchemasMaxParallelism",
+    "settings.unifyAcrossSchemasRegex",
+    "settings.useAdvanceOnPrimaryKeepAlive",
+    "settings.useFailoverReplicationSlot",
+    "settings.useNumericTypesForMoney",
+    "status",
+    "tablesConfig",
+    "updatedAt",
+    "uuid"
+   ]
   },
   {
    "id": "source_reader_validate_unsaved",
@@ -2218,8 +6573,87 @@
    "destructive": false,
    "returnsCredentials": false,
    "body": {
-    "required": true
-   }
+    "required": true,
+    "fields": [
+     {
+      "name": "sourceReader",
+      "required": true
+     },
+     {
+      "name": "sourceReader.apiBaseURL"
+     },
+     {
+      "name": "sourceReader.archiveConnectorUUID"
+     },
+     {
+      "name": "sourceReader.companyUUID",
+      "required": true
+     },
+     {
+      "name": "sourceReader.connectorUUID",
+      "required": true
+     },
+     {
+      "name": "sourceReader.containerName",
+      "required": true
+     },
+     {
+      "name": "sourceReader.createdAt"
+     },
+     {
+      "name": "sourceReader.dataPlaneName",
+      "required": true
+     },
+     {
+      "name": "sourceReader.database",
+      "required": true
+     },
+     {
+      "name": "sourceReader.environmentUUID",
+      "required": true
+     },
+     {
+      "name": "sourceReader.isShared"
+     },
+     {
+      "name": "sourceReader.isValid",
+      "required": true
+     },
+     {
+      "name": "sourceReader.lastLogBackupPickedUpAt"
+     },
+     {
+      "name": "sourceReader.name",
+      "required": true
+     },
+     {
+      "name": "sourceReader.settings",
+      "required": true
+     },
+     {
+      "name": "sourceReader.status",
+      "required": true,
+      "enum": [
+       "draft",
+       "paused",
+       "running"
+      ]
+     },
+     {
+      "name": "sourceReader.tablesConfig"
+     },
+     {
+      "name": "sourceReader.updatedAt"
+     },
+     {
+      "name": "sourceReader.uuid",
+      "required": true
+     }
+    ]
+   },
+   "response": [
+    "error"
+   ]
   },
   {
    "id": "ssh_tunnel_create",
@@ -2229,8 +6663,41 @@
    "destructive": false,
    "returnsCredentials": false,
    "body": {
-    "required": true
-   }
+    "required": true,
+    "fields": [
+     {
+      "name": "environmentUUID"
+     },
+     {
+      "name": "host",
+      "required": true
+     },
+     {
+      "name": "name"
+     },
+     {
+      "name": "port",
+      "required": true
+     },
+     {
+      "name": "username",
+      "required": true
+     }
+    ]
+   },
+   "response": [
+    "companyUUID",
+    "createdAt",
+    "environmentUUID",
+    "host",
+    "isInUse",
+    "name",
+    "port",
+    "publicKey",
+    "updatedAt",
+    "username",
+    "uuid"
+   ]
   },
   {
    "id": "ssh_tunnel_delete",
@@ -2260,6 +6727,19 @@
      "in": "path",
      "required": true
     }
+   ],
+   "response": [
+    "companyUUID",
+    "createdAt",
+    "environmentUUID",
+    "host",
+    "isInUse",
+    "name",
+    "port",
+    "publicKey",
+    "updatedAt",
+    "username",
+    "uuid"
    ]
   },
   {
@@ -2277,8 +6757,39 @@
     }
    ],
    "body": {
-    "required": true
-   }
+    "required": true,
+    "fields": [
+     {
+      "name": "host",
+      "required": true
+     },
+     {
+      "name": "name",
+      "required": true
+     },
+     {
+      "name": "port",
+      "required": true
+     },
+     {
+      "name": "username",
+      "required": true
+     }
+    ]
+   },
+   "response": [
+    "companyUUID",
+    "createdAt",
+    "environmentUUID",
+    "host",
+    "isInUse",
+    "name",
+    "port",
+    "publicKey",
+    "updatedAt",
+    "username",
+    "uuid"
+   ]
   },
   {
    "id": "unsaved_connector_create_database",
@@ -2288,7 +6799,50 @@
    "destructive": false,
    "returnsCredentials": false,
    "body": {
-    "required": true
+    "required": true,
+    "fields": [
+     {
+      "name": "connector",
+      "required": true
+     },
+     {
+      "name": "connector.dataPlaneName"
+     },
+     {
+      "name": "connector.defaultDatabase"
+     },
+     {
+      "name": "connector.draftPipelineUUID"
+     },
+     {
+      "name": "connector.environmentUUID"
+     },
+     {
+      "name": "connector.label"
+     },
+     {
+      "name": "connector.privateLinkUUID"
+     },
+     {
+      "name": "connector.sharedConfig"
+     },
+     {
+      "name": "connector.snapshotPrivateLinkUUID"
+     },
+     {
+      "name": "connector.sshTunnelUUID"
+     },
+     {
+      "name": "connector.type"
+     },
+     {
+      "name": "connector.uuid"
+     },
+     {
+      "name": "name",
+      "required": true
+     }
+    ]
    }
   },
   {
@@ -2299,7 +6853,57 @@
    "destructive": false,
    "returnsCredentials": false,
    "body": {
-    "required": true
+    "required": true,
+    "fields": [
+     {
+      "name": "connector",
+      "required": true
+     },
+     {
+      "name": "connector.dataPlaneName"
+     },
+     {
+      "name": "connector.defaultDatabase"
+     },
+     {
+      "name": "connector.draftPipelineUUID"
+     },
+     {
+      "name": "connector.environmentUUID"
+     },
+     {
+      "name": "connector.label"
+     },
+     {
+      "name": "connector.privateLinkUUID"
+     },
+     {
+      "name": "connector.sharedConfig"
+     },
+     {
+      "name": "connector.snapshotPrivateLinkUUID"
+     },
+     {
+      "name": "connector.sshTunnelUUID"
+     },
+     {
+      "name": "connector.type"
+     },
+     {
+      "name": "connector.uuid"
+     },
+     {
+      "name": "databaseName",
+      "required": true
+     },
+     {
+      "name": "name",
+      "required": true
+     },
+     {
+      "name": "volume"
+     }
+    ]
    }
   },
   {
@@ -2310,7 +6914,50 @@
    "destructive": false,
    "returnsCredentials": false,
    "body": {
-    "required": true
+    "required": true,
+    "fields": [
+     {
+      "name": "connector",
+      "required": true
+     },
+     {
+      "name": "connector.dataPlaneName"
+     },
+     {
+      "name": "connector.defaultDatabase"
+     },
+     {
+      "name": "connector.draftPipelineUUID"
+     },
+     {
+      "name": "connector.environmentUUID"
+     },
+     {
+      "name": "connector.label"
+     },
+     {
+      "name": "connector.privateLinkUUID"
+     },
+     {
+      "name": "connector.sharedConfig"
+     },
+     {
+      "name": "connector.snapshotPrivateLinkUUID"
+     },
+     {
+      "name": "connector.sshTunnelUUID"
+     },
+     {
+      "name": "connector.type"
+     },
+     {
+      "name": "connector.uuid"
+     },
+     {
+      "name": "name",
+      "required": true
+     }
+    ]
    }
   },
   {
@@ -2321,8 +6968,51 @@
    "destructive": false,
    "returnsCredentials": false,
    "body": {
-    "required": true
-   }
+    "required": true,
+    "fields": [
+     {
+      "name": "dataPlaneName"
+     },
+     {
+      "name": "defaultDatabase"
+     },
+     {
+      "name": "draftPipelineUUID"
+     },
+     {
+      "name": "environmentUUID"
+     },
+     {
+      "name": "label"
+     },
+     {
+      "name": "privateLinkUUID"
+     },
+     {
+      "name": "sharedConfig"
+     },
+     {
+      "name": "snapshotPrivateLinkUUID"
+     },
+     {
+      "name": "sshTunnelUUID"
+     },
+     {
+      "name": "type"
+     },
+     {
+      "name": "uuid"
+     }
+    ]
+   },
+   "response": [
+    "items",
+    "items[].name",
+    "metadata",
+    "metadata[].isDate",
+    "metadata[].key",
+    "metadata[].value"
+   ]
   },
   {
    "id": "unsaved_connector_fetch_postgres_publications",
@@ -2332,8 +7022,57 @@
    "destructive": false,
    "returnsCredentials": false,
    "body": {
-    "required": true
-   }
+    "required": true,
+    "fields": [
+     {
+      "name": "connector",
+      "required": true
+     },
+     {
+      "name": "connector.dataPlaneName"
+     },
+     {
+      "name": "connector.defaultDatabase"
+     },
+     {
+      "name": "connector.draftPipelineUUID"
+     },
+     {
+      "name": "connector.environmentUUID"
+     },
+     {
+      "name": "connector.label"
+     },
+     {
+      "name": "connector.privateLinkUUID"
+     },
+     {
+      "name": "connector.sharedConfig"
+     },
+     {
+      "name": "connector.snapshotPrivateLinkUUID"
+     },
+     {
+      "name": "connector.sshTunnelUUID"
+     },
+     {
+      "name": "connector.type"
+     },
+     {
+      "name": "connector.uuid"
+     },
+     {
+      "name": "databaseName",
+      "required": true
+     }
+    ]
+   },
+   "response": [
+    "items",
+    "items[].allTables",
+    "items[].name",
+    "items[].publishViaPartitionRoot"
+   ]
   },
   {
    "id": "unsaved_connector_fetch_schemas",
@@ -2343,8 +7082,57 @@
    "destructive": false,
    "returnsCredentials": false,
    "body": {
-    "required": true
-   }
+    "required": true,
+    "fields": [
+     {
+      "name": "connector",
+      "required": true
+     },
+     {
+      "name": "connector.dataPlaneName"
+     },
+     {
+      "name": "connector.defaultDatabase"
+     },
+     {
+      "name": "connector.draftPipelineUUID"
+     },
+     {
+      "name": "connector.environmentUUID"
+     },
+     {
+      "name": "connector.label"
+     },
+     {
+      "name": "connector.privateLinkUUID"
+     },
+     {
+      "name": "connector.sharedConfig"
+     },
+     {
+      "name": "connector.snapshotPrivateLinkUUID"
+     },
+     {
+      "name": "connector.sshTunnelUUID"
+     },
+     {
+      "name": "connector.type"
+     },
+     {
+      "name": "connector.uuid"
+     },
+     {
+      "name": "databaseName",
+      "required": true
+     }
+    ]
+   },
+   "response": [
+    "items",
+    "items[].name",
+    "items[].unreadable",
+    "items[].unreadableReason"
+   ]
   },
   {
    "id": "unsaved_connector_fetch_tables",
@@ -2354,8 +7142,72 @@
    "destructive": false,
    "returnsCredentials": false,
    "body": {
-    "required": true
-   }
+    "required": true,
+    "fields": [
+     {
+      "name": "allDatabases"
+     },
+     {
+      "name": "connector",
+      "required": true
+     },
+     {
+      "name": "connector.dataPlaneName"
+     },
+     {
+      "name": "connector.defaultDatabase"
+     },
+     {
+      "name": "connector.draftPipelineUUID"
+     },
+     {
+      "name": "connector.environmentUUID"
+     },
+     {
+      "name": "connector.label"
+     },
+     {
+      "name": "connector.privateLinkUUID"
+     },
+     {
+      "name": "connector.sharedConfig"
+     },
+     {
+      "name": "connector.snapshotPrivateLinkUUID"
+     },
+     {
+      "name": "connector.sshTunnelUUID"
+     },
+     {
+      "name": "connector.type"
+     },
+     {
+      "name": "connector.uuid"
+     },
+     {
+      "name": "databaseName",
+      "required": true
+     },
+     {
+      "name": "forceRefresh"
+     },
+     {
+      "name": "schemaName"
+     }
+    ]
+   },
+   "response": [
+    "items",
+    "items[].approxDateAdded",
+    "items[].columns",
+    "items[].createdAt",
+    "items[].isView",
+    "items[].metadata",
+    "items[].modifiedAt",
+    "items[].name",
+    "items[].schema",
+    "items[].unreadable"
+   ]
   },
   {
    "id": "unsaved_connector_ping",
@@ -2365,7 +7217,56 @@
    "destructive": false,
    "returnsCredentials": false,
    "body": {
-    "required": true
+    "required": true,
+    "fields": [
+     {
+      "name": "connectionRole",
+      "enum": [
+       "source",
+       "destination"
+      ]
+     },
+     {
+      "name": "dataPlaneName"
+     },
+     {
+      "name": "defaultDatabase"
+     },
+     {
+      "name": "draftPipelineUUID"
+     },
+     {
+      "name": "entryPoint",
+      "enum": [
+       "pipelines",
+       "catalog"
+      ]
+     },
+     {
+      "name": "environmentUUID"
+     },
+     {
+      "name": "label"
+     },
+     {
+      "name": "privateLinkUUID"
+     },
+     {
+      "name": "sharedConfig"
+     },
+     {
+      "name": "snapshotPrivateLinkUUID"
+     },
+     {
+      "name": "sshTunnelUUID"
+     },
+     {
+      "name": "type"
+     },
+     {
+      "name": "uuid"
+     }
+    ]
    }
   }
  ]

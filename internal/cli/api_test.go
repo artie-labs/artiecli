@@ -23,7 +23,7 @@ func TestAPIList(t *testing.T) {
 
 func TestAPICall(t *testing.T) {
 	fake := newFakeAPI(t, readRoutes())
-	fake.routes["POST /pipelines/"+ordersUUID+"/status"] = `{"pipeline":` + orderDetail + `}`
+	fake.routes["POST /pipelines/"+ordersUUID+"/status"] = `{"pipeline":{"name":"orders",  "status":"paused"}}`
 	fake.routes[deletePipeline] = ""
 	fake.routes["GET /connectors/"+ordersUUID] = `{}`
 	assertCode(t, runCLI(t, "api", "connector_detail", "uuid="+ordersUUID, "--show-secrets"), 0)
@@ -42,7 +42,7 @@ func TestAPICall(t *testing.T) {
 		}
 		got := runCLI(t, "api", "pipeline_update_status", "uuid="+ordersUUID, "--body", "@"+path, "--json")
 		assertCode(t, got, 0)
-		assertEqual(t, got.stdout, `{"pipeline":`+orderDetail+"}\n")
+		assertEqual(t, got.stdout, fake.routes["POST /pipelines/"+ordersUUID+"/status"]+"\n")
 		assertEqual(t, fake.lastBody, `{"status": "paused"}`)
 	}
 	{

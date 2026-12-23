@@ -10,6 +10,7 @@ import (
 	"fmt"
 	"io"
 	"log"
+	"maps"
 	"os"
 	"slices"
 	"strings"
@@ -23,19 +24,41 @@ type document struct {
 	Info struct {
 		Version string `yaml:"version"`
 	} `yaml:"info"`
-	Paths map[string]map[string]operation `yaml:"paths"`
+	Paths      map[string]map[string]operation `yaml:"paths"`
+	Components struct {
+		Schemas map[string]schema `yaml:"schemas"`
+	} `yaml:"components"`
 }
 
 type operation struct {
 	ID          string                 `yaml:"operationId"`
 	Summary     string                 `yaml:"summary"`
 	Parameters  []operations.Parameter `yaml:"parameters"`
-	RequestBody *operations.Body       `yaml:"requestBody"`
+	RequestBody *body                  `yaml:"requestBody"`
+	Responses   map[string]body        `yaml:"responses"`
 	Labels      struct {
 		Destructive       *bool  `yaml:"destructiveHint"`
 		OutputSensitivity string `yaml:"outputSensitivity"`
 	} `yaml:"x-artie-mcp"`
 }
+
+type body struct {
+	Required bool `yaml:"required"`
+	Content  map[string]struct {
+		Schema schema `yaml:"schema"`
+	} `yaml:"content"`
+}
+
+type schema struct {
+	Ref        string            `yaml:"$ref"`
+	Enum       []string          `yaml:"enum"`
+	Required   []string          `yaml:"required"`
+	Properties map[string]schema `yaml:"properties"`
+	Items      *schema           `yaml:"items"`
+}
+
+// maxDepth keeps the table small and stops at schemas that contain themselves.
+const maxDepth = 2
 
 func main() {
 	spec, err := io.ReadAll(os.Stdin)
@@ -62,7 +85,7 @@ func generate(spec []byte) (operations.Table, error) {
 	table := operations.Table{SpecVersion: doc.Info.Version}
 	for path, methods := range doc.Paths {
 		for method, op := range methods {
-			converted, err := op.convert(strings.ToUpper(method), path)
+			converted, err := doc.convert(op, strings.ToUpper(method), path)
 			if err != nil {
 				return operations.Table{}, fmt.Errorf("%s %s: %w", method, path, err)
 			}
@@ -73,10 +96,21 @@ func generate(spec []byte) (operations.Table, error) {
 	return table, nil
 }
 
-func (op operation) convert(method, path string) (operations.Operation, error) {
+func (doc document) convert(op operation, method, path string) (operations.Operation, error) {
 	converted := operations.Operation{
-		ID: op.ID, Method: method, Path: path, Summary: op.Summary, Parameters: op.Parameters, Body: op.RequestBody,
+		ID: op.ID, Method: method, Path: path, Summary: op.Summary, Parameters: op.Parameters,
 	}
+	if op.RequestBody != nil {
+		converted.Body = &operations.Body{Required: op.RequestBody.Required, Fields: doc.fieldsOf(*op.RequestBody)}
+	}
+	for _, status := range slices.Sorted(maps.Keys(op.Responses)) {
+		if strings.HasPrefix(status, "2") {
+			for _, field := range doc.fieldsOf(op.Responses[status]) {
+				converted.Response = append(converted.Response, field.Name)
+			}
+		}
+	}
+
 	// A missing label would make a dangerous operation look safe, so refuse the spec instead.
 	if op.ID == "" {
 		return converted, errors.New("it has no operationId")
@@ -94,4 +128,38 @@ func (op operation) convert(method, path string) (operations.Operation, error) {
 		return converted, fmt.Errorf("unknown outputSensitivity %q", op.Labels.OutputSensitivity)
 	}
 	return converted, nil
+}
+
+func (doc document) fieldsOf(message body) []operations.Field {
+	return doc.fields(message.Content["application/json"].Schema, "", maxDepth)
+}
+
+// fields lists a schema's properties by dotted name, following references and arrays.
+func (doc document) fields(parent schema, prefix string, depth int) []operations.Field {
+	parent = doc.resolve(parent)
+	if parent.Items != nil {
+		return doc.fields(*parent.Items, strings.TrimSuffix(prefix, ".")+"[].", depth)
+	}
+	if depth == 0 {
+		return nil
+	}
+
+	var fields []operations.Field
+	for _, name := range slices.Sorted(maps.Keys(parent.Properties)) {
+		property := parent.Properties[name]
+		fields = append(fields, operations.Field{
+			Name:     prefix + name,
+			Required: slices.Contains(parent.Required, name),
+			Enum:     doc.resolve(property).Enum,
+		})
+		fields = append(fields, doc.fields(property, prefix+name+".", depth-1)...)
+	}
+	return fields
+}
+
+func (doc document) resolve(reference schema) schema {
+	if reference.Ref == "" {
+		return reference
+	}
+	return doc.Components.Schemas[strings.TrimPrefix(reference.Ref, "#/components/schemas/")]
 }
